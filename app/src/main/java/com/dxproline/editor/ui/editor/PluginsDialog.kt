@@ -111,7 +111,7 @@ internal fun WakaTimeDialog(coding: Coding, dismiss: () -> Unit) {
                 "the place of the caret and whether the file was saved. The content of a file is never sent.", fontSize = 14.sp)
             if (on) Text(if (problem) "Could not save the key." else when (state) {
                 WakaTime.State.READY -> "WakaTime is on."
-                WakaTime.State.NEED_KEY -> "WakaTime did not accept the API key. Enter it again."
+                WakaTime.State.NEED_KEY -> "WakaTime needs the API key again. Enter it below."
                 WakaTime.State.RETRY -> "WakaTime is on. Records are waiting to be sent."
                 WakaTime.State.STORAGE_ERROR -> "Records could not be saved. Check the free space."
                 WakaTime.State.OFF -> "WakaTime is starting."

@@ -1206,7 +1206,7 @@ fun EditorScreen(
         mark(syncVertical, "View/Synchronize Vertical Scrolling")
         mark(syncHorizontal, "View/Synchronize Horizontal Scrolling")
         mark("Folder as Workspace" in panels, "View/Folder as Workspace")
-        for (name in PANELS) mark(name in panels, (if (name == "Output") "Plugins/" else if (name.startsWith("C")) "Edit/" else if (name.startsWith("P")) "View/Project Panels/" else "View/") + name)
+        for (name in PANELS) mark(name in panels, (if (name == "Output") "Run/" else if (name.startsWith("C")) "Edit/" else if (name.startsWith("P")) "View/Project Panels/" else "View/") + name)
         mark(doc.monitoring, "View/Monitoring (tail -f)")
         mark(doc.locked, NppMenu.READ_ONLY + "Read-Only on Current Document")
         mark(doc.rightToLeft, "View/Text Direction RTL")

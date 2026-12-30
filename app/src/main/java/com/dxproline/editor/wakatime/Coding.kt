@@ -63,14 +63,19 @@ class Coding(private val files: File, private val settings: Settings, private va
     }
 
     /** Turns it on. An empty [key] keeps the one that is saved. False when the key could not be saved. */
-    suspend fun enable(key: String, hide: Boolean): Boolean = order.withLock {
+    suspend fun enable(key: String, hide: Boolean): Boolean {
+        // Before the wait: turning it off also goes before a key whose turn has not come yet.
         val before = turnedOff
-        val used = withContext(Dispatchers.IO) { if (key.isBlank()) secret.read() else key.trim().takeIf(secret::write) } ?: return@withLock false
-        if (before != turnedOff) return@withLock true
+        return order.withLock { enable(key, hide, before) }
+    }
+
+    private suspend fun enable(key: String, hide: Boolean, before: Int): Boolean {
+        val used = withContext(Dispatchers.IO) { if (key.isBlank()) secret.read() else key.trim().takeIf(secret::write) } ?: return false
+        if (before != turnedOff) return true
         settings.wakaHide = hide
         settings.wakaTime = true
         open(used)
-        true
+        return true
     }
 
     /** What was not sent yet is thrown away together with the key. */

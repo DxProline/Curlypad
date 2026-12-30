@@ -7,6 +7,7 @@ import com.dxproline.editor.data.model.Document
 import com.dxproline.editor.data.storage.Secret
 import com.dxproline.editor.data.storage.Settings
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
@@ -43,6 +44,36 @@ class CodingTest {
             assertTrue(on.await())
             assertFalse(coding.on)
             assertEquals(WakaTime.State.OFF, coding.state)
+        } finally {
+            coding.close()
+            scope.cancel()
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test fun turningOffWinsOverEveryKeyThatStillWaits() = runBlocking {
+        val dir = Files.createTempDirectory("coding").toFile()
+        val reading = CountDownLatch(1)
+        val go = CountDownLatch(1)
+        val type = SharedPreferences::class.java
+        val stored = Proxy.newProxyInstance(type.classLoader, arrayOf(type)) { _, method, _ ->
+            if (method.name == "getString") { reading.countDown(); go.await(5, TimeUnit.SECONDS); null }
+            else Proxy.newProxyInstance(type.classLoader, arrayOf(SharedPreferences.Editor::class.java)) { editor, call, _ -> if (call.returnType == SharedPreferences.Editor::class.java) editor else null }
+        } as SharedPreferences
+        val scope = CoroutineScope(Dispatchers.Default)
+        val document = Document("a.txt", "normal")
+        val coding = Coding(dir, Settings().apply { wakaTime = true }, Secret(stored, "key"), scope, { document }, { emptyList() }, { WakaTime(it, "https://127.0.0.1:9") })
+        try {
+            val first = async(Dispatchers.Default) { coding.enable("", false) }
+            assertTrue(reading.await(5, TimeUnit.SECONDS))
+            // Runs until it waits for the first one.
+            val second = async(start = CoroutineStart.UNDISPATCHED) { coding.enable("", true) }
+            coding.disable()
+            go.countDown()
+            assertTrue(first.await() && second.await())
+            assertFalse(coding.on)
+            assertTrue(coding.enable("", false))
+            assertTrue(coding.on)
         } finally {
             coding.close()
             scope.cancel()
