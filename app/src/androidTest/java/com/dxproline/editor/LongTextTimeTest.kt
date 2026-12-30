@@ -48,6 +48,16 @@ class LongTextTimeTest {
         assertTrue("$slow", slow.isEmpty())
     }
 
+    @Test fun aCommentWithoutAnEndIsNotSlow() {
+        for ((language, mark) in listOf("css" to "/*", "json5" to "/*", "latex" to "$$")) {
+            val index = LineIndex(mark + "\n" + "a { color: red; }\n".repeat(60_000))
+            val lexer = Languages[language].lexer!!
+            val time = milliseconds { Highlighter(lexer, index).upTo(index.lines) }
+            Log.i("DxTiming", "$language with an open comment: $time ms")
+            assertTrue("$language $time ms", time < 3000)
+        }
+    }
+
     @Test fun functionsOfAnotherShape() {
         for ((name, language, text) in listOf(
             Triple("XML with many names", "xml", "<item id=\"name\">a</item>\n".repeat(60_000)),

@@ -1,6 +1,9 @@
 package com.dxproline.editor.ui.editor
 
+import androidx.core.net.toUri
 import com.dxproline.editor.data.storage.Secret
+import com.dxproline.editor.ui.theme.Backdrop
+import com.dxproline.editor.ui.theme.picture
 import com.dxproline.editor.wakatime.Coding
 import com.dxproline.editor.plugins.Plugins
 import com.dxproline.editor.utils.sameObject
@@ -70,6 +73,8 @@ interface EditorActions {
     val dictionaries: Dictionaries get() = noDictionaries
     val styles: StyleStore get() = noStyles
     val plugins: Plugins? get() = null
+    /** Themes, languages and pictures chosen in the picker of Android. */
+    val imports: EditorImports? get() = null
     val coding: Coding? get() = null
     /** The name and the text of a small file, null when it could not be read. */
     suspend fun readText(uri: String): Pair<String, String>? = null
@@ -179,6 +184,14 @@ class EditorViewModel(application: Application) : AndroidViewModel(application),
     val documents = DocumentManager(loadSession())
 
     override val workspace = Workspace { folder -> withContext(Dispatchers.IO) { storage.children(folder) } }
+    override val imports = EditorImports(viewModelScope, ::readText, styles::importTheme) { uri ->
+        val taken = Backdrops.take(application, uri.toUri())
+        if (taken != null) {
+            picture = taken
+            settings.backdrop = Backdrop.PICTURE
+        }
+        taken != null
+    }
     override val coding = Coding(application.filesDir, settings, Secret(application.getSharedPreferences("secrets", Context.MODE_PRIVATE), "wakatime"), viewModelScope,
         { documents.current }, { workspace.roots.map { it.uri } }).apply { start() }
     override val projects = List(3) { i -> ProjectPanel(i + 1).apply { restore(settings.texts(PROJECT + number)) } }

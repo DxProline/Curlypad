@@ -123,7 +123,7 @@ internal class MarkupLexer(language: Language) : Lexer {
                 SGML -> {
                     val c = text[i]
                     if (c == '"') {
-                        i = text.indexOf('"', i + 1).let { if (it in 0 until end) it + 1 else end }
+                        i = text.lineIndexOf('"', i + 1, end).let { if (it in 0 until end) it + 1 else end }
                         out.add(sgmlText, from, i)
                     } else if (c.isLetter()) {
                         while (i < end && text[i].isWordPart()) i++
@@ -254,8 +254,8 @@ internal class CssLexer(language: Language) : Lexer {
         while (i < end) {
             val from = i
             if (s and COMMENT != 0) {
-                val close = text.indexOf("*/", i)
-                i = if (close < 0 || close + 2 > end) end else { s = s and COMMENT.inv(); close + 2 }
+                val close = text.lineIndexOf("*/", i, end)
+                i = if (close < 0) end else { s = s and COMMENT.inv(); close + 2 }
                 out.add(comment, from, i)
                 continue
             }

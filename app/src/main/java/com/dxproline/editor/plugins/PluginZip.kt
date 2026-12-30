@@ -53,7 +53,6 @@ internal fun unpack(
     }
     val seen = HashSet<String>()
     var total = 0L
-    var wasm = false
     var license = false
     val buffer = ByteArray(32768)
     ZipInputStream(archive.inputStream().buffered()).use { zip ->
@@ -97,7 +96,6 @@ internal fun unpack(
                     dst.inputStream().use { input ->
                         for (b in intArrayOf(0, 97, 115, 109, 1, 0, 0, 0)) require(input.read() == b)
                     }
-                    wasm = true
                 }
                 if (path.endsWith(".zip")) ZipFile(dst).use { inner ->
                     // It is only stored, never unpacked.
@@ -111,7 +109,7 @@ internal fun unpack(
                 item.compressedSize == expected.compressedSize)
         }
     }
-    require(seen == central.keys && "plugin.json" in seen && "worker.js" in seen && wasm && license)
+    require(seen == central.keys && "plugin.json" in seen && "worker.js" in seen && license)
     for (dir in stage.walkBottomUp().filter { it.isDirectory }) syncFolder(dir)
     return PluginInfo.read(stage)
 }

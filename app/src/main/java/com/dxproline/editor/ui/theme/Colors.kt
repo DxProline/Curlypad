@@ -31,8 +31,8 @@ private fun set(back: Boolean): Color? = looks?.let { now ->
 }
 /** The theme of Notepad++ chosen by the user. Without one, changes of single colors leave the rest to the look. */
 private val chosen get() = looks?.takeIf { it.theme != null }
-/** A margin or a line on the background that the user has chosen, a bit of the ink in it. What was changed in the Style Configurator goes first. */
-private fun onOwnPaper(name: String, back: Boolean, part: Float) = if (ownPaper == null) null else changed(name, back) ?: ownPaper?.let { color(mix(it, if (contrast(0, it) > contrast(0xFFFFFF, it)) 0 else 0xFFFFFF, part)) }
+/** A margin or a line on the background that the user has chosen and may have changed in the Style Configurator, a bit of the ink in it. What was changed in the Style Configurator goes first. */
+private fun onOwnPaper(name: String, back: Boolean, part: Float) = if (ownPaper == null) null else changed(name, back) ?: CanvasColor.rgb.let { color(mix(it, if (contrast(0, it) > contrast(0xFFFFFF, it)) 0 else 0xFFFFFF, part)) }
 /** The color or the background of a style from the theme of the user, or the usual one. */
 private fun ink(name: String, light: Long, night: Long, lexer: String? = null) = themed(lexer, name, false) ?: of(light, night)
 private fun paper(name: String, light: Long, night: Long, lexer: String? = null) = themed(lexer, name, true) ?: of(light, night)

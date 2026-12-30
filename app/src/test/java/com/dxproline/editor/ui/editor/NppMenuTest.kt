@@ -35,7 +35,9 @@ class NppMenuTest {
         val own = NppMenu.withPlugins(phone)
         assertEquals(listOf("Run", "Plugins", "Window"), own.map { it.label }.takeLast(4).take(3))
         assertEquals(1, NppMenu.withPlugins(all).count { it.label == "Plugins" })
-        for (menu in own + large) walk(menu.children!!, listOf(menu.label))
+        assertEquals(listOf("Plugins", "WakaTime"), (NppMenu.withPlugins(phone, true) - own.toSet()).map { it.label }.filter { it != "Run" })
+        assertEquals(listOf("Run Code", "Stop Code", "Output", "-", "Run..."), own.first { it.label == "Run" }.children!!.map { it.label })
+        for (menu in own + large) if (menu.command == null) walk(menu.children!!, listOf(menu.label))
         for (path in paths(phone, "")) for (part in path.split("/")) assertFalse(part, Regex("Ctrl|Alt\\+|Shift[:+]|Mouse|Windows$").containsMatchIn(NppMenu.shown(part)))
         for (menu in phone) assertFalse(menu.shown, "Window" in menu.shown || "?" in menu.shown)
     }

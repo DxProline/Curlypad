@@ -28,6 +28,20 @@ class OutputTest {
         assertEquals(listOf(2000, 2000, 500), wide.lines.map { it.text.length })
     }
 
+    @Test fun aCharacterOfTwoPartsIsNeverCut() {
+        val out = Output(most = 10)
+        out.add("123456789\uD83D\uDE00", false)
+        assertEquals("123456789", out.text); assertEquals(true, out.cut)
+        // The plugin cuts at the same length on its own.
+        val done = Output(most = 10)
+        done.add("123456789\uD83D", false); done.add("x", false)
+        assertEquals("123456789x", done.text)
+        val wide = Output()
+        wide.add("a".repeat(1999) + "\uD83D\uDE00", false)
+        assertEquals(listOf("a".repeat(1999), "\uD83D\uDE00"), wide.lines.map { it.text })
+        assertEquals("a".repeat(1999) + "\uD83D\uDE00", wide.text)
+    }
+
     @Test fun aWideLineIsCopiedWhole() {
         val out = Output()
         val wide = "y".repeat(4999)
@@ -37,7 +51,8 @@ class OutputTest {
 
     @Test fun errorsTellTheirLine() {
         val all = mapOf("    at <eval> (main.js:2:5)" to 2, "  File \"main.py\", line 12, in f" to 12, "main.lua:7: attempt" to 7, "main.rb:3:in '<main>': x" to 3,
-            "Fatal error: x in /code/main.php:4" to 4, "Warning: y in /code/main.php on line 30" to 30, "Error on line 5: no such table" to 5, "Error on time 5" to null)
+            "Fatal error: x in /code/main.php:4" to 4, "Warning: y in /code/main.php on line 30" to 30, "Error on line 5: no such table" to 5, "Error on time 5" to null,
+            "main.asm:5: error: x" to 5, "main.cpp:4:5: error" to 4, "main.cs:3:13: error CS0029" to 3, "   at P.F() in main.cs:line 2" to 2, "chyba at main.pl line 3." to 3, "main.go:4:14: x" to 4, "error: main.coffee:7" to 7)
         for ((text, line) in all) assertEquals(text, line, Output.lineIn(text))
     }
 }

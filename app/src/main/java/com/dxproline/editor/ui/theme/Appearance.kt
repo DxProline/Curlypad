@@ -80,6 +80,7 @@ private val Others = mapOf(
     R.drawable.npp_paste to Pair(R.drawable.line_paste, R.drawable.soft_paste),
     R.drawable.npp_play_record to Pair(R.drawable.line_play_record, R.drawable.soft_play_record),
     R.drawable.npp_run_code to Pair(R.drawable.line_run_code, R.drawable.soft_run_code),
+    R.drawable.npp_stop_code to Pair(R.drawable.line_stop_code, R.drawable.soft_stop_code),
     R.drawable.npp_play_record_m to Pair(R.drawable.line_play_record_m, R.drawable.soft_play_record_m),
     R.drawable.npp_print to Pair(R.drawable.line_print, R.drawable.soft_print),
     R.drawable.npp_redo to Pair(R.drawable.line_redo, R.drawable.soft_redo),

@@ -243,8 +243,10 @@ class FunctionsUiTest {
         var wide = false
         scenario!!.onActivity { wide = it.resources.configuration.screenWidthDp >= WIDE }
         val tree = NppMenu.withPlugins(NppMenu.fitting(all, wide))
-        for (menu in menus) tree.firstOrNull { it.label == menu }?.let { walk(listOf(menu), it.children!!) }
+        for (menu in menus) tree.firstOrNull { it.label == menu }?.children?.let { walk(listOf(menu), it) }
         Log.i("DxFunctions", "${menus.joinToString()}: $count entries, ${nothing.size} without an effect")
+        // Gray as long as no program runs, see PluginsUiTest.
+        nothing -= "Run/Stop Code"
         assertTrue("nothing happened:\n" + nothing.joinToString("\n"), nothing.isEmpty())
     }
 
@@ -254,7 +256,7 @@ class FunctionsUiTest {
     @Test fun view() = check("View")
     @Test fun encoding() = check("Encoding")
     @Test fun language() = check("Language")
-    @Test fun others() = check("Settings", "Tools", "Macro", "Run", "Plugins", "Window", "?")
+    @Test fun others() = check("Settings", "Tools", "Macro", "Run", "Window", "?")
 
     private companion object {
         /** As in the editor. */

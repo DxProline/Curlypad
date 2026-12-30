@@ -168,7 +168,7 @@ class PluginStoreTest {
     }
 
     @Test fun invalidManifestAndMissingParts() {
-        for (k in files().keys) assertEquals(k, Result.FAILED, store(zip(files() - k)).install(key))
+        for (k in files().keys - "bin/main.wasm") assertEquals(k, Result.FAILED, store(zip(files() - k)).install(key))
         for ((keyName, value) in mapOf("id" to "other", "entry" to "../worker.js", "version" to next,
             "license" to "", "languages" to "python", "source" to "http://x", "minCurlypadVersion" to "bad")) {
             assertEquals(keyName, Result.FAILED, store(zip(files(change = mapOf(keyName to value)))).install(key))

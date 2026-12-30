@@ -37,12 +37,15 @@ class Plugins internal constructor(private val scope: CoroutineScope, val runner
     /** The lines for input() of Python. Not a part of the saved state of the window, Android refuses a large one and ends the app. */
     var input by mutableStateOf("")
     @Volatile private var cancelled = false
+    /** Only the last program that was asked for may start, the folders are looked up beside the main thread. */
+    private var asked = 0
 
     init { scope.launch { refresh() } }
 
     private suspend fun refresh() { installed = withContext(Dispatchers.IO) { store.installed() } }
 
-    fun offerFor(language: String): Offer? = PluginCatalog.offers.firstOrNull { language in it.languages }
+    /** Whether there is a plugin for the [language], installed or not. */
+    fun runs(language: String) = installedFor(language) != null || PluginCatalog.offers.any { it.public && language in it.languages }
     fun installedFor(language: String): PluginInfo? = installed?.firstOrNull { language in it.languages }
     fun updateOf(id: String): Boolean {
         val now = installed?.firstOrNull { it.id == id } ?: return false
@@ -109,9 +112,11 @@ class Plugins internal constructor(private val scope: CoroutineScope, val runner
 
     fun remove(id: String) {
         if (runner.job?.plugin == id) runner.stop()
+        note = null
         scope.launch {
-            mutex.withLock { withContext(Dispatchers.IO) { store.remove(id) } }
+            val gone = mutex.withLock { withContext(Dispatchers.IO) { store.remove(id) } }
             refresh()
+            if (!gone && installed?.any { it.id == id } == true) note = "The plugin could not be removed. Try it again."
         }
     }
 
@@ -122,10 +127,11 @@ class Plugins internal constructor(private val scope: CoroutineScope, val runner
 
     fun run(plugin: PluginInfo, name: String, code: String, language: String, input: String, firstLine: Int, document: String) {
         note = null
+        val run = ++asked
         scope.launch {
             val folder = withContext(Dispatchers.IO) { store.folder(plugin.id) }
             if (folder == null) refresh()
-            runner.start(Runner.Job(plugin.id, folder, name, code, language, input, firstLine, document))
+            if (run == asked) runner.start(Runner.Job(plugin.id, folder, name, code, language, input, firstLine, document))
         }
     }
 }

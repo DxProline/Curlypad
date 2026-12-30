@@ -56,11 +56,12 @@ internal val WideLayout = 800.dp
 
 private class Tool(val name: String, @param:DrawableRes val icon: Int, val command: String? = null)
 
-// Order and separators follow toolBarIcons in Notepad_plus.cpp.
+// Order and separators follow toolBarIcons in Notepad_plus.cpp. Run and Stop are of this app and stand where a phone shows them at once.
 private val tools = listOf(
     listOf(Tool("New", R.drawable.npp_new_file, "New"), Tool("Open", R.drawable.npp_open_file, "Open"),
-        Tool("Save", R.drawable.npp_save_file, "Save"), Tool("Save All", R.drawable.npp_save_all, "Save All"),
-        Tool("Close", R.drawable.npp_close_file, "Close"), Tool("Close All", R.drawable.npp_close_all, "Close All"),
+        Tool("Save", R.drawable.npp_save_file, "Save"), Tool("Save All", R.drawable.npp_save_all, "Save All")),
+    listOf(Tool("Run Code", R.drawable.npp_run_code, "Run Code"), Tool("Stop Code", R.drawable.npp_stop_code, "Stop Code")),
+    listOf(Tool("Close", R.drawable.npp_close_file, "Close"), Tool("Close All", R.drawable.npp_close_all, "Close All"),
         Tool("Print", R.drawable.npp_print, "Print")),
     listOf(Tool("Cut", R.drawable.npp_cut, "Cut"), Tool("Copy", R.drawable.npp_copy, "Copy"),
         Tool("Paste", R.drawable.npp_paste, "Paste")),
@@ -75,7 +76,7 @@ private val tools = listOf(
     listOf(Tool("Define your language", R.drawable.npp_udl, "User Languages"), Tool("Document Map", R.drawable.npp_doc_map, "Document Map"),
         Tool("Document List", R.drawable.npp_doc_list, "Document List"), Tool("Function List", R.drawable.npp_func_list, "Function List"),
         Tool("Folder as Workspace", R.drawable.npp_file_browser, "Folder as Workspace")),
-    listOf(Tool("Run Code", R.drawable.npp_run_code, "Run Code"), Tool("Monitoring", R.drawable.npp_monitoring, "Monitoring")),
+    listOf(Tool("Monitoring", R.drawable.npp_monitoring, "Monitoring")),
     listOf(Tool("Start Recording", R.drawable.npp_start_record, "Start Recording"), Tool("Stop Recording", R.drawable.npp_stop_record, "Stop Recording"),
         Tool("Playback", R.drawable.npp_play_record, "Playback"),
         Tool("Run a Macro Multiple Times", R.drawable.npp_play_record_m, "Multi Macro"),
@@ -173,13 +174,17 @@ private suspend fun PointerInputScope.detectHold(start: () -> Unit, move: (Float
 
 @Composable
 internal fun ClassicBars(
-    manager: DocumentManager, macros: Macros, opening: Boolean, saving: Boolean, checked: Set<String>,
+    manager: DocumentManager, macros: Macros, opening: Boolean, saving: Boolean, running: Boolean, wakaTime: Boolean, checked: Set<String>,
     action: (String) -> Unit, unavailable: (List<String>) -> Unit, close: (Document) -> Unit
 ) {
     val tabs = manager.tabs.toList()
-    fun enabled(command: String?) = enabled(command, manager, macros, opening, saving)
+    fun enabled(command: String?) = when (command) {
+        "Run Code" -> !running
+        "Stop Code" -> running
+        else -> enabled(command, manager, macros, opening, saving)
+    }
     BoxWithConstraints(Modifier.fillMaxWidth().background(Paper)) {
-        MenuRow(maxWidth, manager, macros, tabs, opening || saving, checked, ::enabled, action, unavailable, close)
+        MenuRow(maxWidth, manager, macros, tabs, opening || saving, wakaTime, checked, ::enabled, action, unavailable, close)
     }
     HorizontalDivider(color = Panel)
     BoxWithConstraints(Modifier.fillMaxWidth().background(Paper)) {
@@ -404,7 +409,7 @@ private fun DocumentButtons(
 
 @Composable
 private fun MenuRow(
-    width: Dp, manager: DocumentManager, macros: Macros, tabs: List<Document>, opening: Boolean, marked: Set<String>,
+    width: Dp, manager: DocumentManager, macros: Macros, tabs: List<Document>, opening: Boolean, wakaTime: Boolean, marked: Set<String>,
     enabled: (String?) -> Boolean, action: (String) -> Unit,
     unavailable: (List<String>) -> Unit, close: (Document) -> Unit
 ) {
@@ -413,7 +418,7 @@ private fun MenuRow(
     val all = rememberMenus()
     // With two views their commands stay, also after the phone was turned.
     val large = wide || manager.split
-    val menus = remember(all, large, NppMenu.complete) { NppMenu.withPlugins(NppMenu.fitting(all, large)) }
+    val menus = remember(all, large, wakaTime, NppMenu.complete) { NppMenu.withPlugins(NppMenu.fitting(all, large), wakaTime) }
     val recent = manager.recent.map { it.name }
     val fileMenu = remember(menus, recent) { NppMenu.withRecent(menus.first { it.label == "File" }, recent) }
     val savedMacros = macros.saved.map { Macros.MACRO + it.name }
@@ -428,9 +433,9 @@ private fun MenuRow(
     val height = if (wide) 24.dp else 38.dp
     var open by remember { mutableStateOf<String?>(null) }
 
-    @Composable fun entry(label: String, modifier: Modifier, content: @Composable () -> Unit) {
+    @Composable fun entry(label: String, modifier: Modifier, click: () -> Unit, content: @Composable () -> Unit) {
         Box(modifier.height(height).background(if (open == label) PressedFill else Color.Transparent)
-            .clickable(onClickLabel = NppMenu.shown(label)) { open = label }, contentAlignment = Alignment.Center) { content() }
+            .clickable(onClickLabel = NppMenu.shown(label), onClick = click), contentAlignment = Alignment.Center) { content() }
     }
     val checked = buildSet {
         add("Encoding/" + doc.format.path)
@@ -444,7 +449,7 @@ private fun MenuRow(
         SwipeRow(Paper, Modifier.weight(1f)) {
             menus.forEach { menu ->
                 Box {
-                    entry(menu.label, Modifier) {
+                    entry(menu.label, Modifier, { if (menu.command != null) action(menu.command) else open = menu.label }) {
                         Text(menu.shown, Modifier.padding(horizontal = padding), style = style,
                             color = Ink, softWrap = false, maxLines = 1)
                     }

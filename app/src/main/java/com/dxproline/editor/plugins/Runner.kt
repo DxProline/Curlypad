@@ -31,7 +31,13 @@ class Runner(private val context: Context) {
     enum class State { IDLE, STARTING, RUNNING, DONE, FAILED, STOPPED }
 
     /** What a program needs to run. [folder] is that of the installed plugin, null when it is not there anymore. */
-    class Job(val plugin: String, val folder: File?, val name: String, val code: String, val language: String, val input: String = "", val firstLine: Int = 0, val document: String = "")
+    class Job(val plugin: String, val folder: File?, val name: String, code: String, val language: String, input: String = "", val firstLine: Int = 0, val document: String = "") {
+        // Shell, Scheme, MIPS and others do not take the CR of Windows line ends.
+        val code = lineFeeds(code)
+        val input = lineFeeds(input)
+
+        private fun lineFeeds(text: String) = if ('\r' in text) text.replace("\r\n", "\n").replace('\r', '\n') else text
+    }
 
     var state by mutableStateOf(State.IDLE)
         private set

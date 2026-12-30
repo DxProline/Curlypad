@@ -18,6 +18,8 @@ class LegalTextTest {
         val privacy = text(LegalText.PRIVACY)
         assertTrue("$name (com.dxproline.editor)" in privacy.first())
         assertTrue(privacy.any { "receives no data" in it })
+        assertTrue(privacy.none { "[" in it } && "@" in privacy.last())
+        assertTrue("https://github.com/DxProline/Curlypad" in notices)
     }
 
     @Test fun everyThemeIsInTheNotices() {

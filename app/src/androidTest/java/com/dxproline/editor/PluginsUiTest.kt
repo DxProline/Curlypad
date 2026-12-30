@@ -8,6 +8,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.lifecycle.viewModelScope
+import com.dxproline.editor.columns.Cursor
+import com.dxproline.editor.columns.Multiple
 import com.dxproline.editor.data.storage.Secret
 import com.dxproline.editor.plugins.HttpsDownload
 import com.dxproline.editor.plugins.PluginCatalog
@@ -68,8 +70,19 @@ class PluginsUiTest {
         while (!met()) { assertTrue("$what: " + model { plugins.runner.state.name + " " + plugins.runner.output.text.take(500) }, System.currentTimeMillis() < end); Thread.sleep(50) }
     }
     private fun menu(entry: String) {
-        rule.onNodeWithText("Plugins").performScrollTo().performClick()
+        rule.onNodeWithText("Run").performScrollTo().performClick()
         rule.onNode(hasText(entry) and hasClickAction()).performScrollTo().performClick()
+        rule.waitForIdle()
+    }
+    /** Opens its window at once, there is no menu. */
+    private fun plugins() {
+        rule.onNodeWithText("Plugins").performScrollTo().performClick()
+        rule.waitForIdle()
+    }
+    /** Scrolls the list of the Plugins window to it. */
+    private fun listed(what: SemanticsMatcher) { rule.onNode(hasScrollToNodeAction() and hasAnyAncestor(isDialog())).performScrollToNode(what) }
+    private fun tool(name: String) {
+        rule.onNodeWithContentDescription(name).performScrollTo().performClick()
         rule.waitForIdle()
     }
     private fun install(vararg ids: String) {
@@ -88,7 +101,7 @@ class PluginsUiTest {
     /** Runs the text and gives what it wrote. */
     private fun run(language: String, text: String, from: Int = 0, to: Int = from, state: Runner.State = Runner.State.DONE): String {
         load(language, text, from, to)
-        menu("Run Code")
+        tool("Run Code")
         val began = System.currentTimeMillis()
         until(language) { model { plugins.runner.state != Runner.State.IDLE && !plugins.runner.active } }
         println("PLUGIN $language ${System.currentTimeMillis() - began} ms, in it ${model { plugins.runner.time }} ms")
@@ -98,13 +111,29 @@ class PluginsUiTest {
 
     @Test fun withoutAPluginItIsOffered() {
         load("python", "print(1)")
-        menu("Run Code")
+        tool("Run Code")
         rule.onNodeWithText("To run this code, install its plugin.").assertExists()
-        rule.onNodeWithText("Python 3.14").assertExists()
+        listed(hasText("Python 3.14"))
         rule.onNodeWithText("Close").performClick()
         load("batch", "dir")
-        menu("Run Code")
-        rule.onNodeWithText("Plugins run Python", substring = true).assertExists()
+        tool("Run Code")
+        rule.onNodeWithText("The Plugins window shows what can be run.", substring = true).assertExists()
+    }
+
+    @Test fun phpStaysOnlyWithWhoHasIt() {
+        load("php", "<?php echo 1;")
+        tool("Run Code")
+        rule.onNodeWithText("The Plugins window shows what can be run.", substring = true).assertExists()
+        rule.onNodeWithText("OK").performClick()
+        plugins()
+        listed(hasText("Python 3.14"))
+        rule.onNodeWithText("Runner for PHP 8.4").assertDoesNotExist()
+        rule.onNodeWithText("Close").performClick()
+        install("php")
+        assertEquals("1", run("php", "<?php echo 1;"))
+        plugins()
+        listed(hasContentDescription("Remove Runner for PHP 8.4"))
+        rule.onNodeWithContentDescription("Install Runner for PHP 8.4").assertDoesNotExist()
     }
 
     @Test fun onlyKnownPackagesAreInstalled() {
@@ -112,8 +141,9 @@ class PluginsUiTest {
         until("refused") { model { plugins.busy == null } }
         assertEquals("This file is not a plugin for this version of the app.", model { plugins.note })
         install("lua")
-        menu("Plugins...")
-        rule.onNodeWithContentDescription("Remove Lua 5.4").performScrollTo().performClick()
+        plugins()
+        listed(hasContentDescription("Remove Lua 5.4"))
+        rule.onNodeWithContentDescription("Remove Lua 5.4").performClick()
         rule.onNodeWithText("Remove").performClick()
         until("removed") { model { plugins.installed!!.isEmpty() } }
         assertFalse(File(app.filesDir, "plugins/lua").walk().any { it.isFile && it.name.endsWith(".wasm") })
@@ -147,7 +177,7 @@ class PluginsUiTest {
         install("js", "python", "php")
         for ((language, code) in listOf("javascript.js" to "console.log('on'); while (true);", "python" to "print('on')\nwhile True: pass", "php" to "<?php echo \"on\\n\"; while (true);")) {
             load(language, code)
-            menu("Run Code")
+            tool("Run Code")
             until("running") { model { plugins.runner.state == Runner.State.RUNNING } }
             until("shown at once") { model { "on" in plugins.runner.output.text } }
             scenario.recreate()
@@ -162,7 +192,7 @@ class PluginsUiTest {
     @Test fun aHugeOutputIsCutAndTheAppStaysAlive() {
         install("js")
         load("javascript.js", "while (true) console.log('x'.repeat(100));")
-        menu("Run Code")
+        tool("Run Code")
         until("cut") { model { plugins.runner.output.cut } }
         assertTrue(model { plugins.runner.output.lines.size <= 20_000 })
         model { plugins.runner.stop() }
@@ -203,11 +233,70 @@ class PluginsUiTest {
     }
 
     @Test fun wakaTimeSaysWhatItSendsAndStartsOnlyWithAKey() {
-        menu("WakaTime...")
+        rule.onNodeWithText("WakaTime").assertDoesNotExist()
+        plugins()
+        rule.onNodeWithContentDescription("Remove WakaTime").assertDoesNotExist()
+        rule.onNode(hasScrollToNodeAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasContentDescription("Install WakaTime"))
+        rule.onNodeWithContentDescription("Install WakaTime").performClick()
+        rule.onNodeWithText("Close").performClick()
+        scenario.recreate()
+        rule.onNodeWithText("WakaTime").performScrollTo().performClick()
         rule.onNodeWithText("Nothing is sent until you turn it on.", substring = true).assertExists()
         rule.onNodeWithText("Turn on").assertIsNotEnabled()
         assertFalse(model { settings.wakaTime })
         assertEquals(PluginCatalog.offers.size, PluginCatalog.releases.map { it.sha256 }.toSet().size)
+        rule.onNodeWithText("Close").performClick()
+        plugins()
+        rule.onNode(hasScrollToNodeAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasContentDescription("Remove WakaTime"))
+        rule.onNodeWithContentDescription("Remove WakaTime").performClick()
+        rule.onNodeWithText("Remove").performClick()
+        rule.onNodeWithText("Close").performClick()
+        rule.onNodeWithText("WakaTime").assertDoesNotExist()
+    }
+
+    @Test fun whoHadWakaTimeOnKeepsIt() {
+        model { settings.wakaTime = true; settings.wakaAdded = false }
+        assertTrue(model { Coding(app.filesDir, settings, Secret(app.getSharedPreferences("other", 0), "key"), viewModelScope, { documents.current }, { emptyList() }).installed })
+        model { settings.wakaTime = false; settings.wakaAdded = false }
+    }
+
+    @Test fun runAndStopAreInTheBarAndInTheRunMenu() {
+        install("js")
+        rule.onNodeWithContentDescription("Stop Code").assertIsNotEnabled()
+        load("javascript.js", "while (true);")
+        menu("Run Code")
+        until("running") { model { plugins.runner.state == Runner.State.RUNNING } }
+        rule.onNodeWithContentDescription("Run Code").assertIsNotEnabled()
+        tool("Stop Code")
+        assertEquals(Runner.State.STOPPED, model { plugins.runner.state })
+        tool("Run Code")
+        until("running again") { model { plugins.runner.state == Runner.State.RUNNING } }
+        menu("Stop Code")
+        assertEquals(Runner.State.STOPPED, model { plugins.runner.state })
+    }
+
+    @Test fun aSelectionInMorePiecesIsNotRun() {
+        install("js")
+        load("javascript.js", "console.log(1)\nconsole.log(2)")
+        model { with(documents.current) { edit(value, Multiple(listOf(Cursor(0), Cursor(15)))) } }
+        rule.waitForIdle()
+        tool("Run Code")
+        rule.onNodeWithText("Run Code needs one selection", substring = true).assertExists()
+        assertEquals(Runner.State.IDLE, model { plugins.runner.state })
+    }
+
+    @Test fun afterTheInstallationTheWindowTellsWhereRunIs() {
+        load("lua", "print(6 * 7)")
+        tool("Run Code")
+        rule.onNodeWithText("To run this code, install its plugin.").assertExists()
+        install("lua")
+        rule.waitForIdle()
+        rule.onNodeWithText("tap Run in the toolbar", substring = true).assertExists()
+        rule.onNode(hasText("Run Code") and hasAnyAncestor(isDialog())).assertDoesNotExist()
+        rule.onNodeWithText("Close").performClick()
+        tool("Run Code")
+        until("lua") { model { plugins.runner.state == Runner.State.DONE } }
+        assertEquals("42", model { plugins.runner.output.text }.trim())
     }
 
     /** Answers inside the phone instead of the internet, one request after another. */

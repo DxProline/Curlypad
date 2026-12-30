@@ -30,8 +30,8 @@ internal class JsonLexer(language: Language) : Lexer {
             val from = i
             val c = text[i]
             if (block) {
-                val close = text.indexOf("*/", i)
-                block = close < 0 || close + 2 > end
+                val close = text.lineIndexOf("*/", i, end)
+                block = close < 0
                 i = if (block) end else close + 2
                 out.add(comment, from, i)
             } else if (c == '"' || c == '\'' && comments) {
@@ -265,8 +265,8 @@ internal class BatchLexer(language: Language) : Lexer {
             val c = text[i]
             when {
                 c == '"' -> { quoted = !quoted; i++ }
-                c == '%' || c == '!' && text.indexOf('!', i + 1).let { it in i + 2 until end && text.substring(i + 1, it).all { w -> w.isWordPart() } } -> {
-                    val close = text.indexOf(c, i + 1)
+                c == '%' || c == '!' && text.lineIndexOf('!', i + 1, end).let { it in i + 2 until end && text.substring(i + 1, it).all { w -> w.isWordPart() } } -> {
+                    val close = text.lineIndexOf(c, i + 1, end)
                     i = when {
                         i + 1 < end && (text[i + 1].isDigit() || text[i + 1] == '*') -> i + 2
                         text.startsWith("%%", i) || text.startsWith("%~", i) -> {
@@ -345,7 +345,7 @@ internal class MakefileLexer(language: Language) : Lexer {
             val from = i
             if (text[i] == '#' && !command) { out.add(comment, i, end); return 0 }
             if (text.startsWith("$(", i) || text.startsWith($$"${", i)) {
-                val close = text.indexOf(if (text[i + 1] == '(') ')' else '}', i)
+                val close = text.lineIndexOf(if (text[i + 1] == '(') ')' else '}', i, end)
                 i = if (close in 0 until end) close + 1 else end
                 out.add(identifier, from, i)
             } else {
@@ -376,8 +376,8 @@ internal class TexLexer(language: Language) : Lexer {
             val from = i
             val c = text[i]
             if (inside) {
-                val close = text.indexOf("$$", i)
-                inside = close < 0 || close + 2 > end
+                val close = text.lineIndexOf("$$", i, end)
+                inside = close < 0
                 i = if (inside) end else close + 2
                 out.add(block, from, i)
             } else if (c == '\\' && i + 1 < end) {
@@ -387,7 +387,7 @@ internal class TexLexer(language: Language) : Lexer {
                 else {
                     val word = text.substring(from + 1, i)
                     if (latex && (word == "begin" || word == "end") && i < end && text[i] == '{') {
-                        i = text.indexOf('}', i).let { if (it in 0 until end) it + 1 else end }
+                        i = text.lineIndexOf('}', i, end).let { if (it in 0 until end) it + 1 else end }
                         out.add(tag, from, i)
                     } else out.add(command, from, i)
                 }
@@ -397,7 +397,7 @@ internal class TexLexer(language: Language) : Lexer {
             } else if (latex && c == '$') {
                 if (i + 1 < end && text[i + 1] == '$') { inside = true; i += 2; out.add(block, from, i) }
                 else {
-                    i = text.indexOf('$', i + 1).let { if (it in 0 until end) it + 1 else end }
+                    i = text.lineIndexOf('$', i + 1, end).let { if (it in 0 until end) it + 1 else end }
                     out.add(math, from, i)
                 }
             } else {

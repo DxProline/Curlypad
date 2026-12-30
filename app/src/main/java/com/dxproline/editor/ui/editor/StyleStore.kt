@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import com.dxproline.editor.data.storage.Settings
 import com.dxproline.editor.data.storage.replaceFile
 import com.dxproline.editor.styles.Override
+import com.dxproline.editor.styles.StyleRow
 import com.dxproline.editor.styles.StyleTable
 import com.dxproline.editor.styles.Theme
 import com.dxproline.editor.syntax.Language
@@ -99,12 +100,20 @@ class StyleStore(private val dir: File? = null, private val assets: AssetManager
     fun choose(dark: Boolean, name: String): Boolean =
         save(dark, name, changed(name), settings.globalStyles.split(',').mapNotNull { part -> Override.entries.firstOrNull { it.name == part } }.toSet())
 
-    /** The background of the text set in the Style Configurator gives way, or a new one from Settings > Appearance would not be seen. */
-    fun forgetPaper(dark: Boolean) {
+    /** The background of the text set in the Style Configurator gives way, or a new one from Settings > Appearance would not be seen. False when it could not be written. */
+    fun forgetPaper(dark: Boolean): Boolean {
         val own = changed(chosen(dark))
-        val rows = own.rows.map { if (it.lexer == null && it.name == "Default Style") it.copy(background = null) else it }
+        // The changed style stands for the whole one of the theme, so it has to get the background of the theme back.
+        val usual = if (chosen(dark) == standard(dark)) null else table(chosen(dark))?.named(null, "Default Style")?.firstOrNull()?.background
+        val rows = own.rows.map { if (it.lexer == null && it.name == "Default Style") it.copy(background = usual) else it }
         val global = settings.globalStyles.split(',').mapNotNull { part -> Override.entries.firstOrNull { it.name == part } }.toSet()
-        if (rows != own.rows || Override.BACKGROUND in global) save(dark, chosen(dark), StyleTable(rows, own.extensions), global - Override.BACKGROUND)
+        // The global background holds for both modes. The other one keeps it as its own.
+        if (Override.BACKGROUND in global) theme(!dark)?.let { other ->
+            val rest = changed(chosen(!dark))
+            val kept = rest.rows.filterNot { it.lexer == null && it.name == "Default Style" } + (other.row(null, "Default Style") ?: StyleRow(null, "Default Style", 32)).withBackground(other.paper)
+            if (!save(!dark, chosen(!dark), StyleTable(kept, rest.extensions), global)) return false
+        }
+        return rows == own.rows && Override.BACKGROUND !in global || save(dark, chosen(dark), StyleTable(rows, own.extensions), global - Override.BACKGROUND)
     }
 
     /** Returns what to tell the user. A theme with a name that is already there gets another one. */

@@ -23,7 +23,7 @@ import com.dxproline.editor.plugins.Runner
 import com.dxproline.editor.ui.components.Strip
 import com.dxproline.editor.ui.theme.*
 
-/** What the program of Plugins > Run Code writes. A tap on an error goes to its line. */
+/** What the program of Run > Run Code writes. A tap on an error goes to its line. */
 @Composable
 internal fun OutputPanel(runner: Runner, canRun: Boolean, asks: Boolean, input: String, change: (String) -> Unit, run: () -> Unit, copy: (String) -> Unit, open: (String) -> Unit, visit: (Int) -> Unit) {
     val output = runner.output
@@ -39,7 +39,7 @@ internal fun OutputPanel(runner: Runner, canRun: Boolean, asks: Boolean, input: 
         }
         if (runner.active) LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp))
         if (asks && asking) Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
-            Text(if (tooLong) "This is too long, the input holds at most 20,000 characters." else "Lines for input(), one for each call:", fontSize = 12.sp, color = if (tooLong) FailureInk else SoftInk)
+            Text(if (tooLong) "This is too long, the input holds at most 20,000 characters." else "What the program reads, line by line:", fontSize = 12.sp, color = if (tooLong) FailureInk else SoftInk)
             // The field lays out the whole text at once, a very long one would stop the app.
             BasicTextField(input, { if (it != input) { tooLong = it.length > 20_000; if (!tooLong) change(it) } }, Modifier.fillMaxWidth().heightIn(max = 90.dp).background(Paper).border(1.dp, Border).padding(6.dp).semantics { contentDescription = "Input of the program" },
                 textStyle = TextStyle(fontFamily = EditorFont, fontSize = 14.sp, color = Ink), cursorBrush = SolidColor(Ink))
@@ -47,7 +47,7 @@ internal fun OutputPanel(runner: Runner, canRun: Boolean, asks: Boolean, input: 
         val name = runner.job?.name.orEmpty()
         val status = when (runner.state) {
             Runner.State.IDLE -> "Run Code shows here what a program writes."
-            Runner.State.STARTING -> "Starting $name..."
+            Runner.State.STARTING -> if (runner.job?.plugin in setOf("c", "dotnet")) "Compiling $name, a large program can take a while..." else "Starting $name..."
             Runner.State.RUNNING -> "$name is running..."
             Runner.State.DONE -> "$name finished in ${duration(runner.time)}."
             Runner.State.FAILED -> "$name ended with an error."

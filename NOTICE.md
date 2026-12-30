@@ -60,9 +60,9 @@ SOFTWARE.
 
 ## Plugins
 
-The app itself contains none of the languages it can run. Plugins for Python, PHP, SQL, JavaScript, TypeScript, Lua and
-Ruby are separate packages with their own licenses. Each package holds the texts of its licenses in the folder licenses
-and names the place of its source code in plugin.json.
+The app itself contains none of the languages it can run. Each plugin is a
+separate package with its own licenses. It holds their texts in the folder licenses and names the place of its source
+code in plugin.json.
 
 ## Libraries inside the app
 

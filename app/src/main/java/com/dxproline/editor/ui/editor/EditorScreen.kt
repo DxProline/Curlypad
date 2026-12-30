@@ -71,6 +71,7 @@ import com.dxproline.editor.editor.EditResult
 import com.dxproline.editor.editor.Folding
 import com.dxproline.editor.editor.EditorController
 import com.dxproline.editor.lines.EditContext
+import com.dxproline.editor.plugins.PluginCatalog
 import com.dxproline.editor.lines.BookmarkLines
 import com.dxproline.editor.lines.EditMenu
 import com.dxproline.editor.lines.splitLines
@@ -78,6 +79,7 @@ import com.dxproline.editor.lines.canComment
 import com.dxproline.editor.ui.components.*
 import com.dxproline.editor.ui.theme.*
 import com.dxproline.editor.syntax.Languages
+import com.dxproline.editor.utils.readableDirectory
 import com.dxproline.editor.utils.readablePath
 import java.text.DateFormat
 import java.util.Date
@@ -223,9 +225,11 @@ fun EditorScreen(
     val search = manager.search
     val scope = rememberCoroutineScope()
     val context = LocalContext.current.applicationContext
-    LaunchedEffect(settings.backdrop) { if (settings.backdrop == Backdrop.PICTURE && picture == null) picture = Backdrops.load(context) }
-    val pictures = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch { Backdrops.take(context, uri)?.let { picture = it; settings.backdrop = Backdrop.PICTURE } ?: run { info = "The picture could not be used." } }
+    LaunchedEffect(settings.backdrop) {
+        if (settings.backdrop == Backdrop.PICTURE && picture == null) {
+            val loaded = Backdrops.load(context)
+            if (picture == null && settings.backdrop == Backdrop.PICTURE) picture = loaded
+        }
     }
     /** Raised with every request for the Find window, its field then takes the focus. */
     var searchOpened by rememberSaveable { mutableIntStateOf(0) }
@@ -239,11 +243,16 @@ fun EditorScreen(
         completion.index = actions.dictionaries.of(doc.language)
     }
     val menuIds = macros.ids
-    /** What to do with the next small file that is chosen. */
-    val reader = remember { arrayOfNulls<(String, String) -> Unit>(1) }
-    val smallPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        val use = reader[0]
-        if (uri != null && use != null) scope.launch { actions.readText(uri.toString())?.let { (name, text) -> use(name, text) } ?: run { info = "The file could not be read." } }
+    val imports = actions.imports
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        imports?.picked(uri?.toString())
+    }
+    val received = imports?.result
+    LaunchedEffect(received) {
+        if (received != null) {
+            if (received.languages.isEmpty()) imports.receive(received) { info = it.message.orEmpty() }
+            else window = "User Languages"
+        }
     }
     val exported = rememberSaveable { mutableStateOf("") }
     val smallCreator = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -252,16 +261,21 @@ fun EditorScreen(
         exported.value = ""
         if (uri != null) scope.launch { if (!actions.writeText(uri.toString(), text)) info = "The file could not be written." }
     }
-    fun chooseSmall(use: (String, String) -> Unit) {
-        reader[0] = use
-        try { smallPicker.launch(arrayOf("*/*")) } catch (_: ActivityNotFoundException) { info = "No system document picker is available." }
+    fun chooseImport(kind: EditorImports.Kind) {
+        if (imports == null || !imports.begin(kind)) return
+        try {
+            importPicker.launch(arrayOf(if (kind == EditorImports.Kind.PICTURE) "image/*" else "*/*"))
+        } catch (_: ActivityNotFoundException) {
+            imports.picked(null)
+            info = "No system document picker is available."
+        }
     }
     /** The language that Run Code had no plugin for. */
     var wanted by rememberSaveable { mutableStateOf<String?>(null) }
     val packagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) actions.plugins?.installFrom { context.contentResolver.openInputStream(uri) }
     }
-    fun importTheme() = chooseSmall { name, text -> info = actions.styles.importTheme(name, text) }
+    fun importTheme() = chooseImport(EditorImports.Kind.THEME)
     var playing by remember { mutableStateOf<Job?>(null) }
     /** Work that a command has started. A macro waits for it before its next step. */
     val pending = remember { arrayOfNulls<Job>(1) }
@@ -516,26 +530,30 @@ fun EditorScreen(
         if (name !in panels) panels = panels + name
         panel = name
     }
-    /** Plugins > Run Code runs the selected text or the whole document. */
+    /** Run > Run Code runs the selected text or the whole document. */
     fun runCode() {
         val plugins = actions.plugins ?: return
         val doc = manager.current
-        if (plugins.offerFor(doc.language) == null) {
-            info = "Plugins run Python, PHP, SQL, JavaScript, TypeScript, Lua and Ruby. Choose one of them in the Language menu."
-            return
-        }
         // The list is read right after the start of the app.
         if (plugins.installed == null) return
+        if (!plugins.runs(doc.language)) {
+            info = "This text has no language that Curlypad can run. Choose its language in the Language menu. The Plugins window shows what can be run."
+            return
+        }
         val plugin = plugins.installedFor(doc.language)
         if (plugin == null) {
             wanted = doc.language
             window = "Plugins"
             return
         }
+        if (doc.targets != null) {
+            info = "Run Code needs one selection in one piece. Without a selection it runs the whole file."
+            return
+        }
         val value = doc.value
-        val part = doc.targets == null && !value.selection.collapsed
+        val part = !value.selection.collapsed
         val code = if (part) value.text.substring(value.selection.min, value.selection.max) else value.text
-        val before = if (part) value.text.substring(0, value.selection.min).count { it == '\n' } else 0
+        val before = if (part) value.text.let { LineBreaks.countLines(it.substring(0, value.selection.min)) - 1 } else 0
         // A piece from the middle of a PHP file is still PHP.
         val whole = if (part && doc.language == "php" && "<?" !in code) "<?php $code" else code
         keyboard?.hide()
@@ -1012,7 +1030,9 @@ fun EditorScreen(
             "Rename" -> window = name
             "Copy path" -> put(path(doc))
             "Copy name" -> put(doc.name)
-            "Copy folder" -> path(doc).substringBeforeLast('/', "").let { if (it.isEmpty()) info = "The folder of this file is not known." else put(it) }
+            "Copy folder" -> doc.file?.let { readableDirectory(it.uri) }.let {
+                if (it == null) info = "The folder of this file is not known." else put(it)
+            }
             "Copy all names" -> put(manager.tabs.joinToString("\r\n") { it.name })
             "Copy all paths" -> put(manager.tabs.joinToString("\r\n", transform = ::path))
             "Restore Recent Closed File" -> manager.recent.firstOrNull()?.let { actions.open(listOf(it.uri)) }
@@ -1203,7 +1223,7 @@ fun EditorScreen(
         Column(Modifier.fillMaxSize().background(CanvasColor).safeDrawingPadding().imePadding()) {
             // Without this a hardware keyboard would start with File highlighted instead of the text.
             if (screen == null) Column(Modifier.focusProperties { onEnter = { cancelFocusChange() } }.focusGroup()) {
-                ClassicBars(manager, macros, opening, saving != null, checked, ::runAction, ::unavailable, ::requestClose)
+                ClassicBars(manager, macros, opening, saving != null, actions.plugins?.runner?.active == true, actions.coding?.installed == true, checked, ::runAction, ::unavailable, ::requestClose)
             }
             if (search.page != SearchState.Page.INCREMENTAL) SearchPanel(search, findFocus, ::runSearch, ::closeSearch)
             @Composable fun dock(modifier: Modifier) = PanelDock(panels, panel, { panel = it }, ::closePanel, modifier) { name ->
@@ -1213,7 +1233,7 @@ fun EditorScreen(
                         { apps?.view(FileMetadata(it.uri, it.name))?.let { text -> info = text } }, { apps?.explore(it.uri, it.folder)?.let { text -> info = text } }, actions::tidyFolders) { info = it }
                     "Document List" -> DocumentList(manager, ::runAction)
                     "Output" -> actions.plugins?.let { plugins ->
-                        OutputPanel(plugins.runner, plugins.offerFor(doc.language) != null, doc.language == "python", plugins.input, { plugins.input = it }, ::runCode, { put(it) }, { manager.create(); manager.current.edit(TextFieldValue(it)) }, ::visitCode)
+                        OutputPanel(plugins.runner, plugins.runs(doc.language), doc.language in PluginCatalog.reading, plugins.input, { plugins.input = it }, ::runCode, { put(it) }, { manager.create(); manager.current.edit(TextFieldValue(it)) }, ::visitCode)
                     }
                     "Function List" -> FunctionList(doc, settings.sortFunctions, { settings.sortFunctions = it }) { from, to ->
                         doc.edit(doc.value.copy(selection = TextRange(from, to), composition = null))
@@ -1311,7 +1331,7 @@ fun EditorScreen(
             "Windows" -> WindowsDialog(manager, { tabs -> saveQueue = tabs.filter { it.modified }.map { it.id } }, ::closeAll, { put(it) }) { window = null }
             "Summary" -> SummaryDialog(doc, actions) { window = null }
             "Preferences" -> PreferencesDialog(actions.settings, { window = "Backups" }) { window = null }
-            "Plugins" -> actions.plugins?.let { PluginsDialog(it, wanted, { packagePicker.launch(arrayOf("*/*")) }) { it.note = null; window = null } }
+            "Plugins" -> actions.plugins?.let { PluginsDialog(it, actions.coding, wanted, { try { packagePicker.launch(arrayOf("*/*")) } catch (_: ActivityNotFoundException) { info = "No system document picker is available." } }) { it.note = null; window = null } }
             "WakaTime" -> actions.coding?.let { WakaTimeDialog(it) { window = null } }
             "Search Engine" -> PreferencesDialog(actions.settings, { window = "Backups" }, Page.SEARCH) { window = null }
             "Backups" -> BackupsDialog(actions) { window = null }
@@ -1349,7 +1369,7 @@ fun EditorScreen(
             NppMenu.CHANGE_MACRO, NppMenu.CHANGE_COMMAND -> SavedDialog(NppMenu.shown(window!!), if (window == NppMenu.CHANGE_MACRO) macros.saved.map { Macros.MACRO + it.name } else macros.commands.map { Macros.RUN + it.name },
                 { changing = it; window = "Change Saved" }, { if (!macros.delete(it)) info = NOT_STORED }) { window = null }
             "Appearance" -> AppearanceDialog(settings, actions.styles, {
-                try { pictures.launch(arrayOf("image/*")) } catch (_: ActivityNotFoundException) { info = "No system document picker is available." }
+                chooseImport(EditorImports.Kind.PICTURE)
             }, { window = "Style Configurator" }) { window = null }
             "Style Configurator" -> StyleConfigurator(actions.styles, dark, ::importTheme) { window = null }
             "Shortcut Mapper" -> ShortcutMapperDialog(macros, { changing = it; window = "Change Keys" }) { window = null }
@@ -1361,7 +1381,7 @@ fun EditorScreen(
                     if (if (saved) macros.change(command, name, keys) else macros.assign(command, keys)) { window = "Shortcut Mapper"; null } else NOT_STORED
                 }) { window = "Shortcut Mapper" }
             }
-            "User Languages" -> UserLanguageDialog(actions.styles, Languages[doc.language].user?.name?.takeIf { it != Languages.UNDEFINED }, ::chooseSmall, { name, xml ->
+            "User Languages" -> UserLanguageDialog(actions.styles, Languages[doc.language].user?.name?.takeIf { it != Languages.UNDEFINED }, imports, { chooseImport(EditorImports.Kind.LANGUAGE) }, { name, xml ->
                 exported.value = xml
                 try { smallCreator.launch("$name.xml") } catch (_: ActivityNotFoundException) { exported.value = ""; info = "No system document picker is available." }
             }) { window = null }

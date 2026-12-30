@@ -1,0 +1,23 @@
+{
+  "name": "curlypad-languages",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@6over3/zeroperl-ts": "^1.0.10",
+    "@beetlebug/ztcl": "^1.0.0-beta.30",
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
+    "@specy/mips": "^4.3.0",
+    "@specy/risc-v": "^4.3.0",
+    "@specy/x86": "^7.0.0",
+    "biwascheme": "^0.8.3",
+    "coffeescript": "^2.7.1",
+    "diff": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "just-bash": "^3.6.5",
+    "quickjs-emscripten-core": "^0.32.0",
+    "sprintf-js": "^1.1.3",
+    "webr": "^0.6.1"
+  }
+}

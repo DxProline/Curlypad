@@ -326,7 +326,7 @@ internal class CodeLexer(language: Language, private val syntax: Syntax) : Lexer
             if (c in syntax.variables && i + 1 < end && (text[i + 1].isWordPart() || text[i + 1] in "{$@!?#*")) {
                 var next = i + 1
                 if (text[next] == '{') {
-                    next = text.indexOf('}', next).let { if (it in 0 until end) it + 1 else end }
+                    next = text.lineIndexOf('}', next, end).let { if (it in 0 until end) it + 1 else end }
                     // The default in ${name-"text"} is a usual text, its quotes may close on another line.
                     if (syntax.arithmetic) next = (i + 2 until next).firstOrNull { text[it] in "\"'`\\" } ?: next
                 } else if (!text[next].isWordPart()) next = if (c == '$') next + 1 else i
@@ -411,7 +411,7 @@ internal class CodeLexer(language: Language, private val syntax: Syntax) : Lexer
         val found = syntax.quotes.indexOfFirst { it.open.at(text, i, end) }
         if (found < 0 || !syntax.shortCharacters || text[i] != '\'') return found
         val escaped = text.getOrNull(i + 1) == '\\'
-        val close = text.indexOf('\'', i + if (escaped) 3 else 2)
+        val close = text.lineIndexOf('\'', i + if (escaped) 3 else 2, minOf(i + 13, end))
         return if (close in 0 until end && (escaped && close <= i + 12 || close == i + 2 ||
                 close == i + 3 && text[i + 1].isHighSurrogate())) found else -1
     }

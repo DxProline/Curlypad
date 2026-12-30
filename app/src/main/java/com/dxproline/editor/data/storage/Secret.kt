@@ -17,6 +17,8 @@ class Secret(private val stored: SharedPreferences, private val name: String) {
     private val alias = "curlypad.$name"
     private fun store() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
 
+    val kept get() = stored.contains(name)
+
     /** Empty when there is none or when it cannot be read anymore. */
     fun read(): String = try {
         val parts = stored.getString(name, null)?.split(' ')?.map { Base64.decode(it, Base64.NO_WRAP) }

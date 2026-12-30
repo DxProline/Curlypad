@@ -22,6 +22,18 @@ class Tokens(private val collect: Boolean = true) {
     }
 }
 
+/** Looking for a closing sign must stop at the line boundary even when it is absent.
+ * Scanning the remaining document on every line of a long comment is quadratic. */
+internal fun String.lineIndexOf(c: Char, start: Int, end: Int): Int {
+    for (i in start until end) if (this[i] == c) return i
+    return -1
+}
+
+internal fun String.lineIndexOf(mark: String, start: Int, end: Int): Int {
+    for (i in start..end - mark.length) if (startsWith(mark, i)) return i
+    return -1
+}
+
 internal fun Char.isWordPart() = isLetterOrDigit() || this == '_'
 
 /** Position after the number that starts at [from]. */

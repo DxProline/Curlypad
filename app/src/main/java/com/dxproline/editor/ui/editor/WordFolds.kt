@@ -2,6 +2,7 @@ package com.dxproline.editor.ui.editor
 
 import com.dxproline.editor.syntax.Tokens
 import com.dxproline.editor.syntax.isWordPart
+import com.dxproline.editor.syntax.lineIndexOf
 import com.dxproline.editor.syntax.matchPart
 
 /** Finds the blocks of languages where words open and close them. The words count only outside texts and comments, which the colors know. */
@@ -334,7 +335,7 @@ internal class SqlFolds(index: LineIndex, colors: Highlighter, add: (Int, Int, I
             '(' -> open(")", at)
             ')' -> closeBracket(")", at)
             // A name in brackets may be a keyword.
-            '[' -> return text.indexOf(']', at).let { if (it in at until end) it + 1 else at + 1 }
+            '[' -> return text.lineIndexOf(']', at, end).let { if (it in at until end) it + 1 else at + 1 }
         }
         return at + 1
     }

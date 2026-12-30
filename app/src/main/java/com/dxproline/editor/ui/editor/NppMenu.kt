@@ -63,7 +63,7 @@ internal class NppMenu(val label: String, val children: List<NppMenu>? = null, v
         private val shownNames = mapOf("Zoom In (Ctrl+Mouse Wheel Up)" to "Zoom In", "Zoom Out (Ctrl+Mouse Wheel Down)" to "Zoom Out",
             "Redact Selection █ (Shift: ●)" to "Redact Selection █ (hold: ●)", "Read-Only in Notepad++" to "Read-Only",
             "Explorer" to "File Manager", "About Notepad++" to "About", "Window" to "Tabs", "Windows..." to "Documents...", "Recent Window" to "Recent Tab", "Search Results Window" to "Search Results", "?" to "Help",
-            "Move to Recycle Bin" to "Delete File...", "Monitoring (tail -f)" to "Monitoring", "Open in Default Viewer" to "Open in Another App...",
+            "Move to Recycle Bin" to "Delete File...", "Run..." to "Run App or Link...", "Monitoring (tail -f)" to "Monitoring", "Open in Default Viewer" to "Open in Another App...",
             "Notepad++ User Defined Languages Collection" to "More Languages (online)", "Open Containing Folder in Explorer" to "Open Containing Folder",
             CHANGE_MACRO to "Rename/Delete Macro...", CHANGE_COMMAND to "Rename/Delete Command...")
         fun shown(label: String) = NppMenu(label).shown
@@ -88,11 +88,19 @@ internal class NppMenu(val label: String, val children: List<NppMenu>? = null, v
         /** The Settings menu with the window that Notepad++ does not have. */
         fun withAppearance(menu: NppMenu): NppMenu = NppMenu(menu.label, menu.children.orEmpty().flatMap { if (it.label == "Preferences...") listOf(it, NppMenu("Appearance...")) else listOf(it) })
 
-        /** The app has its own plugins, those of Notepad++ do not run on Android. */
-        fun withPlugins(menus: List<NppMenu>): List<NppMenu> {
-            val own = listOf("Run Code", "Stop Code", "Output", "-", "Plugins...", "WakaTime...").map { NppMenu(it) }
-            if (menus.any { it.label == PLUGINS }) return menus.map { if (it.label == PLUGINS) NppMenu(PLUGINS, own + NppMenu("-") + it.children.orEmpty()) else it }
-            return menus.flatMap { if (it.label == "Window") listOf(NppMenu(PLUGINS, own), it) else listOf(it) }
+        /**
+         * What Notepad++ does not have: running the code in the Run menu, and the plugins of this app, those of Notepad++
+         * do not run on Android. An entry with a command and without a menu opens its window at once. [wakaTime] tells whether it is installed.
+         */
+        fun withPlugins(menus: List<NppMenu>, wakaTime: Boolean = false): List<NppMenu> {
+            val run = listOf("Run Code", "Stop Code", "Output", "-").map { NppMenu(it) }
+            val own = listOfNotNull(NppMenu(PLUGINS, command = PLUGINS), if (wakaTime) NppMenu("WakaTime", command = "WakaTime") else null)
+            return menus.flatMap { when (it.label) {
+                "Run" -> listOf(NppMenu("Run", run + it.children.orEmpty()))
+                PLUGINS -> emptyList()
+                "Window" -> own + it
+                else -> listOf(it)
+            } }
         }
         private const val PLUGINS = "Plugins"
 
@@ -202,7 +210,7 @@ internal class NppMenu(val label: String, val children: List<NppMenu>? = null, v
         private val ownNames = mapOf(SYMBOLS + "Show Indent Guide" to "Indent guide")
 
         private val commands = mapOf(
-            "Plugins/Run Code" to "Run Code", "Plugins/Stop Code" to "Stop Code", "Plugins/Output" to "Output", "Plugins/Plugins..." to "Plugins", "Plugins/WakaTime..." to "WakaTime",
+            "Run/Run Code" to "Run Code", "Run/Stop Code" to "Stop Code", "Run/Output" to "Output",
             "View/Focus on Another View" to "Other View", "View/Move/Clone Current Document/Move to Other View" to "Move to Other View",
             "View/Move/Clone Current Document/Clone to Other View" to "Clone to Other View", "View/Zoom/Synchronize Across Views" to "Sync Zoom",
             "View/Synchronize Vertical Scrolling" to "Sync Vertical", "View/Synchronize Horizontal Scrolling" to "Sync Horizontal",

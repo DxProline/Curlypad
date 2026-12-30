@@ -186,7 +186,7 @@ internal fun AppearanceDialog(settings: Settings, store: StyleStore, choosePictu
             Dots("Accent color", rgb(settings.skin.palette(dark).accent), Accents, settings.accent.takeIf { it >= 0 }) { settings.accent = it ?: -1 }
             Heading(if (dark) "Text background (dark mode)" else "Text background (light mode)")
             val paper = (if (dark) settings.darkPaper else settings.lightPaper).takeIf { it >= 0 }
-            Dots("Background", if (paper == null) CanvasColor else rgb(settings.skin.palette(dark).canvas), if (dark) DarkPapers else LightPapers, paper) { store.forgetPaper(dark); if (dark) settings.darkPaper = it ?: -1 else settings.lightPaper = it ?: -1 }
+            Dots("Background", if (paper == null) CanvasColor else rgb(settings.skin.palette(dark).canvas), if (dark) DarkPapers else LightPapers, paper) { if (!store.forgetPaper(dark)) problem = true else if (dark) settings.darkPaper = it ?: -1 else settings.lightPaper = it ?: -1 }
             Spacer(Modifier.height(8.dp))
             Words(Backdrop.entries, settings.backdrop, Backdrop::label) { if (it == Backdrop.PICTURE && picture == null) choosePicture() else settings.backdrop = it }
             if (settings.backdrop != Backdrop.PLAIN) Row(verticalAlignment = Alignment.CenterVertically) {

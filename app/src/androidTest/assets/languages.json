@@ -1,0 +1,795 @@
+{
+ "asm": [
+  {
+   "title": "x86 hello",
+   "language": "asm",
+   "code": "section .data\nmsg: db \"Ahoj ěšč\", 10\nlen equ $ - msg\nsection .text\nglobal _start\n_start:\n  mov rax, 1\n  mov rdi, 1\n  mov rsi, msg\n  mov rdx, len\n  syscall\n  mov rax, 60\n  xor rdi, rdi\n  syscall\n",
+   "want": [
+    "Ahoj ěšč"
+   ]
+  },
+  {
+   "title": "x86 main, bss, rodata, loop",
+   "language": "asm",
+   "code": "default rel\nsection .rodata\nnl: db 10\nsection .bss\nbuf: resb 20\nsection .text\nglobal main\nmain:\n  xor eax,eax\n  mov ecx,100\n.l: add rax,rcx\n  loop .l\n  lea rsi,[buf+19]\n  mov rbx,10\n.d: xor edx,edx\n  div rbx\n  add dl,48\n  mov [rsi],dl\n  dec rsi\n  test rax,rax\n  jnz .d\n  inc rsi\n  lea rdx,[buf+20]\n  sub rdx,rsi\n  mov eax,1\n  mov edi,1\n  syscall\n  xor eax,eax\n  ret\n",
+   "want": [
+    "5050"
+   ]
+  },
+  {
+   "title": "x86 32 bit lesson with int 0x80",
+   "language": "asm",
+   "code": "section .text\nglobal _start\n_start:\n mov edx,len\n mov ecx,msg\n mov ebx,1\n mov eax,4\n int 0x80\n mov ebx,0\n mov eax,1\n int 80h\nsection .data\nmsg db \"Hello, world!\",0xa\nlen equ $-msg\n",
+   "want": [
+    "Hello, world!"
+   ]
+  },
+  {
+   "title": "x86 input",
+   "language": "asm",
+   "code": "section .bss\nb: resb 64\nsection .text\nglobal _start\n_start:\n xor eax,eax\n xor edi,edi\n mov rsi,b\n mov edx,64\n syscall\n mov rdx,rax\n mov eax,1\n mov edi,1\n mov rsi,b\n syscall\n mov eax,60\n mov edi,3\n syscall\n",
+   "want": [
+    "Ráďa",
+    "Exit code 3"
+   ],
+   "input": "Ráďa\n",
+   "fails": true
+  },
+  {
+   "title": "x86 syntax error",
+   "language": "asm",
+   "code": "section .text\nglobal _start\n_start:\n  mov rax, 1\n  foo rbx\n",
+   "want": [
+    {
+     "re": "main\\.asm:5: error"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "x86 crash",
+   "language": "asm",
+   "code": "section .text\nglobal _start\n_start:\n  xor rax, rax\n  mov rbx, [rax]\n  ret\n",
+   "want": [
+    "Segmentation fault",
+    "main.asm:5"
+   ],
+   "fails": true
+  },
+  {
+   "title": "x86 printf missing",
+   "language": "asm",
+   "code": "extern printf\nsection .text\nglobal _start\n_start:\n  call printf\n",
+   "want": [
+    "undefined symbol 'printf'"
+   ],
+   "fails": true
+  },
+  {
+   "title": "x86 endless",
+   "language": "asm",
+   "code": "section .text\nglobal _start\n_start:\n  jmp _start\n",
+   "want": [
+    ""
+   ],
+   "endless": true
+  },
+  {
+   "title": "x86 long run",
+   "language": "asm",
+   "code": "section .text\nglobal _start\n_start:\n  mov rcx, 25000000\n.l: dec rcx\n  jnz .l\n  mov eax,60\n  mov edi,7\n  syscall\n",
+   "want": [
+    "Exit code 7"
+   ],
+   "fails": true
+  },
+  {
+   "title": "mips",
+   "language": "asm",
+   "code": ".data\nm: .asciiz \"Součet: \"\n.text\nmain:\n  li $t0, 0\n  li $t1, 100\nl: add $t0,$t0,$t1\n  addi $t1,$t1,-1\n  bgtz $t1,l\n  li $v0,4\n  la $a0,m\n  syscall\n  li $v0,1\n  move $a0,$t0\n  syscall\n  li $v0,5\n  syscall\n  move $a0,$v0\n  li $v0,1\n  syscall\n  li $v0,10\n  syscall\n",
+   "want": [
+    "Součet: 505042"
+   ],
+   "input": "42"
+  },
+  {
+   "title": "mips error",
+   "language": "asm",
+   "code": ".text\nmain:\n  li $t0, 1\n  foo $t1\n",
+   "want": [
+    "main.asm:4: error"
+   ],
+   "fails": true
+  },
+  {
+   "title": "mips endless",
+   "language": "asm",
+   "code": "main: li $t0,1\nl: j l\n",
+   "want": [
+    ""
+   ],
+   "endless": true
+  },
+  {
+   "title": "mips crash",
+   "language": "asm",
+   "code": "main: li $t0,1\n lw $t1,0($t0)\n",
+   "want": [
+    {
+     "re": "main\\.asm:2|line 2"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "riscv",
+   "language": "asm",
+   "code": ".data\nm: .string \"Ahoj ěšč \"\n.text\nmain:\n  la a0,m\n  li a7,4\n  ecall\n  li a0,42\n  li a7,1\n  ecall\n  li a7,10\n  ecall\n",
+   "want": [
+    "Ahoj ěšč 42"
+   ]
+  },
+  {
+   "title": "riscv by comment, error",
+   "language": "asm",
+   "code": "# arch: riscv\n.text\nmain:\n  bar a0\n",
+   "want": [
+    "main.asm:4: error"
+   ],
+   "fails": true
+  }
+ ],
+ "c": [
+  {
+   "title": "C hello",
+   "language": "c",
+   "code": "#include <stdio.h>\n#include <math.h>\n#include <time.h>\nint main(void){ printf(\"Ahoj ěšč %.3f %d\\n\", sqrt(2), clock()>=0); return 0; }",
+   "want": [
+    "Ahoj ěšč 1.414 1"
+   ]
+  },
+  {
+   "title": "C input",
+   "language": "c",
+   "code": "#include <stdio.h>\nint main(){ char j[50]; int n; scanf(\"%49s %d\",j,&n); printf(\"%s %d\\n\",j,n*2); }",
+   "want": [
+    "Ráďa 42"
+   ],
+   "input": "Ráďa 21\n"
+  },
+  {
+   "title": "C error",
+   "language": "c",
+   "code": "#include <stdio.h>\nint main(){\n  int x = \"a\" + ;\n  foo(x);\n}",
+   "want": [
+    {
+     "re": "(^|\\n)main\\.c:3:\\d+: error"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "C link error",
+   "language": "c",
+   "code": "int foo(int);\nint main(){ return foo(1); }",
+   "want": [
+    "undefined symbol: foo"
+   ],
+   "fails": true
+  },
+  {
+   "title": "C files, malloc, signal",
+   "language": "c",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <signal.h>\nint main(){ FILE*f=fopen(\"a.txt\",\"w\"); fputs(\"soubor\",f); fclose(f); char b[20]={0}; f=fopen(\"a.txt\",\"r\"); fgets(b,20,f); puts(b); int*p=malloc(1000000*sizeof(int)); p[999999]=7; printf(\"%d\\n\",p[999999]); free(p); qsort(b,6,1,(int(*)(const void*,const void*))strcmp); }",
+   "want": [
+    "soubor",
+    "7"
+   ]
+  },
+  {
+   "title": "C setjmp",
+   "language": "c",
+   "code": "#include <setjmp.h>\n#include <stdio.h>\njmp_buf b; void f(){ longjmp(b,5);} int main(){ int r=setjmp(b); if(!r) f(); printf(\"skok %d\\n\",r); }",
+   "want": [
+    "skok 5"
+   ]
+  },
+  {
+   "title": "C crash",
+   "language": "c",
+   "code": "#include <stdio.h>\nint f(int n){ volatile char a[1000]; a[0]=n; return f(n+1)+a[0]; }\nint main(){ puts(\"pred\"); return f(0); }",
+   "want": [
+    "pred"
+   ],
+   "fails": true
+  },
+  {
+   "title": "C exit code",
+   "language": "c",
+   "code": "int main(){ return 3; }",
+   "want": [
+    "Exit code 3"
+   ],
+   "fails": true
+  },
+  {
+   "title": "C endless",
+   "language": "c",
+   "code": "int main(){ volatile int i=0; while(1) i++; }",
+   "want": [
+    ""
+   ],
+   "endless": true
+  },
+  {
+   "title": "C++ exceptions, STL",
+   "language": "cpp",
+   "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\n#include <stdexcept>\n#include <format>\nusing namespace std;\nint f(int x){ if(x>2) throw runtime_error(\"moc ěšč\"); return x; }\nint main(){ string j; int n; cin>>j>>n; map<string,int> m{{j,n}}; for(auto&[a,b]:m) cout<<a<<\" \"<<b<<\"\\n\"; try{ f(n);}catch(const exception&e){cout<<\"chyceno: \"<<e.what()<<endl;} vector<int> v{3,1,2}; ranges::sort(v); for(int x:v) cout<<x; cout<<format(\"{:05.2f}\",3.14159)<<endl; }",
+   "want": [
+    "Ráďa 5",
+    "chyceno: moc ěšč",
+    "12303.14"
+   ],
+   "input": "Ráďa 5"
+  },
+  {
+   "title": "C++ bits/stdc++.h",
+   "language": "cpp",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ vector<int> v(5); iota(v.begin(),v.end(),1); cout<<accumulate(v.begin(),v.end(),0)<<endl; }",
+   "want": [
+    "15"
+   ]
+  },
+  {
+   "title": "C++ uncaught",
+   "language": "cpp",
+   "code": "#include <stdexcept>\nint main(){ throw std::runtime_error(\"nikdo mě nechytil\"); }",
+   "want": [
+    "nikdo mě nechytil"
+   ],
+   "fails": true
+  },
+  {
+   "title": "C++ error",
+   "language": "cpp",
+   "code": "#include <vector>\nint main(){\n  std::vector<int> v;\n  v.pus_back(1);\n}",
+   "want": [
+    "main.cpp:4:5: error"
+   ],
+   "fails": true
+  }
+ ],
+ "perl": [
+  {
+   "title": "hello",
+   "language": "perl",
+   "code": "use strict; use warnings; use utf8; binmode STDOUT, \":utf8\";\nmy %h=(a=>1,b=>2); print \"Ahoj ěšč $^V\\n\"; print join(\",\", map {\"$_=$h{$_}\"} sort keys %h), \"\\n\"; use List::Util qw(sum); print sum(1..100),\"\\n\"; printf \"%s\\n\", \"abc123\" =~ /(\\d+)/;",
+   "want": [
+    "Ahoj ěšč v5",
+    "a=1,b=2",
+    "5050",
+    "123"
+   ]
+  },
+  {
+   "title": "input",
+   "language": "perl",
+   "code": "my $j=<STDIN>; chomp $j; print \"Ahoj $j\\n\"; while(<>){ print \"> $_\" }",
+   "want": [
+    "Ahoj Ráďa",
+    "> dva"
+   ],
+   "input": "Ráďa\ndva\n"
+  },
+  {
+   "title": "modules",
+   "language": "perl",
+   "code": "use Data::Dumper; use POSIX qw(floor); use Time::HiRes; print Dumper([floor(2.7)]); print POSIX::strftime(\"%Y-%m-%d %H:%M %V\", 5,4,3,30,11,126),\"\\n\"; use Encode; print length(decode_utf8(\"ěšč\")), length(encode(\"UTF-8\", \"a\")),\"\\n\"; use Time::Piece; print gmtime(0)->ymd,\"\\n\";  eval { require JSON::PP; print JSON::PP->new->encode({a=>[1,2]}),\"\\n\" } or print \"bez JSON $@\";",
+   "want": [
+    "2",
+    "2026-12-30 03:04 53",
+    "31",
+    "1970-01-01",
+    "{\"a\":[1,2]}"
+   ]
+  },
+  {
+   "title": "runtime error",
+   "language": "perl",
+   "code": "use strict;\nprint \"pred\\n\";\ndie \"chyba\";",
+   "want": [
+    "pred",
+    "chyba at main.pl line 3"
+   ],
+   "fails": true
+  },
+  {
+   "title": "syntax error",
+   "language": "perl",
+   "code": "use strict;\nmy $x = 1;\nprint $y;\n",
+   "want": [
+    {
+     "re": "main\\.pl line 3"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "exit",
+   "language": "perl",
+   "code": "print \"x\\n\"; exit 4;",
+   "want": [
+    "Exit code 4"
+   ],
+   "fails": true
+  },
+  {
+   "title": "endless",
+   "language": "perl",
+   "code": "while(1){}",
+   "want": [
+    ""
+   ],
+   "endless": true
+  }
+ ],
+ "go": [
+  {
+   "title": "hello",
+   "language": "go",
+   "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n)\n\ntype P struct{ N string; V int }\n\nfunc (p P) String() string { return p.N + \"!\" }\n\nfunc m[T any](a []T, f func(T) T) []T { for i := range a { a[i] = f(a[i]) }; return a }\n\nfunc main() {\n\ta := []int{3, 1, 2}\n\tsort.Ints(a)\n\tfmt.Println(\"Ahoj ěšč\", a, strings.ToUpper(\"žluť\"), P{\"Jan\", 1})\n\tfmt.Println(m([]int{1, 2}, func(x int) int { return x * 2 }))\n\tc := make(chan int)\n\tgo func() { for i := 0; i < 3; i++ { c <- i }; close(c) }()\n\ts := 0\n\tfor x := range c { s += x }\n\tfmt.Println(\"soucet\", s)\n}\n",
+   "want": [
+    "Ahoj ěšč [1 2 3] ŽLUŤ",
+    "[2 4]",
+    "soucet 3"
+   ]
+  },
+  {
+   "title": "input",
+   "language": "go",
+   "code": "package main\nimport (\"bufio\";\"fmt\";\"os\")\nfunc main(){ r:=bufio.NewScanner(os.Stdin); for r.Scan(){ fmt.Println(\"Ahoj\", r.Text()) } }",
+   "want": [
+    "Ahoj Ráďa"
+   ],
+   "input": "Ráďa\n"
+  },
+  {
+   "title": "Scan input",
+   "language": "go",
+   "code": "package main\nimport \"fmt\"\nfunc main(){ var a,b int; fmt.Scan(&a,&b); fmt.Println(a+b) }",
+   "want": [
+    "42"
+   ],
+   "input": "40 2\n"
+  },
+  {
+   "title": "error",
+   "language": "go",
+   "code": "package main\nimport \"fmt\"\nfunc main(){\n\tvar x int = \"a\"\n\tfmt.Println(x)\n}",
+   "want": [
+    {
+     "re": "main\\.go:4:\\d+"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "panic",
+   "language": "go",
+   "code": "package main\nimport \"fmt\"\nfunc main(){\n\ta := []int{1}\n\ti := 5\n\tfmt.Println(\"pred\")\n\tfmt.Println(a[i])\n}",
+   "want": [
+    "pred",
+    "index out of range"
+   ],
+   "fails": true
+  },
+  {
+   "title": "os.Exit",
+   "language": "go",
+   "code": "package main\nimport (\"fmt\";\"os\")\nfunc main(){ fmt.Println(\"x\"); os.Exit(3) }",
+   "want": [
+    "x",
+    "Exit code 3"
+   ],
+   "fails": true
+  },
+  {
+   "title": "endless",
+   "language": "go",
+   "code": "package main\nfunc main(){ for { } }",
+   "want": [
+    ""
+   ],
+   "endless": true
+  }
+ ],
+ "tcl": [
+  {
+   "title": "hello",
+   "language": "tcl",
+   "code": "puts \"Ahoj ěšč [expr {6*7}]\"\nset l [lsort {c a b}]\nputs $l\nproc f n { if {$n<2} {return $n}; expr {[f [expr {$n-1}]]+[f [expr {$n-2}]]} }\nputs [f 15]\nputs [dict get {a 1 b 2} b]\nputs [string toupper žluť]",
+   "want": [
+    "Ahoj ěšč 42",
+    "a b c",
+    "610"
+   ]
+  },
+  {
+   "title": "error",
+   "language": "tcl",
+   "code": "puts pred\nset x 1\nputs $y\n",
+   "want": [
+    "pred",
+    "can't read \"y\""
+   ],
+   "fails": true
+  },
+  {
+   "title": "endless",
+   "language": "tcl",
+   "code": "while 1 {}",
+   "want": [
+    ""
+   ],
+   "endless": true
+  },
+  {
+   "title": "no files",
+   "language": "tcl",
+   "code": "puts [catch {exec ls} m]; puts $m",
+   "want": [
+    "1"
+   ]
+  },
+  {
+   "title": "input",
+   "language": "tcl",
+   "code": "gets stdin j\nputs \"Ahoj $j\"",
+   "want": [
+    "Ahoj Ráďa"
+   ],
+   "input": "Ráďa\n"
+  }
+ ],
+ "coffee": [
+  {
+   "title": "hello",
+   "language": "coffeescript",
+   "code": "square = (x) -> x * x\nconsole.log \"Ahoj ěšč #{square 5}\"\nconsole.log (n for n in [1..5] when n % 2)\nclass A\n  constructor: (@n) ->\n  hi: -> console.log \"Já #{@n}\"\nnew A(\"Jan\").hi()\nsetTimeout (-> console.log \"potom\"), 50",
+   "want": [
+    "Ahoj ěšč 25",
+    "[1,3,5]",
+    "Já Jan",
+    "potom"
+   ]
+  },
+  {
+   "title": "syntax error",
+   "language": "coffeescript",
+   "code": "x = 1\ny = (\n",
+   "want": [
+    {
+     "re": "main\\.coffee:\\d+"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "runtime error",
+   "language": "coffeescript",
+   "code": "x = null\n\nconsole.log \"pred\"\nx.foo()",
+   "want": [
+    "pred",
+    "main.coffee:4"
+   ],
+   "fails": true
+  },
+  {
+   "title": "endless",
+   "language": "coffeescript",
+   "code": "loop\n  1",
+   "want": [
+    ""
+   ],
+   "endless": true
+  }
+ ],
+ "scheme": [
+  {
+   "title": "hello",
+   "language": "scheme",
+   "code": "(display \"Ahoj ěšč \") (display (map (lambda (x) (* x x)) (list 1 2 3))) (newline)\n(define (f n) (if (< n 2) n (+ (f (- n 1)) (f (- n 2)))))\n(display (f 15)) (newline) (let loop ((i 0)) (if (< i 3) (begin (display i) (loop (+ i 1)))))\n(call/cc (lambda (k) (k 1))) (define-macro (sw a b) `(list ,b ,a)) (write (sw 1 \"x\"))",
+   "want": [
+    "Ahoj ěšč (1 4 9)",
+    "610",
+    "012",
+    "(\"x\" 1)"
+   ]
+  },
+  {
+   "title": "error",
+   "language": "scheme",
+   "code": "(display \"pred\")\n(display neznamy)",
+   "want": [
+    "pred",
+    "neznamy"
+   ],
+   "fails": true
+  },
+  {
+   "title": "syntax error",
+   "language": "scheme",
+   "code": "(display (+ 1 2)",
+   "want": [
+    ""
+   ],
+   "fails": true
+  },
+  {
+   "title": "input",
+   "language": "scheme",
+   "code": "(define j (read-line)) (display (string-append \"Ahoj \" j))",
+   "want": [
+    "Ahoj Ráďa"
+   ],
+   "input": "Ráďa\n"
+  },
+  {
+   "title": "endless",
+   "language": "scheme",
+   "code": "(let l () (l))",
+   "want": [
+    ""
+   ],
+   "endless": true
+  }
+ ],
+ "shell": [
+  {
+   "title": "hello",
+   "language": "bash",
+   "code": "name=\"ěšč\"\necho \"Ahoj $name\"\nfor i in 1 2 3; do echo -n \"$i \"; done; echo\nf() { local x=$1; echo $((x*2)); }\nf 21\na=(b a c); printf \"%s\\n\" \"${a[@]}\" | sort | head -1\necho \"x y\" | awk '{print $2}'; echo abc | sed s/b/X/ | tr a-z A-Z\ncat > t.txt <<X\nradek\nX\ngrep -c radek t.txt; [[ -f t.txt ]] && echo je",
+   "want": [
+    "Ahoj ěšč",
+    "1 2 3",
+    "42",
+    "AXC",
+    "je"
+   ]
+  },
+  {
+   "title": "input",
+   "language": "bash",
+   "code": "read j\necho \"Ahoj $j\"",
+   "want": [
+    "Ahoj Ráďa"
+   ],
+   "input": "Ráďa\n"
+  },
+  {
+   "title": "error",
+   "language": "bash",
+   "code": "echo pred\nneznamy_prikaz\nexit 3",
+   "want": [
+    "pred",
+    "command not found",
+    "Exit code 3"
+   ],
+   "fails": true
+  },
+  {
+   "title": "syntax error",
+   "language": "bash",
+   "code": "echo a\nif true; then\necho b\n",
+   "want": [
+    ""
+   ],
+   "fails": true
+  },
+  {
+   "title": "endless",
+   "language": "bash",
+   "code": "while true; do :; done",
+   "want": [
+    ""
+   ],
+   "endless": true
+  },
+  {
+   "title": "no internet",
+   "language": "bash",
+   "code": "curl https://example.com",
+   "want": [
+    ""
+   ],
+   "fails": true
+  }
+ ],
+ "r": [
+  {
+   "title": "hello",
+   "language": "r",
+   "code": "x <- c(3, 1, 2)\ncat(\"Ahoj ěšč\", mean(x), \"\\n\")\nprint(sort(x))\nm <- matrix(1:4, 2)\nprint(solve(m))\ndf <- data.frame(a = 1:3, b = c(\"x\", \"y\", \"z\"))\ndf\nsummary(lm(mpg ~ wt, mtcars))$r.squared\nprint(sapply(1:3, function(i) i^2))\nformat(as.Date(\"2026-12-30\"), \"%d.%m.%Y\")",
+   "want": [
+    "Ahoj ěšč 2",
+    "[1] 1 2 3",
+    "0.7528",
+    "[1] 1 4 9",
+    "30.12.2026"
+   ]
+  },
+  {
+   "title": "input",
+   "language": "r",
+   "code": "j <- readLines(file(\"stdin\"), n = 1)\ncat(\"Ahoj\", j, \"\\n\")",
+   "want": [
+    "Ahoj Ráďa"
+   ],
+   "input": "Ráďa\n"
+  },
+  {
+   "title": "error",
+   "language": "r",
+   "code": "cat(\"pred\\n\")\nf <- function(x) stop(\"moje chyba\")\nf(1)",
+   "want": [
+    "pred",
+    "Error in f(1) : moje chyba"
+   ],
+   "fails": true
+  },
+  {
+   "title": "syntax error",
+   "language": "r",
+   "code": "x <- 1\ny <- (2 +\n",
+   "want": [
+    ""
+   ],
+   "fails": true
+  },
+  {
+   "title": "plot, time, regex",
+   "language": "r",
+   "code": "print(format(as.POSIXct(0, tz = \"Europe/Prague\"), \"%H:%M %Z\"))\ncat(toupper(\"žluť\"), sprintf(\"%05.2f\", pi), gsub(\"[0-9]+\", \"#\", \"a12b\"), \"\\n\")\nset.seed(1); print(round(runif(2), 3)); print(paste0(\"x\", 1:3)); warning(\"pozor\")\nplot(1:3)",
+   "want": [
+    "01:00 CET",
+    "ŽLUŤ 03.14 a#b",
+    "0.266 0.372",
+    "pozor",
+    "no window for plots"
+   ],
+   "fails": true
+  },
+  {
+   "title": "quit",
+   "language": "r",
+   "code": "cat(\"x\\n\"); quit(status = 3)",
+   "want": [
+    "x"
+   ],
+   "fails": true
+  },
+  {
+   "title": "endless",
+   "language": "r",
+   "code": "while (TRUE) {}",
+   "want": [
+    ""
+   ],
+   "endless": true
+  }
+ ],
+ "dotnet": [
+  {
+   "title": "C# hello",
+   "language": "cs",
+   "code": "var l = new List<int> { 3, 1, 2 };\nl.Sort();\nConsole.WriteLine($\"Ahoj ěšč {string.Join(\",\", l)} {l.Sum()}\");\nforeach (var g in \"banán\".GroupBy(c => c).OrderBy(g => g.Key)) Console.Write($\"{g.Key}{g.Count()} \");\nConsole.WriteLine();\nConsole.WriteLine(new P(\"Jan\", 5) with { V = 6 });\nConsole.WriteLine($\"{Math.PI:F3} {\"žluť\".ToUpper()} {new DateTime(2026,12,30):yyyy-MM-dd}\");\ntry { object o = null; o.ToString(); } catch (NullReferenceException) { Console.WriteLine(\"chyceno\"); }\nint[] a = new int[2]; try { a[int.Parse(\"5\")] = 1; } catch (IndexOutOfRangeException) { Console.WriteLine(\"mez\"); }\nConsole.WriteLine(l.Count switch { 3 => \"tři\", _ => \"jiné\" });\nrecord P(string N, int V);",
+   "want": [
+    "Ahoj ěšč 1,2,3 6",
+    "P { N = Jan, V = 6 }",
+    "3.142 ŽLUŤ 2026-12-30",
+    "chyceno",
+    "mez",
+    "tři"
+   ]
+  },
+  {
+   "title": "C# class, input",
+   "language": "cs",
+   "code": "using System;\nnamespace A {\n  class Program {\n    static void Main(string[] args) {\n      var j = Console.ReadLine(); int n = int.Parse(Console.ReadLine());\n      Console.WriteLine(\"Ahoj \" + j + \" \" + n * 2);\n    }\n  }\n}",
+   "want": [
+    "Ahoj Ráďa 42"
+   ],
+   "input": "Ráďa\n21\n"
+  },
+  {
+   "title": "C# async",
+   "language": "cs",
+   "code": "class P { static async System.Threading.Tasks.Task<int> Main() { await Task.Delay(50); Console.WriteLine(\"potom \" + await Task.Run(() => 7)); return 0; } }",
+   "want": [
+    "potom 7"
+   ]
+  },
+  {
+   "title": "C# waiting",
+   "language": "cs",
+   "code": "var t = Task.Run(() => 6 * 7); Console.WriteLine(t.Result);\nConsole.WriteLine(Enumerable.Range(1, 100).AsParallel().Sum());\nThread.Sleep(100); Console.WriteLine(\"spal\");\nlock (t) Console.WriteLine(\"zamek\");",
+   "want": [
+    "42",
+    "5050",
+    "spal",
+    "zamek"
+   ]
+  },
+  {
+   "title": "C# error",
+   "language": "cs",
+   "code": "class P {\n  static void Main() {\n    int x = \"a\";\n  }\n}",
+   "want": [
+    {
+     "re": "main\\.cs:3:13: error CS0029"
+    }
+   ],
+   "fails": true
+  },
+  {
+   "title": "C# exception",
+   "language": "cs",
+   "code": "class P {\n  static void F() { throw new InvalidOperationException(\"moje\"); }\n  static void Main() {\n    Console.WriteLine(\"pred\");\n    F();\n  }\n}",
+   "want": [
+    "pred",
+    "Unhandled exception. System.InvalidOperationException: moje",
+    "main.cs:line 2"
+   ],
+   "fails": true
+  },
+  {
+   "title": "C# exit",
+   "language": "cs",
+   "code": "Console.WriteLine(\"x\");\nEnvironment.Exit(3);\nConsole.WriteLine(\"ne\");",
+   "want": [
+    "x",
+    "Exit code 3"
+   ],
+   "fails": true
+  },
+  {
+   "title": "C# endless",
+   "language": "cs",
+   "code": "while (true) { }",
+   "want": [
+    ""
+   ],
+   "endless": true
+  },
+  {
+   "title": "C# no internet",
+   "language": "cs",
+   "code": "var c = new System.Net.Http.HttpClient();\nConsole.WriteLine(await c.GetStringAsync(\"https://example.com/\"));",
+   "want": [
+    "Unhandled exception"
+   ],
+   "fails": true
+  },
+  {
+   "title": "VB hello",
+   "language": "vb",
+   "code": "Module P\n  Sub Main()\n    Dim l = New List(Of Integer) From {3, 1, 2}\n    l.Sort()\n    Console.WriteLine(\"Ahoj ěšč \" & String.Join(\",\", l))\n    For i = 1 To 3 : Console.Write(i & \" \") : Next\n    Console.WriteLine(Len(\"abc\") & \" \" & Console.ReadLine())\n  End Sub\nEnd Module",
+   "want": [
+    "Ahoj ěšč 1,2,3",
+    "1 2 3 3 Ráďa"
+   ],
+   "input": "Ráďa\n"
+  },
+  {
+   "title": "VB error",
+   "language": "vb",
+   "code": "Module P\n  Sub Main()\n    Dim x As Integer = foo\n  End Sub\nEnd Module",
+   "want": [
+    {
+     "re": "main\\.vb:3:\\d+: error BC30451"
+    }
+   ],
+   "fails": true
+  }
+ ]
+}

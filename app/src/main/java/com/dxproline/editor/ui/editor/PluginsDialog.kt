@@ -26,24 +26,33 @@ import com.dxproline.editor.wakatime.WakaTime
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private const val WAKATIME = "wakatime"
+
 private fun megabytes(bytes: Long) = "%.1f MB".format(java.util.Locale.ROOT, maxOf(bytes, 100_000L) / 1_000_000.0)
 
-/** Plugins > Plugins... Nothing is downloaded before the user asks for it. [wanted] is the language that was to be run. */
+/** The Plugins window. Nothing is installed from the start and nothing is downloaded before the user asks for it. [wanted] is the language that was to be run. */
 @Composable
-internal fun PluginsDialog(plugins: Plugins, wanted: String?, choose: () -> Unit, dismiss: () -> Unit) {
+internal fun PluginsDialog(plugins: Plugins, coding: Coding?, wanted: String?, choose: () -> Unit, dismiss: () -> Unit) {
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
     val installed = plugins.installed
-    val offers = remember(wanted) { PluginCatalog.offers.sortedByDescending { wanted != null && wanted in it.languages } }
+    val offers = remember(wanted, installed) {
+        PluginCatalog.offers.filter { one -> one.public || installed.orEmpty().any { it.id == one.release.id } }.sortedWith(compareBy({ wanted == null || wanted !in it.languages }, { it.name.removePrefix("Runner for ").lowercase() }))
+    }
     offers.firstOrNull { it.release.id == removing }?.let { one ->
         AlertDialog({ removing = null }, text = { Text("Remove ${one.name}? You can install it again.") },
             confirmButton = { TextButton({ plugins.remove(one.release.id); removing = null }) { Text("Remove") } }, dismissButton = { TextButton({ removing = null }) { Text("Cancel") } })
         return
     }
+    if (removing == WAKATIME && coding != null) {
+        AlertDialog({ removing = null }, text = { Text("Remove WakaTime? Its key and the records that were not sent yet are deleted.") },
+            confirmButton = { TextButton({ coding.remove(); removing = null }) { Text("Remove") } }, dismissButton = { TextButton({ removing = null }) { Text("Cancel") } })
+        return
+    }
+    val ready = wanted != null && installed.orEmpty().any { wanted in it.languages }
     AlertDialog(dismiss, title = { Text("Plugins", fontSize = 20.sp) }, text = {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Text(if (wanted != null && installed != null && installed.none { wanted in it.languages }) "To run this code, install its plugin." else "Optional add-ons that run your code. Install only what you need.", fontSize = 14.sp)
-                if (!PluginCatalog.published) Text("The packages cannot be downloaded yet. Install them from a file.", Modifier.padding(top = 6.dp), fontSize = 13.sp)
+                Text(if (wanted != null && installed != null && !ready) "To run this code, install its plugin." else if (ready) "The plugin is installed. Close this window and tap Run in the toolbar." else "Nothing here is installed until you choose it. Install only what you need.", fontSize = 14.sp)
                 plugins.note?.let { Text(it, Modifier.padding(top = 6.dp), MaterialTheme.colorScheme.primary, fontSize = 14.sp) }
                 if (plugins.busy == "") Row(verticalAlignment = Alignment.CenterVertically) {
                     LinearProgressIndicator({ plugins.progress }, Modifier.weight(1f))
@@ -63,18 +72,29 @@ internal fun PluginsDialog(plugins: Plugins, wanted: String?, choose: () -> Unit
                         }
                         val update = here != null && plugins.updateOf(id)
                         if (plugins.busy == id) TextButton(plugins::cancel) { Text("Cancel") }
-                        else if (here == null || update) { if (PluginCatalog.published) TextButton({ plugins.install(id) }, Modifier.semantics { contentDescription = "Install ${one.name}" }, plugins.busy == null) { Text(if (update) "Update" else "Install") } }
+                        else if (here == null || update) TextButton({ plugins.install(id) }, Modifier.semantics { contentDescription = "Install ${one.name}" }, plugins.busy == null) { Text(if (update) "Update" else "Install") }
                         if (here != null && plugins.busy != id) TextButton({ removing = id }, Modifier.semantics { contentDescription = "Remove ${one.name}" }, plugins.busy == null) { Text("Remove") }
                     }
                     if (plugins.busy == id) LinearProgressIndicator({ plugins.progress }, Modifier.fillMaxWidth())
                 }
             }
-            item { Text("A plugin runs without the internet and cannot see your files. SQL works with an empty database in the memory.", fontSize = 12.sp) }
+            if (coding != null) item(WAKATIME) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("WakaTime", fontWeight = FontWeight.Medium)
+                        Text("Measures the time you spend coding. Needs an account at wakatime.com and the internet.", fontSize = 13.sp)
+                        Text(if (coding.installed) "Installed, it is in the menu at the top" else "Nothing to download, it adds WakaTime to the menu at the top", fontSize = 12.sp)
+                    }
+                    if (coding.installed) TextButton({ removing = WAKATIME }, Modifier.semantics { contentDescription = "Remove WakaTime" }) { Text("Remove") }
+                    else TextButton(coding::install, Modifier.semantics { contentDescription = "Install WakaTime" }) { Text("Install") }
+                }
+            }
+            item { Text("Plugins that run code work without the internet and cannot see your files. SQL works with an empty database in the memory.", fontSize = 12.sp) }
         }
     }, confirmButton = { TextButton(dismiss) { Text("Close") } }, dismissButton = { TextButton(choose, enabled = plugins.busy == null) { Text("Install from file...") } })
 }
 
-/** Plugins > WakaTime... It says what is sent before anything can be. */
+/** The WakaTime window. It says what is sent before anything can be. */
 @Composable
 internal fun WakaTimeDialog(coding: Coding, dismiss: () -> Unit) {
     // Not kept with the state of the window, Android writes that to the storage.
@@ -98,7 +118,7 @@ internal fun WakaTimeDialog(coding: Coding, dismiss: () -> Unit) {
             }, fontWeight = FontWeight.Medium)
             else if (problem) Text("Could not save the key.", color = MaterialTheme.colorScheme.error)
             OutlinedTextField(key, { key = it; problem = false }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(if (on) "New API key" else "API key") },
-                supportingText = { Text("From wakatime.com, Settings, API Key.") }, visualTransformation = PasswordVisualTransformation(),
+                supportingText = { Text("From wakatime.com, Settings, API Key." + if (on) " Records that still wait are sent with the new key. For another account, turn WakaTime off first, that deletes them." else "") }, visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password))
             Row(Modifier.fillMaxWidth().toggleable(hide, role = Role.Checkbox) { hide = it }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(hide, null)

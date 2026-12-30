@@ -58,7 +58,9 @@ class Settings(private val stored: SharedPreferences? = null) {
         Setting(name, default, Int::toString) { it.toIntOrNull()?.takeIf(allowed) }
 
     var look by choice("look", Look.LIGHT)
-    /** Plugins > WakaTime. Nothing is sent before the user turns it on. */
+    /** WakaTime is a plugin without a package. Its code is in the app, but nothing of it is seen or started before it is installed. */
+    var wakaAdded by flag("wakaAdded", false)
+    /** Nothing is sent before the user turns it on. */
     var wakaTime by flag("wakaTime", false)
     var wakaHide by flag("wakaHide", false)
     /** Settings > Appearance. */

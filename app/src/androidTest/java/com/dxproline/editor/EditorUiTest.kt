@@ -92,7 +92,7 @@ class EditorUiTest {
         type("abc")
         val menus = NppMenu
         menus.complete = true
-        val tree = menus.parse(app.resources.openRawResource(R.raw.npp_menu).bufferedReader().use { it.readText() })
+        val tree = menus.withPlugins(menus.parse(app.resources.openRawResource(R.raw.npp_menu).bufferedReader().use { it.readText() }))
         var checked = 0
         fun walk(path: List<String>, items: List<NppMenu>) {
             // One entry of a submenu proves that it works. Every third submenu is visited, all of them would take five minutes.

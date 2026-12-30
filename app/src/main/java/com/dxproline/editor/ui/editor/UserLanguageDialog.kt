@@ -41,7 +41,7 @@ private val LanguagesSaver = Saver<SnapshotStateList<UserLanguage>, String>({ Us
 
 /** Language > User Defined Language > Define your language... */
 @Composable
-internal fun UserLanguageDialog(store: StyleStore, start: String?, read: (then: (name: String, text: String) -> Unit) -> Unit, export: (name: String, xml: String) -> Unit, dismiss: () -> Unit) {
+internal fun UserLanguageDialog(store: StyleStore, start: String?, imports: EditorImports?, read: () -> Unit, export: (name: String, xml: String) -> Unit, dismiss: () -> Unit) {
     val all = rememberSaveable(saver = LanguagesSaver) { Languages.user.mapNotNull { it.user }.toMutableStateList() }
     var name by rememberSaveable { mutableStateOf(start ?: all.firstOrNull()?.name) }
     var page by rememberSaveable { mutableIntStateOf(0) }
@@ -53,6 +53,19 @@ internal fun UserLanguageDialog(store: StyleStore, start: String?, read: (then: 
     fun change(edit: UserLanguage.() -> UserLanguage) { if (at >= 0) { all[at] = all[at].edit(); problem = null } }
     /** A name that is not used yet. */
     fun free(wanted: String) = generateSequence(1) { it + 1 }.map { if (it == 1) wanted else "$wanted ($it)" }.first { one -> one != "User-Defined" && all.none { it.name.equals(one, true) } && Languages.all.none { it.user == null && it.menu == one } }
+
+    val received = imports?.result
+    LaunchedEffect(received) {
+        if (received != null && received.languages.isNotEmpty()) {
+            imports.receive(received) { result ->
+                result.languages.forEach { one ->
+                    all += one.copy(attrs = one.attrs + ("name" to free(one.name)))
+                    name = all.last().name
+                }
+                problem = null
+            }
+        }
+    }
 
     @Composable fun words(label: String, key: String) {
         OutlinedTextField(now!!.keywords(key), { text -> change { withKeywords(key, text) } }, Modifier.fillMaxWidth(), maxLines = 6, label = { Text(label) })
@@ -80,11 +93,7 @@ internal fun UserLanguageDialog(store: StyleStore, start: String?, read: (then: 
                 TextButton({ naming = "" }) { Text("Create New...") }
                 TextButton({ naming = now?.name }, enabled = now != null) { Text("Rename") }
                 TextButton({ removing = true }, enabled = now != null) { Text("Remove") }
-                TextButton({ read { file, text ->
-                    val found = UserLanguages.read(text).getOrNull()?.toList().orEmpty()
-                    if (found.isEmpty()) problem = "\"$file\" is not a Notepad++ language file."
-                    else found.forEach { one -> all += one.copy(attrs = one.attrs + ("name" to free(one.name))); name = all.last().name }
-                } }) { Text("Import...") }
+                TextButton(read) { Text("Import...") }
                 TextButton({ UserLanguages.write(listOf(now!!)).onSuccess { export(now.name, it) }.onFailure { problem = "This language could not be saved." } }, enabled = now != null) { Text("Export...") }
             }
             if (now != null) key(now.name) {
