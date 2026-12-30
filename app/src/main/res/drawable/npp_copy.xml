@@ -1,0 +1,26 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M0.5,0.5H6.5L9.5,3.5V11.5H0.5Z" android:fillColor="#FFFFFFFF" android:strokeWidth="1" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="0.5" android:startY="0.5" android:endX="9.5" android:endY="11.5" android:startColor="#FF7FAADF" android:endColor="#FF2F66C6" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M2,2H5.4L8,4.6V10H2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0.5" android:startY="0.5" android:endX="9.5" android:endY="11.5" android:startColor="#FFBFDDFC" android:endColor="#FFDCE6F9" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M6.5,0.5V3.5H9.5Z" android:fillColor="#FFCDE6FF" android:strokeColor="#FF4B7FCB" android:strokeWidth="0.8" android:strokeLineJoin="round" />
+    <path android:pathData="M6.5,4.5H12.5L15.5,7.5V15.5H6.5Z" android:fillColor="#FFFFFFFF" android:strokeWidth="1" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="6.5" android:startY="4.5" android:endX="15.5" android:endY="15.5" android:startColor="#FF7FAADF" android:endColor="#FF2F66C6" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M8,6H11.4L14,8.6V14H8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="6.5" android:startY="4.5" android:endX="15.5" android:endY="15.5" android:startColor="#FFBFDDFC" android:endColor="#FFDCE6F9" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M12.5,4.5V7.5H15.5Z" android:fillColor="#FFCDE6FF" android:strokeColor="#FF4B7FCB" android:strokeWidth="0.8" android:strokeLineJoin="round" />
+</vector>

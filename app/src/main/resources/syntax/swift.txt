@@ -1,0 +1,22 @@
+PREPROCESSOR|804000||0|FFCFAF
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+TYPE WORD|8000FF||0|CEDF99||type1
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+VERBATIM|000000||0|93E0E3
+REGEX|000000||1|C89191
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+PREPROCESSOR COMMENT|008000||0|7F9F7F
+PREPROCESSOR COMMENT DOC|008080||0|7F9F7F
+
+instre1 class deinit enum extension func import init internal let operator private protocol public static struct subscript typealias var keywordclass.swift.statements=break case continue default do else fallthrough for if in return switch where while
+type1 as dynamicType false is nil self Self super true __COLUMN__ __FILE__ __FUNCTION__ __LINE__
+type2 associativity convenience dynamic didSet final get infix inout lazy left mutating none nonmutating optional override postfix precedence prefix Protocol required right set Type unowned weak willSet

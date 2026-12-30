@@ -1,0 +1,43 @@
+DEFAULT|FF0000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+NUMBER|FF0000||0|8CD0D3
+OPERATOR|000080||1|9F9D6D
+IDENTIFIER|004080||0|CEDF99
+SCALAR|FF8000||0|E3CEAB
+ARRAY|CF34CF||0|CC9393
+HASH|8080C0||0|FFCFAF
+SYMBOL TABLE|FF0000||1|DCDCCC
+PROTOTYPE|000080||1|CEDF99
+COMMENT LINE|008000||0|7F9F7F
+STRING SINGLEQUOTE|808080||2|DCA3A3
+STRING DOUBLEQUOTE|808080||0|CC9393
+STRING BACKTICKS|FFFF00|808080|1|DCDCCC
+STRING Q|804080||2|DCA3A3
+STRING QQ|804080||0|CC9393
+STRING QX|8000FF|FFEEEC|0|DCDCCC
+STRING QR|8080FF|F8FEDE|0|CC9393
+STRING QW|CF34CF||0|FFC3C3
+REGEX MATCH|8080FF|F8FEDE|0|CC9393
+REGEX SUBSTITUTION|8080C0|FFEEEC|0|CC9393
+TRANSLATION|8080C0|FFEEEC|0|CC9393
+HEREDOC DELIMITER|550055|EEEEFF|1|FFC3C3|303030
+HEREDOC SINGLEQUOTE|7F007F|EEEEFF|2|DCA3A3|303030
+HEREDOC DOUBLEQUOTE|7F007F|EEEEFF|0|CC9393|303030
+HEREDOC BACKTICK|8000FF|FFEEEC|0|DCDCCC|303030
+VAR IN STRING|808080||3|CC9393
+VAR IN REGEX|8080FF|F8FEDE|3|CC9393
+VAR IN REGEX SUBSTITUTION|8080C0|FFEEEC|3|CC9393
+VAR IN BACKTICKS|FFFF00|808080|3|DCDCCC
+VAR IN HEREDOC DOUBLEQUOTE|7F007F|EEEEFF|3|CC9393|303030
+VAR IN HEREDOC BACKTICK|8000FF|FFEEEC|3|DCDCCC|303030
+VAR IN STRING QQ|804080||3|CC9393
+VAR IN STRING QX|8000FF|FFEEEC|3|DCDCCC
+VAR IN STRING QR|8080FF|F8FEDE|3|CC9393
+FORMAT IDENTIFIER|C000C0||2|9FBF9F
+FORMAT BODY|C000C0|FFF0FF|0|9FBF9F
+DATA SECTION|808080||0|DCDCCC
+POD|000000||0|7F9F7F
+POD VERBATIM|004000|EEFFEE|0|9FBF9F
+ERROR|FF80C0||3|EBD6EB
+
+instre1 ADJUST AUTOLOAD BEGIN CHECK DESTROY END INIT UNITCHECK __CLASS__ __DATA__ __END__ __FILE__ __LINE__ __PACKAGE__ __SUB__ abs accept alarm all and any atan2 attributes autodie autouse base bigfloat bigint bignum bigrat bind binmode bless blib break builtin bytes caller catch charnames chdir chmod chomp chop chown chr chroot class close closedir cmp connect constant continue cos crypt dbmclose dbmopen default defer defined delete deprecate diagnostics die do dump each else elseif elsif encoding endgrent endhostent endnetent endprotoent endpwent endservent eof eq eval evalbytes exec exists exit exp experimental fc fcntl feature field fields fileno filetest finally flock for foreach fork format formline ge getc getgrent getgrgid getgrnam gethostbyaddr gethostbyname gethostent getlogin getnetbyaddr getnetbyname getnetent getpeername getpgrp getppid getpriority getprotobyname getprotobynumber getprotoent getpwent getpwnam getpwuid getservbyname getservbyport getservent getsockname getsockopt given glob gmtime goto grep gt hex if import index int integer ioctl isa join keys kill last lc lcfirst le length less lib link listen local locale localtime lock log lstat lt m map meta_notation method mkdir mro msgctl msgget msgrcv msgsnd my ne next no not oct ok open opendir ops or ord our overload overloading pack package parent perlfaq pipe pop pos print printf prototype push q qq qr quotemeta qw qx rand re read readdir readline readlink readpipe recv redo ref rename require reset return reverse rewinddir rindex rmdir s say scalar seek seekdir select semctl semget semop send setgrent sethostent setnetent setpgrp setpriority setprotoent setpwent setservent setsockopt shift shmctl shmget shmread shmwrite shutdown sigtrap sin size sleep socket socketpair sort splice split sprintf sqrt srand stable stat state strict study sub subs substr symlink syscall sysopen sysread sysseek system syswrite tell telldir threads tie tied time times tr truncate try uc ucfirst umask undef unless unlink unpack unshift untie until use utf8 utime values vars vec version vmsish wait waitpid wantarray warn warnings when while write x xor y

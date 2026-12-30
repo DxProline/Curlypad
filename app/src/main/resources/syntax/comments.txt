@@ -1,0 +1,82 @@
+actionscript	//	/*	*/
+ada	--		
+asm	;		
+asp	'		
+autoit	;	#CS	#CE
+avs	#	/*	*/
+baanc	|		
+bash	#		
+batch	REM		
+c	//	/*	*/
+caml		(*	*)
+cmake	#		
+cobol	*>		
+csound	;		
+coffeescript	#		
+cpp	//	/*	*/
+cs	//	/*	*/
+css		/*	*/
+d	//	/*	*/
+erlang	%		
+errorlist	#		
+escseq	#		
+forth	\	(	)
+fortran	!		
+fortran77	C		
+go	//	/*	*/
+gui4cli	//		
+haskell	--		
+hollywood	;	/*	*/
+html		<!--	-->
+ini	;		
+inno	;		
+java	//	/*	*/
+javascript	//	/*	*/
+javascript.js	//	/*	*/
+json5	//	/*	*/
+jsp	//	/*	*/
+kix	;		
+lisp	;		
+latex	%		
+lua	--		
+makefile	#		
+matlab	%		
+mssql	--	/*	*/
+mmixal	%		
+nim	#		
+nncrontab	\		
+nsis	;	/*	*/
+oscript	//	/*	*/
+objc	//	/*	*/
+pascal		{	}
+perl	#		
+php	//	/*	*/
+postscript	%		
+powershell	#	<#	#>
+props	#		
+python	#		
+gdscript	#		
+r	#		
+raku	#	`{	}
+rebol	;		
+registry	;;		
+rc	//	/*	*/
+ruby	#		
+rust	//	/*	*/
+sas	*	/*	*/
+scheme	;		
+smalltalk		"	"
+fcST	//	(*	*)
+spice	*		
+sql	--	/*	*/
+swift	//	/*	*/
+tcl	#		
+tex	%		
+toml	#		
+vb	'		
+typescript	//	/*	*/
+verilog	//	/*	*/
+vhdl	--	/*	*/
+visualprolog	%	/*	*/
+xml		<!--	-->
+yaml	#		

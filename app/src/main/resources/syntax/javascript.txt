@@ -1,0 +1,15 @@
+DEFAULT|000000|F2F4FF|0|DCDCCC
+NUMBER|FF0000|F2F4FF|0|8CD0D3
+WORD|000000|F2F4FF|0|DCDCCC
+KEYWORD|000080|F2F4FF|3|CEDF99||instre1
+DOUBLE STRING|808080|F2F4FF|0|CC9393
+SINGLE STRING|808080|F2F4FF|0|CC9393
+TEMPLATE LIT. (CLIENT)|808080|F2F4FF|0|CC9393
+TEMPLATE LIT. (SERVER)|808080|F2F4FF|0|CC9393
+SYMBOLS|000000|F2F4FF|1|DFC47D
+REGEX|8000FF|F2F4FF|0|CC9393
+COMMENT|008000|F2F4FF|0|7F9F7F
+COMMENT LINE|008000|F2F4FF|0|7F9F7F
+COMMENT DOC|008080|F2F4FF|0|7F9F7F
+
+instre1 abstract async await boolean break byte case catch char class const continue debugger default delete do double else enum export extends final finally float for function goto if implements import in instanceof int interface let long native new null of package private protected public return short static super switch synchronized this throw throws transient try typeof var void volatile while with true false prototype yield

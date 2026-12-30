@@ -1,0 +1,21 @@
+PREPROCESSOR|804000||0|FFCFAF
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+TYPE WORD|8000FF||0|CEDF99||type1
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+VERBATIM|000000||0|CC9393
+REGEX|000000||1|C89191
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+PREPROCESSOR COMMENT|008000||0|7F9F7F
+PREPROCESSOR COMMENT DOC|008080||0|7F9F7F
+
+instre1 abstract add alias as ascending async await base break case catch checked continue default delegate descending do dynamic else event explicit extern false finally fixed for foreach from get global goto group if implicit in interface internal into is join let lock nameof namespace new null object operator orderby out override params partial private protected public readonly ref remove return sealed select set sizeof stackalloc switch this throw true try typeof unchecked unsafe using value virtual when where while yield
+type1 bool byte char class const decimal double enum float int long nint nuint sbyte short static string struct uint ulong ushort var void

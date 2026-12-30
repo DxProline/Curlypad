@@ -1,0 +1,18 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT|007F00||0|7F9F7F
+NUMBER|007F7F||0|8CD0D3
+KEYWORD1|00007F||0|DFC47D||instre1
+STRING|7F007F||0|CC9393
+OPERATOR|000000||0|9F9D6D
+IDENTIFIER|000000||0|DCDCCC
+KEYWORD2|7F7F00||0|BEC89E||instre2
+KEYWORD3|00007F||0|DFDFDF||type1
+KEYWORD4|00007F||0|FDCEAE||type2
+CONSTANT|007F7F||0|DCA3A3
+LABEL|7F7F00||0|CEDF99
+ERROR|000000|FFA448|0|EDD6ED
+HEXNUMBER|007F7F||0|8CD0D3
+BINNUMBER|007F7F||0|8CD0D3
+
+instre1 and break case continue data datasection declare declarecdll declaredll default deftype dim else elseif end enddatasection endenumeration endif endinterface endprocedure endselect endstructure endstructureunion enumeration extends fakereturn for foreach forever global gosub goto if includebinary includefile includepath interface newlist next or procedure procedurecdll proceduredll procedurereturn protected read repeat restore return select shared static step structure structureunion to until wend while xincludefile
+instre2 compilercase compilerdefault compilerelse compilerendif compilerendselect compilerif compilerselect

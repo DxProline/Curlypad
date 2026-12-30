@@ -1,0 +1,18 @@
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+TYPE WORD|8000FF||0|CEDF99||type1
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+VERBATIM|000000||0|CC9393
+REGEX|000000||1|C89191
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+
+instre1 instanceof assert if else switch case default break goto return for while do continue new throw throws try catch finally this super extends implements permits import true false null
+type1 abstract boolean byte char class const double enum final float int interface long native non-sealed package private protected public sealed short static strictfp synchronized transient var void volatile

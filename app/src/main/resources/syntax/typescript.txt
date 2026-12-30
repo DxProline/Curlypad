@@ -1,0 +1,20 @@
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+TYPE WORD|8000FF||0|CEDF99||type1
+WINDOW INSTRUCTION|804000||1|FFCFAF
+NUMBER|FF8000||0|8CD0D3
+STRING|C94949||0|CC9393
+STRING RAW|000080|C0C0C0|0|CC9393
+CHARACTER|C94949||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+VERBATIM|000000||0|CC9393
+REGEX|000000||1|CC9393
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+
+instre1 abstract package symbol get module require set as declare type null NaN undefined from async await break case catch class const continue debugger default delete do else enum export extends finally for function if implements import in instanceof interface let new of private protected public return static super switch synchronized this throw try typeof var while with true false prototype yield
+type1 number string boolean void any bigint

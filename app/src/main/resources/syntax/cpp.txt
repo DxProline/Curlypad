@@ -1,0 +1,23 @@
+PREPROCESSOR|804000||0|FFCFAF
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+TYPE WORD|8000FF||0|CEDF99||type1
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+STRINGRAW|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+VERBATIM|000000||0|CC9393
+REGEX|000000||1|C89191
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+PREPROCESSOR COMMENT|008000||0|7F9F7F
+PREPROCESSOR COMMENT DOC|008080||0|7F9F7F
+
+instre1 alignof and and_eq atomic_cancel atomic_commit atomic_noexcept bitand bitor break case catch co_await co_return co_yield compl const_cast continue default delete do dynamic_cast else false for goto if namespace new not not_eq nullptr operator or or_eq reflexpr reinterpret_cast return sizeof static_assert static_cast switch synchronized this throw true try typedef typeid using while xor xor_eq NULL
+type1 alignas asm auto bool char char8_t char16_t char32_t class clock_t concept const consteval constexpr constinit decltype double enum explicit export extern final float friend inline int int8_t int16_t int32_t int64_t int_fast8_t int_fast16_t int_fast32_t int_fast64_t int_least8_t int_least16_t int_least32_t int_least64_t intmax_t intptr_t long mutable noexcept override private protected ptrdiff_t public register requires short signed size_t ssize_t static struct template thread_local time_t typename uint8_t uint16_t uint32_t uint64_t uint_fast8_t uint_fast16_t uint_fast32_t uint_fast64_t uint_least8_t uint_least16_t uint_least32_t uint_least64_t uintmax_t uintptr_t union unsigned virtual void volatile wchar_t
+type2 a addindex addtogroup anchor arg attention author authors b brief bug c callergraph callgraph category cite class code cond copybrief copydetails copydoc copyright date def defgroup deprecated details diafile dir docbookonly dontinclude dot dotfile e else elseif em endcode endcond enddocbookonly enddot endhtmlonly endif endinternal endlatexonly endlink endmanonly endmsc endparblock endrtfonly endsecreflist enduml endverbatim endxmlonly enum example exception extends f$ f[ f] file fn f{ f} headerfile hidecallergraph hidecallgraph hideinitializer htmlinclude htmlonly idlexcept if ifnot image implements include includelineno ingroup interface internal invariant latexinclude latexonly li line link mainpage manonly memberof msc mscfile n name namespace nosubgrouping note overload p package page par paragraph param parblock post pre private privatesection property protected protectedsection protocol public publicsection pure ref refitem related relatedalso relates relatesalso remark remarks result return returns retval rtfonly sa secreflist section see short showinitializer since skip skipline snippet startuml struct subpage subsection subsubsection tableofcontents test throw throws todo tparam typedef union until var verbatim verbinclude version vhdlflow warning weakgroup xmlonly xrefitem

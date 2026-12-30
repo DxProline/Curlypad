@@ -1,0 +1,11 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT|008000||0|7F9F7F
+KEYWORDS|0000FF||1|DCDCCC||instre1
+LABEL|FF0000|FFFF80|1|DFC47D
+HIDE SYMBOL|FF00FF||0|8CD0D3
+COMMAND|0080FF||0|FFCFAF
+VARIABLE|FF8000|FCFFF0|1|CC9393
+OPERATOR|FF0000||1|9F9D6D
+AFTER LABEL|008000|FFFF80|1|7F9F7F
+
+instre1 assoc aux break call cd chdir cls cmdextversion color com com1 com2 com3 com4 con copy country ctty date defined del dir do dpath echo else endlocal erase errorlevel exist exit for ftype goto if in loadfix loadhigh lpt lpt1 lpt2 lpt3 lpt4 md mkdir move not nul path pause popd prn prompt pushd rd rem ren rename rmdir set setlocal shift start time title type ver verify vol

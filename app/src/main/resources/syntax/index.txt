@@ -1,0 +1,95 @@
+normal|None (Normal Text)|Normal text file|txt
+actionscript|ActionScript|Flash ActionScript file|as mx
+ada|Ada|Ada file|ada ads adb
+asm|Assembly|Assembly language source file|asm
+asn1|ASN.1|Abstract Syntax Notation One file|mib
+asp|ASP|Active Server Pages script file|asp aspx
+autoit|AutoIt|AutoIt|au3
+avs|AviSynth|AviSynth scripts files|avs avsi
+baanc|BaanC|BaanC File|bc cln
+bash|Shell|Unix script file|bash sh bsh csh bash_profile bashrc profile
+batch|Batch|Batch file|bat cmd nt
+blitzbasic|Blitzbasic|BlitzBasic file|bb
+c|C|C source file|c lex
+caml|Caml|Categorical Abstract Machine Language|ml mli sml thy
+cmake|CMake|CMake file|cmake
+cobol|COBOL|COmmon Business Oriented Language|cbl cbd cdb cdc cob cpy copy lst
+csound|CSound|Csound file|orc sco csd
+coffeescript|CoffeeScript|CoffeeScript file|coffee litcoffee
+cpp|C++|C++ source file|cpp cxx cc h hh hpp hxx ino
+cs|C#|C# source file|cs
+css|CSS|Cascade Style Sheets File|css
+d|D|D programming language|d
+diff|Diff|Diff file|diff patch
+erlang|Erlang|Erlang file|erl hrl
+errorlist|ErrorList|ErrorList file|err
+escseq|Escape Sequence (ANSI)|Escape Sequence (ANSI) file|ans
+escript|ESCRIPT|ESCRIPT file|src em
+forth|Forth|Forth file|forth
+fortran|Fortran (free form)|Fortran free form source file|f for f90 f95 f2k f23
+fortran77|Fortran (fixed form)|Fortran fixed form source file|f77
+freebasic|Freebasic|FreeBasic file|bas bi
+go|Go|Go source file|go
+gui4cli|Gui4Cli|Gui4Cli file|gui
+haskell|Haskell|Haskell|hs lhs las
+hollywood|Hollywood|Hollywood script|hws
+html|HTML|Hyper Text Markup Language file|html htm shtml shtm xhtml xht hta
+ini|INI file|MS ini file|ini inf url wer
+inno|Inno Setup|Inno Setup script|iss
+ihex|Intel HEX|Intel HEX binary data|hex
+java|Java|Java source file|java
+javascript||Embedded JavaScript|
+javascript.js|JavaScript|JavaScript file|js jsm jsx mjs vue
+json|JSON|JSON file|json
+json5|JSON5|JSON5 file|json5 jsonc
+jsp|JSP|JavaServer Pages script file|jsp
+kix|KIXtart|KiXtart file|kix
+lisp|LISP|List Processing language file|lsp lisp
+latex|LaTeX|LaTeX file|tex sty
+lua|Lua|Lua source File|lua
+makefile|Makefile|Makefile|mak mk
+matlab|Matlab|MATrix LABoratory|m
+mssql|Microsoft Transact-SQL|Microsoft Transact-SQL (SQL Server) file|tsql
+mmixal|MMIXAL|MMIXAL file|mms
+nim|Nim|Nim file|nim
+nncrontab|Nncrontab|extended crontab file|tab spf
+nfo|MS-DOS Style|MSDOS Style/ASCII Art|nfo
+nsis|NSIS|Nullsoft Scriptable Install System script file|nsi nsh
+oscript|OScript|OScript source file|osx
+objc|Objective-C|Objective-C source file|mm
+pascal|Pascal|Pascal source file|pas pp p inc lpr dpr
+perl|Perl|Perl source file|pl pm plx t
+php|PHP|PHP Hypertext Preprocessor file|php php3 php4 php5 phps phpt phtml
+postscript|PostScript|PostScript file|ps
+powershell|PowerShell|Windows PowerShell|ps1 psm1 psd1
+props|Properties|Properties file|properties conf cf cfg gitattributes gitconfig gitmodules editorconfig
+purebasic|Purebasic|PureBasic file|pb
+python|Python|Python file|py pyw pyx pxd pxi pyi
+gdscript|GDScript|GDScript file|gd
+r|R|R programming language|r s splus
+raku|Raku|Raku source file|raku rakumod rakudoc rakutest p6 pm6 pod6 t6
+rebol|REBOL|REBOL file|r2 r3 reb
+registry|Registry|registry file|reg
+rc|Resource file|Windows Resource file|rc
+ruby|Ruby|Ruby file|rb rbw
+rust|Rust|Rust file|rs
+sas|SAS|SAS file|sas
+scheme|Scheme|Scheme file|scm smd ss
+smalltalk|Smalltalk|Smalltalk file|st
+fcST|Structured Text|IEC 61131-3 Structured Text file|stx
+spice|Spice|spice file|scp out
+sql|SQL|Structured Query Language file|sql
+srec|S-Record|Motorola S-Record binary data|mot srec
+swift|Swift|Swift file|swift
+tcl|TCL|Tool Command Language file|tcl itcl
+tehex|Tektronix extended HEX|Tektronix extended HEX binary data|tek
+tex|TeX|TeX file|tex
+toml|TOML|Tom's Obvious Minimal Language file|toml
+vb|Visual Basic|Visual Basic file|vb vba vbs
+txt2tags|txt2tags|txt2tags file|t2t
+typescript|TypeScript|TypeScript file|ts tsx
+verilog|Verilog|Verilog file|v sv vh svh
+vhdl|VHDL|VHSIC Hardware Description Language file|vhd vhdl
+visualprolog|Visual Prolog|Visual Prolog file|pro cl i pack ph
+xml|XML|eXtensible Markup Language file|xml xaml xsl xslt xsd xul kml svg mxml xsml wsdl xlf xliff xbl sxbl sitemap gml gpx plist slnx targets vcproj vcxproj csproj csxproj vbproj dbproj dproj wxs wixproj ilproj
+yaml|YAML|YAML Ain't Markup Language|yml yaml

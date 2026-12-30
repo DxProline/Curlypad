@@ -1,0 +1,28 @@
+DEFAULT|000000||0|DCDCCC
+MAJOR|808000||0|EFEF8F||instre1
+MINOR|333399||0|DFAF8F||instre2
+DIRECTIVE|800080||0|FFCFAF||type1
+COMMENT BLOCK|808080||0|7F9F7F
+COMMENT LINE|808080||0|7F9F7F
+COMMENT KEY|8050A0||0|7F9F7F||type2
+COMMENT KEY ERROR|808080||0|7F9F7F|2F2F2F
+IDENTIFIER|000000||0|DCDCCC
+VARIABLE|008000||0|E3CEAB
+ANONYMOUS|A0A0C0||0|93E0E3
+NUMBER|0000C0||0|8CD0D3
+OPERATOR|A00000||0|9F9D6D
+CHARACTER|800000||0|CC9393
+CHARACTER TOO MANY|800000||0|CC9393|2F2F2F
+CHARACTER ESCAPE ERROR|800000||0|CC9393|2F2F2F
+STRING|3898B2||0|CC9393
+STRING ESCAPE|FF8040||0|CC9393
+STRING ESCAPE ERROR|FF0000||0|CC9393|2F2F2F
+STRING EOL OPEN|FFFFFF|FF4040|0|CC9393
+STRING VERBATIM|8064A2||0|EFEFEF
+STRING VERBATIM SPECIAL|800040||0|CC9393
+STRING VERBATIM EOL|FFFFFF|FF8000|0|CC9393|2F2F2F
+
+instre1 goal namespace interface class implement open inherits supports resolve delegate monitor constants domains predicates constructors properties clauses facts
+instre2 guard language stdcall apicall c thiscall prolog digits if then elseif else foreach do try catch finally erroneous failure procedure determ multi nondeterm anyflow and or externally from div mod rem quot in orelse otherwise
+type1 include bininclude requires orrequires if then else elseif endif error message export externally options
+type2 short detail end exception withdomain

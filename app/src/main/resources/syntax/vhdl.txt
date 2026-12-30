@@ -1,0 +1,23 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT|008000||0|7F9F7F
+COMMENT LINE BANG|008080||0|DCDCCC
+COMMENT BLOCK|008000||0|7F9F7F
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+STRING EOL|808080||0|CC9393
+OPERATOR|000080||1|9F9D6D
+IDENTIFIER|000000||0|DCDCCC
+INSTRUCTION|0000FF||1|E3CEAB||instre1
+STD OPERATOR|0080C0||1|DFC47D||instre2
+ATTRIBUTE|8080FF|FFFFCC|1|DCDCCC||type1
+STD FUNCTION|0080FF||1|EFEF8F||type2
+STD PACKAGE|800000||0|DCDCCC||type3
+STD TYPE|8000FF||0|CEDF99||type4
+USER DEFINE|B5E71F||0|FFEBDD||type5
+
+instre1 access after alias all architecture array assert attribute begin block body buffer bus case case? converse component configuration constant designated_subtype disconnect downto else elsif end entity exit file for force function generate generic group guarded if impure in index inertial inout is label library linkage literal loop map new next null of on open others out package port postponed procedure process pure range record register reject report return select severity shared signal subtype then to transport type unaffected units until use variable wait when while with assume assume_guarantee context cover default fairness force parameter privat property protect protected record reflect release restrict restrict_guarantee sequence strong value view vmode vprop vunit
+instre2 abs and mod nand nor not or rem rol ror sla sll sra srl xnor xor
+type1 left right low high ascending image value pos val succ pred leftof rightof base range reverse_range length delayed stable quiet transaction event active last_event last_active last_value driving driving_value simple_name path_name instance_name minimum maximum
+type2 now readline read writeline write endfile resolved to_bit to_bitvector to_stdulogic to_stdlogicvector to_stdulogicvector to_x01 to_x01z to_UX01 rising_edge falling_edge is_x shift_left shift_right rotate_left rotate_right resize to_integer to_unsigned to_signed to_string to_bstring to_binarystring to_ostring to_octalstring to_hstring to_hexstring std_match to_01
+type3 std ieee work standard textio std_logic_1164 std_logic_arith std_logic_misc std_logic_signed std_logic_textio std_logic_unsigned numeric_bit numeric_std math_complex math_real vital_primitives vital_timing
+type4 boolean boolean_vector bit character severity_level integer integer_vector real real_vector time time_vector delay_length natural positive string bit_vector file_open_kind file_open_status line text side width std_ulogic std_ulogic_vector std_logic std_logic_vector X01 X01Z UX01 UX01Z unsigned signed unresolved_unsigned unresolved_signed u_unsigned u_signed

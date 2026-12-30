@@ -1,0 +1,24 @@
+DEFAULT|000000||0|DCDCCC
+IDENTIFIER|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+KEYWORD1|000000||0|FFCFAF||instre2
+KEYWORD2|000000||0|FFCFAF||type1
+KEYWORD3|000000||0|FFCFAF||type2
+KEYWORD4|000000||0|FFCFAF||type3
+KEYWORD5|000000||0|FFCFAF||type4
+KEYWORD6|000000||0|FFCFAF||type5
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT NESTED|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+STRING B|808080||0|CC9393
+STRING R|808080||0|CC9393
+
+instre1 abstract alias align asm assert auto body bool break byte case cast catch cdouble cent cfloat char class const continue creal dchar debug default delegate delete deprecated do double else enum export extern false final finally float for foreach foreach_reverse function goto idouble if ifloat immutable import in inout int interface invariant ireal is lazy long mixin module new nothrow null out override package pragma private protected public pure real ref return scope shared short static struct super switch synchronized template this throw true try typedef typeid typeof ubyte ucent uint ulong union unittest ushort version void volatile wchar while with

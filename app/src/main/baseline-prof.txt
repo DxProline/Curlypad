@@ -1,0 +1,3 @@
+# Android compiles this code while it installs the app, so the first use is as smooth as the later ones.
+HSPLcom/dxproline/editor/**;->**(**)**
+Lcom/dxproline/editor/**;

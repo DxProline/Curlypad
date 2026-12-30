@@ -1,0 +1,12 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M1.2,0.6H14.8A0.6,0.6 0 0 1 15.4,1.2V14.8A0.6,0.6 0 0 1 14.8,15.4H1.2A0.6,0.6 0 0 1 0.6,14.8V1.2A0.6,0.6 0 0 1 1.2,0.6Z" android:fillColor="#FFFFFFFF" android:strokeColor="#FF5C5B60" android:strokeWidth="1.2" android:strokeLineJoin="round" />
+    <path android:pathData="M2,2H14V14H2Z" android:fillColor="#FFDFE07E" />
+    <path android:pathData="M8.2,2H14V8.4C11.6,8.8 9.4,8 8.8,6.2C8.4,4.8 8.6,3.4 8.2,2Z" android:fillColor="#FF9CC3EE" />
+    <path android:pathData="M10.8,2H14V4.4L11.6,5Z" android:fillColor="#FF7E9FC2" />
+    <path android:pathData="M2,10.6C4.6,9 6.4,9.4 8.2,11C10,10 12,9 14,9.2V14H2Z" android:fillColor="#FF9BD67C" />
+    <path android:pathData="M2,13H14V14H2Z" android:fillColor="#FFBFDDBF" />
+    <path android:pathData="M3.8,2L9.8,12.4V14M9.4,11.6L14,8" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineJoin="round" />
+    <path android:pathData="M3.8,2L9.8,12.4V14M9.4,11.6L14,8" android:strokeColor="#FFE2573C" android:strokeWidth="1.3" android:strokeLineJoin="round" />
+</vector>

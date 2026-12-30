@@ -1,0 +1,615 @@
+>File
+	New
+	Open...
+	>Open Containing Folder
+		Explorer
+		cmd
+		PowerShell
+		-
+		Folder as Workspace
+	Open in Default Viewer
+	Open Folder as Workspace...
+	Reload from Disk
+	Save
+	Save As...
+	Save a Copy As...
+	Save All
+	Rename...
+	Close
+	Close All
+	>Close Multiple Documents
+		Close All but Active Document
+		Close All but Pinned Documents
+		Close All to the Left
+		Close All to the Right
+		Close All Unchanged
+	Move to Recycle Bin
+	-
+	Load Session...
+	Save Session...
+	-
+	Print...
+	Print Now
+	-
+	Exit
+>Edit
+	Undo
+	Redo
+	-
+	Cut
+	Copy
+	Paste
+	Delete
+	Select All
+	Begin/End Select
+	Begin/End Select in Column Mode
+	-
+	>Insert
+		Date Time (short)
+		Date Time (long)
+		Date Time (customized)
+	>Copy to Clipboard
+		Copy Current Full File path
+		Copy Current Filename
+		Copy Current Dir. Path
+		-
+		Copy All Filenames
+		Copy All File Paths
+	>Indent
+		Increase Line Indent
+		Decrease Line Indent
+	>Convert Case to
+		UPPERCASE
+		lowercase
+		Proper Case
+		Proper Case (blend)
+		Sentence case
+		Sentence case (blend)
+		iNVERT cASE
+		ranDOm CasE
+	>Line Operations
+		Duplicate Current Line
+		Remove Duplicate Lines
+		Remove Consecutive Duplicate Lines
+		Split Lines
+		Join Lines
+		Move Up Current Line
+		Move Down Current Line
+		Remove Empty Lines
+		Remove Empty Lines (Containing Blank characters)
+		Insert Blank Line Above Current
+		Insert Blank Line Below Current
+		Reverse Line Order
+		Randomize Line Order
+		-
+		Sort Lines Lexicographically Ascending
+		Sort Lines Lex. Ascending Ignoring Case
+		Sort Lines In Locale Order Ascending
+		Sort Lines As Integers Ascending
+		Sort Lines As Decimals (Comma) Ascending
+		Sort Lines As Decimals (Dot) Ascending
+		Sort Lines By Length Ascending
+		-
+		Sort Lines Lexicographically Descending
+		Sort Lines Lex. Descending Ignoring Case
+		Sort Lines In Locale Order Descending
+		Sort Lines As Integers Descending
+		Sort Lines As Decimals (Comma) Descending
+		Sort Lines As Decimals (Dot) Descending
+		Sort Lines By Length Descending
+	>Comment/Uncomment
+		Toggle Single Line Comment
+		Single Line Comment
+		Single Line Uncomment
+		Block Comment
+		Block Uncomment
+	>Auto-Completion
+		Function Completion
+		Word Completion
+		Function Parameters Hint
+		Function Parameters Previous Hint
+		Function Parameters Next Hint
+		Path Completion
+	>EOL Conversion
+		Windows (CR LF)
+		Unix (LF)
+		Macintosh (CR)
+	>Blank Operations
+		Trim Trailing Space
+		Trim Leading Space
+		Trim Leading and Trailing Space
+		EOL to Space
+		Trim both and EOL to Space
+		-
+		TAB to Space
+		Space to TAB (All)
+		Space to TAB (Leading)
+	>Paste Special
+		Paste HTML Content
+		Paste RTF Content
+		-
+		Copy Binary Content
+		Cut Binary Content
+		Paste Binary Content
+	>On Selection
+		Open File
+		Open Containing Folder in Explorer
+		-
+		Redact Selection █ (Shift: ●)
+		-
+		Search on Internet
+		Change Search Engine...
+	-
+	>Multi-select All
+		Ignore Case & Whole Word
+		Match Case Only
+		Match Whole Word Only
+		Match Case & Whole Word
+	>Multi-select Next
+		Ignore Case & Whole Word
+		Match Case Only
+		Match Whole Word Only
+		Match Case & Whole Word
+	Undo the Latest Added Multi-Select
+	Skip Current & Go to Next Multi-select
+	-
+	Column Mode...
+	Column Editor...
+	Character Panel
+	Clipboard History
+	-
+	>Read-Only in Notepad++
+		Read-Only on Current Document
+		Read-Only for All Documents
+		Clear Read-Only for All Documents
+	Read-Only Attribute in Windows
+>Search
+	Find...
+	Find in Files...
+	Find Next
+	Find Previous
+	Select and Find Next
+	Select and Find Previous
+	Find (Volatile) Next
+	Find (Volatile) Previous
+	Replace...
+	Incremental Search
+	Search Results Window
+	Next Search Result
+	Previous Search Result
+	Go to...
+	Go to Matching Brace
+	Select All In-between {} [] or ()
+	Mark...
+	-
+	>Change History
+		Go to Next Change
+		Go to Previous Change
+		Clear Change History
+	-
+	>Style All Occurrences of Token
+		Using 1st Style
+		Using 2nd Style
+		Using 3rd Style
+		Using 4th Style
+		Using 5th Style
+	>Style One Token
+		Using 1st Style
+		Using 2nd Style
+		Using 3rd Style
+		Using 4th Style
+		Using 5th Style
+	>Clear Style
+		Clear 1st Style
+		Clear 2nd Style
+		Clear 3rd Style
+		Clear 4th Style
+		Clear 5th Style
+		Clear all Styles
+	>Jump Up
+		1st Style
+		2nd Style
+		3rd Style
+		4th Style
+		5th Style
+		Find Mark Style
+	>Jump Down
+		1st Style
+		2nd Style
+		3rd Style
+		4th Style
+		5th Style
+		Find Mark Style
+	>Copy Styled Text
+		1st Style
+		2nd Style
+		3rd Style
+		4th Style
+		5th Style
+		All Styles
+		Find Mark Style
+	-
+	>Bookmark
+		Toggle Bookmark
+		Next Bookmark
+		Previous Bookmark
+		Clear All Bookmarks
+		Cut Bookmarked Lines
+		Copy Bookmarked Lines
+		Paste to (Replace) Bookmarked Lines
+		Remove Bookmarked Lines
+		Remove Non-Bookmarked Lines
+		Inverse Bookmarks
+	-
+	Find characters in range...
+>View
+	Always on Top
+	Toggle Full Screen Mode
+	Post-It
+	Distraction Free Mode
+	-
+	>View Current File in
+		Firefox
+		Chrome
+		Edge
+		IE
+	-
+	>Show Symbol
+		Show Space and Tab
+		Show End of Line
+		Show Non-Printing Characters
+		Show Control Characters & Unicode EOL
+		Show All Characters
+		-
+		Show Indent Guide
+		Show Wrap Symbol
+	>Zoom
+		Zoom In (Ctrl+Mouse Wheel Up)
+		Zoom Out (Ctrl+Mouse Wheel Down)
+		Restore Default Zoom
+		-
+		Synchronize Across Views
+	>Move/Clone Current Document
+		Move to Other View
+		Clone to Other View
+		Move to New Instance
+		Open in New Instance
+	>Tab
+		1st Tab
+		2nd Tab
+		3rd Tab
+		4th Tab
+		5th Tab
+		6th Tab
+		7th Tab
+		8th Tab
+		9th Tab
+		-
+		First Tab
+		Last Tab
+		Next Tab
+		Previous Tab
+		-
+		Move to Start
+		Move to End
+		Move Tab Forward
+		Move Tab Backward
+		-
+		Apply Color 1
+		Apply Color 2
+		Apply Color 3
+		Apply Color 4
+		Apply Color 5
+		Remove Color
+	Word wrap
+	Focus on Another View
+	Hide Lines
+	-
+	Fold All
+	Unfold All
+	Fold Current Level
+	Unfold Current Level
+	>Fold Level
+		1
+		2
+		3
+		4
+		5
+		6
+		7
+		8
+	>Unfold Level
+		1
+		2
+		3
+		4
+		5
+		6
+		7
+		8
+	-
+	Summary...
+	-
+	>Project Panels
+		Project Panel 1
+		Project Panel 2
+		Project Panel 3
+	Folder as Workspace
+	Document Map
+	Document List
+	Function List
+	-
+	Synchronize Vertical Scrolling
+	Synchronize Horizontal Scrolling
+	-
+	Text Direction RTL
+	Text Direction LTR
+	-
+	Monitoring (tail -f)
+>Encoding
+	ANSI
+	UTF-8
+	UTF-8-BOM
+	UTF-16 BE BOM
+	UTF-16 LE BOM
+	>Character sets
+		>Arabic
+			ISO 8859-6
+			OEM 720
+			Windows-1256
+		>Baltic
+			ISO 8859-4
+			ISO 8859-13
+			OEM 775
+			Windows-1257
+		>Celtic
+			ISO 8859-14
+		>Cyrillic
+			ISO 8859-5
+			KOI8-R
+			KOI8-U
+			Macintosh
+			OEM 855
+			OEM 866
+			Windows-1251
+		>Central European
+			OEM 852
+			Windows-1250
+		>Chinese
+			Big5 (Traditional)
+			GB2312 (Simplified)
+		>Eastern European
+			ISO 8859-2
+		>Greek
+			ISO 8859-7
+			OEM 737
+			OEM 869
+			Windows-1253
+		>Hebrew
+			ISO 8859-8
+			OEM 862
+			Windows-1255
+		>Japanese
+			Shift-JIS
+		>Korean
+			Windows 949
+			EUC-KR
+		>North European
+			OEM 861 : Icelandic
+			OEM 865 : Nordic
+		>Thai
+			TIS-620
+		>Turkish
+			ISO 8859-3
+			ISO 8859-9
+			OEM 857
+			Windows-1254
+		>Western European
+			ISO 8859-1
+			ISO 8859-15
+			OEM 850
+			OEM 858
+			OEM 860 : Portuguese
+			OEM 863 : French
+			OEM-US : CP437
+			Windows-1252
+		>Vietnamese
+			Windows-1258
+	-
+	Convert to ANSI
+	Convert to UTF-8
+	Convert to UTF-8-BOM
+	Convert to UTF-16 BE BOM
+	Convert to UTF-16 LE BOM
+>Language
+	None (Normal Text)
+	-
+	>A
+		ActionScript
+		Ada
+		ASN.1
+		ASP
+		Assembly
+		AutoIt
+		AviSynth
+	>B
+		BaanC
+		Batch
+		Blitzbasic
+	>C
+		C
+		C#
+		C++
+		Caml
+		CMake
+		COBOL
+		CSound
+		CoffeeScript
+		CSS
+	>D
+		D
+		Diff
+	>E
+		Erlang
+		ErrorList
+		Escape Sequence (ANSI)
+		ESCRIPT
+	>F
+		Forth
+		Fortran (free form)
+		Fortran (fixed form)
+		Freebasic
+	>G
+		GDScript
+		Go
+		Gui4Cli
+	>H
+		Haskell
+		Hollywood
+		HTML
+	>I
+		INI file
+		Inno Setup
+		Intel HEX
+	>J
+		Java
+		JavaScript
+		JSON
+		JSON5
+		JSP
+	KIXtart
+	>L
+		LaTeX
+		LISP
+		Lua
+	>M
+		Makefile
+		Matlab
+		Microsoft Transact-SQL
+		MMIXAL
+		MS-DOS Style
+	>N
+		Nim
+		Nncrontab
+		NSIS
+	>O
+		Objective-C
+		OScript
+	>P
+		Pascal
+		Perl
+		PHP
+		PostScript
+		PowerShell
+		Properties
+		Purebasic
+		Python
+	>R
+		R
+		Raku
+		REBOL
+		Registry
+		Resource file
+		Ruby
+		Rust
+	>S
+		SAS
+		Shell
+		Scheme
+		Smalltalk
+		Spice
+		SQL
+		Structured Text
+		Swift
+		S-Record
+	>T
+		TCL
+		Tektronix extended HEX
+		TeX
+		TOML
+		txt2tags
+		TypeScript
+	>V
+		Visual Basic
+		Visual Prolog
+		VHDL
+		Verilog
+	XML
+	YAML
+	-
+	>User Defined Language
+		Define your language...
+		Open User Defined Language folder...
+		Notepad++ User Defined Languages Collection
+	User-Defined
+>Settings
+	Preferences...
+	Style Configurator...
+	Shortcut Mapper...
+	-
+	>Import
+		Import plugin(s)...
+		Import style theme(s)...
+	-
+	Edit Popup ContextMenu
+>Tools
+	>MD5
+		Generate...
+		Generate from files...
+		Generate from selection into clipboard
+	>SHA-1
+		Generate...
+		Generate from files...
+		Generate from selection into clipboard
+	>SHA-256
+		Generate...
+		Generate from files...
+		Generate from selection into clipboard
+	>SHA-512
+		Generate...
+		Generate from files...
+		Generate from selection into clipboard
+>Macro
+	Start Recording
+	Stop Recording
+	Playback
+	Save Current Recorded Macro...
+	Run a Macro Multiple Times...
+>Run
+	Run...
+	-
+	Validate shortcuts.xml
+>Plugins
+	Open Plugins Folder...
+>Window
+	>Sort By
+		Name A to Z
+		Name Z to A
+		Path A to Z
+		Path Z to A
+		Type A to Z
+		Type Z to A
+		Content Length Ascending
+		Content Length Descending
+		Modified Time Ascending
+		Modified Time Descending
+	Windows...
+	-
+	Recent Window
+>?
+	Command Line Arguments...
+	-
+	Notepad++ Home
+	Notepad++ Project Page
+	Notepad++ Online User Manual
+	Notepad++ Community (Forum)
+	-
+	Update Notepad++
+	Set Updater Proxy...
+	-
+	Debug Info...
+	About Notepad++
+＋
+>▼
+	Recent Window
+✕

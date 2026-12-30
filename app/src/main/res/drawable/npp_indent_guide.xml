@@ -1,0 +1,18 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M2,1H6V2H2Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,1H16V2H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,3H11V4H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,5H16V7H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,8H13V10H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M2,11H6V12H2Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,11H16V12H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M2,13H6V14H2Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,13H9V14H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M7,15H8V16H7Z" android:fillColor="#FF0000FF" />
+    <path android:pathData="M4,3H5V4H4Z" android:fillColor="#FFFF0000" />
+    <path android:pathData="M4,5H5V6H4Z" android:fillColor="#FFFF0000" />
+    <path android:pathData="M4,7H5V8H4Z" android:fillColor="#FFFF0000" />
+    <path android:pathData="M4,9H5V10H4Z" android:fillColor="#FFFF0000" />
+</vector>

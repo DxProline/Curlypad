@@ -1,0 +1,11 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT|008000||0|7F9F7F
+COMMAND|8000FF||0|FFCFAF
+NUMBER|FF8000||0|8CD0D3
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+STRING|808080||0|C89191
+OPERATOR|000080||1|9F9D6D
+IDENTIFIER|000000||0|FFCFAF
+DOUBLE QUOTE STRING|808080||0|DCA3A3
+
+instre1 break case catch classdef continue else elseif end for function global if otherwise parfor persistent return switch try while

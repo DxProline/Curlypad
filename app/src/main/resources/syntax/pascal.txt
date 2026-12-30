@@ -1,0 +1,17 @@
+DEFAULT|808080||0|DCDCCC
+IDENTIFIER|000000||0|E3CEAB
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+PREPROCESSOR|804000||0|FFCFAF
+PREPROCESSOR2|804000||0|FFCFAF
+NUMBER|FF8000||0|8CD0D3
+HEX NUMBER|FF8000||0|8CD0D3
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+STRING|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+ASM|000000||1|FFEBDD
+MULTILINESTRING|808080||0|CC9393
+
+instre1 and array asm begin case cdecl class const constructor default destructor div do downto else end end. except exit exports external far file finalization finally for function goto if implementation in index inherited initialization inline interface label library message mod near nil not object of on or out overload override packed pascal private procedure program property protected public published raise read record register repeat resourcestring safecall set shl shr stdcall stored string then threadvar to try type unit until uses var virtual while with write xor

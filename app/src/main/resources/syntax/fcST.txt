@@ -1,0 +1,24 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+KEYWORD|0000FF||1|DFC47D||instre1
+TYPE|8000FF||0|CEDF99||instre2
+FUNCTION|0080C0||0|8CC6FF||type1
+FUNCTION BLOCK|0080C0||1|8CC6FF||type2
+NUMBER|FF0000||0|8CD0D3
+HEX NUMBER|FF0000||0|8CD0D3
+PRAGMA|804000||0|FFCFAF
+OPERATOR|000080||1|9F9D6D
+CHARACTER|808000||0|DCA3A3
+STRING|808080||0|CC9393
+DOUBLE-QUOTED STRING|808080||0|CC9393
+STRING EOL|880088||1|CC9393
+IDENTIFIER|000000||0|DCDCCC
+DATE AND TIME|FF8040||0|A0FAC7
+VARIABLE|004080||0|CEDF99||type3
+PRAGMA KEYWORD|804000||0|FFCFAF||type4
+
+instre1 action and array at by case configuration constant continue do else elsif end_action end_case end_configuration end_for end_function end_function_block end_if end_program end_repeat end_resource end_struct end_type end_var end_while exit false for from function function_block if initial_step mod not of or program repeat resource return step struct then to transition true type until var var_access var_config var_external var_global var_in_out var_input var_output var_temp while with xor
+instre2 bool byte word dword lword s_int int dint lint usint uint udint ulint real lreal time ltime date time_of_day tod date_and_time dt string wstring char wchar any any_bit any_date any_derived any_elementary any_int any_mag any_num any_real any_signed any_string any_unsigned
+type1 abs acos add and atan ceil cos div exp expt ln log max min mod mul not or sel sin sqrt sub tan xor trunc move shl shr rol ror adr sizeof lower_bound upper_bound limit mux demux concat delete find insert left len mid replace right
+type2 ctd ctu ctud rs r_trig f_trig tp ton tof

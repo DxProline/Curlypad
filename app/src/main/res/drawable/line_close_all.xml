@@ -1,0 +1,5 @@
+<!-- Drawn for Curlypad. The app gives it its color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M4,7h7l4,4v10h-11z M7.2,13.5l4.6,4.6 M11.8,13.5l-4.6,4.6 M8,3.5h7.5l4.5,4.5v9.5" android:strokeColor="#FF000000" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

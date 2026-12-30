@@ -1,0 +1,19 @@
+/* Example for coloring: ťhě břówň hořsé 🐎
+   over two lines */
+@import url("base.css");
+:root {
+    --main-color: #1e90ff;
+}
+.card::before {
+    content: "sáys \"hello\" /* not a comment */";
+    margin: 0 auto 1.5em -2px;
+}
+@media (max-width: 600px) {
+    @supports (display: grid) {
+        .card > a:hover {
+            color: var(--main-color);
+            background: url(picture.png) no-repeat;
+        }
+    }
+}
+#footer { display: none !important; }

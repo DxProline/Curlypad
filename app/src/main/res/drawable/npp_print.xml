@@ -1,0 +1,28 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M3.7,0.5H9.7L12.3,3.1V9H3.7Z" android:fillColor="#FFFFFFFF" android:strokeWidth="1" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="3.7" android:startY="0.5" android:endX="12.3" android:endY="9" android:startColor="#FF7FAADF" android:endColor="#FF2F66C6" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M5.2,2H8.6L10.8,4.2V7.5H5.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="3.7" android:startY="0.5" android:endX="12.3" android:endY="9" android:startColor="#FFBFDDFC" android:endColor="#FFDCE6F9" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M9.7,0.5V3.1H12.3Z" android:fillColor="#FFCDE6FF" android:strokeColor="#FF4B7FCB" android:strokeWidth="0.8" android:strokeLineJoin="round" />
+    <path android:pathData="M1.7,6.6H14.3A1.2,1.2 0 0 1 15.5,7.8V12.8A1.2,1.2 0 0 1 14.3,14H1.7A1.2,1.2 0 0 1 0.5,12.8V7.8A1.2,1.2 0 0 1 1.7,6.6Z" android:strokeColor="#FF5C5C60" android:strokeWidth="1" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="6" android:endX="0" android:endY="14" android:startColor="#FFF4F4F6" android:endColor="#FF8E8E92" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M3,6.6H13V7.9H3Z" android:fillColor="#FF6E6E72" />
+    <path android:pathData="M1.8,8.6H3.4V9.6H1.8Z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M3.5,11.3H12.5V15.5H3.5Z" android:strokeColor="#FF5F93C6" android:strokeWidth="0.9" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="11" android:endX="0" android:endY="16" android:startColor="#FFFFFFFF" android:endColor="#FFD6E8F8" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M5,13.4H11" android:strokeColor="#FF9FBEDC" android:strokeWidth="0.8" android:strokeLineJoin="round" />
+</vector>

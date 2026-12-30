@@ -1,0 +1,12 @@
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+IDENTIFIER|000000||0|DCDCCC
+NUMBER|FF8000||0|8CD0D3
+DELIMITER|FF8080||1|9F9D6D
+CHARACTER|808080||0|DCA3A3
+STRING|808080||0|CC9393
+LABEL|804000||1|CEDF99
+COMMENT LINE|008000||0|7F9F7F
+ILLEGAL|FF0000||0|EBD6EB
+
+instre1 abort abs abstract accept access aliased all and array at begin body case constant declare delay delta digits do else elsif end entry exception exit for function generic goto if in interface is limited loop mod new not null of or others out overriding package pragma private procedure protected raise range record rem renames requeue return reverse select separate some subtype synchronized tagged task terminate then type until use when while with xor

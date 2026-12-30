@@ -1,0 +1,2 @@
+SQLite: all of the code and documentation has been dedicated to the public domain by the authors.
+See https://www.sqlite.org/copyright.html

@@ -1,0 +1,24 @@
+PREPROCESSOR|804000||0|FFCFAF
+DEFAULT|000000||0|DCDCCC
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+TYPE WORD|8000FF||0|CEDF99||type1
+PREDECLARED IDENTIFIERS|800080||0|CEDFCE||instre2
+NUMBER|FF8000||0|8CD0D3
+STRING|808080||0|CC9393
+STRING RAW|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+OPERATOR|000080||1|9F9D6D
+VERBATIM|000000||0|CC9393
+REGEX|000000||1|C89191
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+COMMENT DOC KEYWORD|008080||1|7F9F7F
+COMMENT DOC KEYWORD ERROR|008080||0|7F9F7F
+PREPROCESSOR COMMENT|008000||0|7F9F7F
+PREPROCESSOR COMMENT DOC|008080||0|7F9F7F
+
+instre1 break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var
+type1 ComplexType FloatType IntegerType Type Type1 any bool byte comparable complex128 complex64 float32 float64 int int16 int32 int64 int8 rune string uint uint16 uint32 uint64 uint8 uintptr
+instre2 _ false iota nil true append cap clear close complex copy delete imag len make max min new panic print println real recover

@@ -1,0 +1,26 @@
+DEFAULT TEXT STYLE|000000||0|DCDCCC
+SINGLE-LINE COMMENT|007F00||0|7F9F7F
+MULTI-LINE COMMENT|007F00||0|7F9F7F
+#IFDEF DOC AND #ENDIF|3F703F||0|7F9F7F
+PREPROCESSOR DIRECTIVE|7F7F00||0|FFCFAF
+NUMBER|007F7F||0|8CD0D3
+STRING SINGLE QUOTES|7F007F||0|CC9393
+STRING DOUBLE QUOTES|7F007F||0|CC9393
+CONSTANT LITERAL|FF7F3F||0|DCA3A3||instre2
+IDENTIFIER|000000||0|DCDCCC
+SERVER-GLOBAL VARIABLE (PREFIXED BY $)|7F007F||0|FDCEAE
+LANGUAGE NATIVE KEYWORD OR RESERVED WORD|00007F||1|DFC47D||instre1
+OPERATOR; EITHER SYMBOLIC OR LITERAL|000000||1|9F9D6D||type1
+LABEL TO JUMP TO WITH THE GOTO STATEMENT|FF00FF||0|C89191
+TYPE|00007F||0|DCDCCC||type2
+FUNCTION|0000FF||0|DCDCCC||type3
+STATIC BUILT-IN OBJECT|007F7F||0|DCDCCC||type4
+OBJECT PROPERTY|000000||0|E3CEAB
+OBJECT METHOD|000000||0|CEDF99
+
+instre1 break breakif by case continue continueif default downto else elseif end for goto if in repeat switch to until while function return void dll inbyref inout linked nodebug super this xcmd xfcn
+instre2 false true undefined booleantype bytestype datatype dynamictype errortype externtype integertype listtype longtype objecttype objreftype pointtype realtype scripttype stringtype undefinedtype voidtype
+type1 and eq ge gt le lt ne not or xor
+type2 assoc boolean bytes date dynamic error extern file integer list long object point real recarray record script string cachetree capiconnect capierr capilog capilogin compiler dapisession dapinode dapiversion dapistream filecopy fileprefs frame javaobject mailmessage pop3session smtpsession ssloptions patfind patchange regex socket sqlconnection sqlcursor uapisession uapiuser wapisession wapimap wapimaptask wapiwork wapisubwork domattr domcdatasection domcharacterdata domcomment domdocument domdocumentfragment domdocumenttype domelement domentity domentityreference domimplementation domnamednodemap domnode domnodelist domnotation domparser domprocessinginstruction domtext saxparser xslprocessor
+type3 datatypename echo echodebug echoerror echoinfo echostamp echowarn getfeatures isdefined iserror isfeature isinvokable isnoterror isnotset isobject isset isundefined length nparameters parameters pointh pointv type
+type4 cachetree capiconnect capierr capilog capilogin compiler dapisession dapinode dapiversion dapistream filecopy fileprefs frame javaobject mailmessage pop3session smtpsession ssloptions patfind patchange regex socket sqlconnection sqlcursor uapisession uapiuser wapisession wapimap wapimaptask wapiwork wapisubwork domattr domcdatasection domcharacterdata domcomment domdocument domdocumentfragment domdocumenttype domelement domentity domentityreference domimplementation domnamednodemap domnode domnodelist domnotation domparser domprocessinginstruction domtext saxparser xslprocessor

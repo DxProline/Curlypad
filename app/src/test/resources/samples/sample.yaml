@@ -1,0 +1,18 @@
+# Example for coloring: ťhě břówň hořsé 🐎
+title: "sáys \"hello\" # not a comment"
+apostrophe: 'it''s # nor here'
+without_quotes: a#b   # a comment only after a space
+base: &base
+  color: blúe
+  count: 3
+stáble:
+  horses:
+    - name: Spót
+      details:
+        weight: 512.5
+        healthy: true
+    - <<: *base
+      name: null
+text: |
+  # this is a text, not a comment
+    indented line

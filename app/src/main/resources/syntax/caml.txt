@@ -1,0 +1,19 @@
+DEFAULT|000000||0|DCDCCC
+IDENTIFIER|000000||0|E3CEAB
+TAGNAME|000000||0|FFCFAF
+INSTRUCTION WORD|0000FF||1|DFC47D||instre1
+BUILIN FUNC & TYPE|8000FF||0|FFEBDD||instre2
+TYPE|8000FF||0|CEDF99||type1
+LINENUM|000000||1|C2BE9E
+OPERATOR|000080||1|9F9D6D
+NUMBER|FF8000||0|8CD0D3
+CHARACTER|808080||0|DCA3A3
+STRING|808080||0|C89191
+COMMENT|008000||0|7F9F7F
+COMMENT LINE|008000||0|7F9F7F
+COMMENT DOC|008080||0|7F9F7F
+COMMENT LINE DOC|008080||0|7F9F7F
+
+instre1 and as assert asr begin class constraint do done downto else end exception external false for fun function functor if in include inherit initializer land lazy let lor lsl lsr lxor match method mod module mutable new object of open or private rec sig struct then to true try type val virtual when while with
+instre2 option Some None ignore ref lnot succ pred
+type1 array bool char float int list string unit

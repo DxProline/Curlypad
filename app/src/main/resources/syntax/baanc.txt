@@ -1,0 +1,35 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT|808040||3|7F9F7F
+COMMENT DOC|004000|FCFDDB|3|7F9F7F
+NUMBER|FF0000||1|8CD0D3
+KEYWORDS|008080||1|DFC47D||instre1
+STRING|FF0080||1|CC9393
+PREPROCESSOR|0000A0||1|FFCFAF
+OPERATOR|800040||1|9F9D6D
+IDENTIFIER|000000||0|DCDCCC
+STRING EOL NC|000000|E0C0E0|3|CC9393
+FUNCTIONS|0000FF||1|E3CEAB||instre2
+FUNCTIONS ABRIDGED|0000FF||1|E3CEAB||type1
+SUB SECTIONS|FF4500||1|FF4500||type2
+MAIN SECTIONS|800080||1|800080||type3
+PREDEFINED VARIABLE|800040|A5EFF5|1|9F9D6D||type4
+PREDEFINED ATTRIBUTES|FF0080|98F3A4|1|FF0080||type5
+ENUM DOMAINS|000080|FFFF80|1|000080|FFFF80|type6
+USER DEFINED|800040|8AFFC5|1|9F9D6D|8AFFC5|type7
+TABLE DEFINITIONS|9932CC||5|9932CC
+TABLE SQL|8A2BE2||1|8A2BE2
+DLL FUNCTIONS|000080||1|000080
+DOMAIN DEFINITIONS|B8860B||5|B8860B
+FUNCTION DEFINITIONS|B22222||5|B22222
+OBJECT DEFINITIONS|8080FF||5|8080FF
+PREPROC DEFINITIONS|556B2F||5|556B2F
+
+instre1 alike all and array as asc at avg base based between boolean both break bset buffer by call case cast chart clear clearunref common const continue count cross current_date current_timestamp date date.num date.to.num debug default delete deleteempty deleteerror desc dim distinct dll dllusage domain double else empty end endcase enddelete enddllusage endfor endfunctionusage endif endselect endupdate endwhile enum_description eq escape exists extern false fatal fetching field first fixed for from full function functionusage ge global goto group gt having hint hints if in include index inner input inrange integer is join label last le leading left like long lt max mb menu message min multibyte ne no nodebug not notransactions nowarnings null on or order ordered outer path pi prepared print prompt question raw real ref reference refers repeat retry return right row rows select selectbind selectdo selectempty selecteos selecterror session set setunref size skip static step sticky stop strict_boolean string subhint sum table text_content then timestamp to trailing trim true union unref until update updateempty updateerror use used void warning warnings when where wherebind whereused while with
+instre2 abort abort.io db.after.delete db.after.insert db.after.update xmlSetData zoom.to$
+type1 ~.is.mandatory
+type2 after.choice: after.delete: after.display: after.field: after.form: after.group: after.input: after.layout: after.read: after.rewrite: after.skip.delete: after.skip.rewrite: after.skip.write: after.write: after.zoom: before.checks: before.choice: before.delete: before.display: before.field: before.form: before.group: before.input: before.layout: before.print: before.read: before.rewrite: before.write: before.zoom: check.input: domain.error: init.field: init.form: init.group: on.choice: on.entry: on.exit: on.input: read.view: ref.display: ref.input: selection.filter: when.field.changes:
+type3 after.~: before.~: choice.~: choice.abort.program: choice.abort.work: choice.add.set: choice.ask.helpinfo: choice.attachments: choice.bms: choice.calculator: choice.calender: choice.cancel.work: choice.change.frm: choice.change.order: choice.cmd.about.baan: choice.cmd.copy: choice.cmd.cut: choice.cmd.options: choice.cmd.paste: choice.cont.process: choice.create.job: choice.current.work: choice.cust.grid: choice.def.find: choice.display.set: choice.dupl.occur: choice.end.program: choice.field.browse: choice.field.help: choice.find.data: choice.first.frm: choice.first.set: choice.first.view: choice.freeze.columns: choice.get.defaults: choice.global.copy: choice.global.delete: choice.glossary: choice.help.index: choice.hide.fields: choice.interrupt: choice.last.frm: choice.last.set: choice.last.view: choice.mark.delete: choice.mark.occur: choice.modify.set: choice.next.frm: choice.next.set: choice.next.view: choice.next.work: choice.prev.frm: choice.prev.set: choice.prev.view: choice.print.data: choice.processes: choice.recover.set: choice.reference: choice.resize.frm: choice.rotate.curr: choice.run.job: choice.save.defaults: choice.select.all: choice.send.data: choice.sendto.desktop: choice.sendto.editor: choice.sendto.mail: choice.sendto.tasklst: choice.start.chart: choice.start.query: choice.start.set: choice.suspend.work: choice.switch.windows: choice.synchronize: choice.text.manager: choice.to.clipboard: choice.unfreeze.colum: choice.update.db: choice.user.0: choice.user.1: choice.user.2: choice.user.3: choice.user.4: choice.user.5: choice.user.6: choice.user.7: choice.user.8: choice.user.9: choice.using.help: choice.zoom: declaration: detail.~: field.~: footer.~: form.~: functions: group.~: header.~: main.table.io: on.display.total.line: on.error: zoom.from.~:
+type4 actual.occ zoomreturn$
+type5 __file__ z.session
+type6 ^tcyesno. ^tdsls.corg.
+type7 dalnew dalupdate

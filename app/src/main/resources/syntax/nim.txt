@@ -1,0 +1,18 @@
+WHITE SPACE|808080||0|DCDCCC
+COMMENT|007F00||0|7F9F7F
+NUMBER|007F7F||0|8CD0D3
+STRING|7F007F||0|CC9393
+SINGLE QUOTED STRING|7F007F||0|CC9393
+KEYWORD|00007F||1|DFC47D||instre1
+TRIPLE QUOTES|7F0000||0|CC9393
+TRIPLE DOUBLE QUOTES|7F0000||0|CC9393
+CLASS NAME DEFINITION|0000FF||1|CEDF99
+FUNCTION OR METHOD NAME DEFINITION|007F7F||1|93E0E3
+OPERATORS|000000||1|9F9D6D
+IDENTIFIERS|000000||0|DCDCCC
+COMMENT-BLOCKS|7F7F7F||0|7F9F7F
+END OF LINE WHERE STRING IS NOT CLOSED|000000|E0C0E0|0|CC9393|2F2F2F
+HIGHLIGHTED IDENTIFIERS|407090||0|E3CEAB
+DECORATORS|805000||0|DCDCCC
+
+instre1 addr and as asm bind block break case cast concept const continue converter defer discard distinct div do elif else end enum except export finally for from func if import in include interface is isnot iterator let macro method mixin mod nil not notin object of or out proc ptr raise ref return shl shr static template try tuple type using var when while xor yield

@@ -1,0 +1,23 @@
+DEFAULT|000000||0|DCDCCC
+COMMENT LINE|008000||0|7F9F7F
+NUMBER|FF0000||0|8CD0D3
+STRING|808080||0|CC9393
+CHARACTER|808080||0|DCA3A3
+KEYWORDS|0000FF||1|DFC47D||instre1
+TRIPLE|FF8000||0|7F9F7F
+TRIPLE DOUBLE|FF8000||0|7F9F7F
+CLASS NAME|000000||1|DCDCCC
+DEF NAME|FF00FF||0|CEDF99
+OPERATOR|000080||1|9F9D6D
+IDENTIFIER|000000||0|DCDCCC
+COMMENT BLOCK|008000||0|7F9F7F
+BUILTINS|880088||1|DCDCCC||instre2
+DECORATOR|FF8000||2|93E0E3
+ATTRIBUTE|FF8000||2|93E0E3
+F STRING|808080||0|CC9393
+F CHARACTER|808080||0|DCA3A3
+F TRIPLE|FF8000||0|7F9F7F
+F TRIPLEDOUBLE|FF8000||0|7F9F7F
+
+instre1 False None True and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try while with yield
+instre2 ArithmeticError AssertionError AttributeError BaseException BlockingIOError BrokenPipeError BufferError BytesWarning ChildProcessError ConnectionAbortedError ConnectionError ConnectionRefusedError ConnectionResetError DeprecationWarning EOFError Ellipsis EnvironmentError Exception FileExistsError FileNotFoundError FloatingPointError FutureWarning GeneratorExit IOError ImportError ImportWarning IndentationError IndexError InterruptedError IsADirectoryError KeyError KeyboardInterrupt LookupError MemoryError ModuleNotFoundError NameError NotADirectoryError NotImplemented NotImplementedError OSError OverflowError PendingDeprecationWarning PermissionError ProcessLookupError RecursionError ReferenceError ResourceWarning RuntimeError RuntimeWarning StopAsyncIteration StopIteration SyntaxError SyntaxWarning SystemError SystemExit TabError TimeoutError TypeError UnboundLocalError UnicodeDecodeError UnicodeEncodeError UnicodeError UnicodeTranslateError UnicodeWarning UserWarning ValueError Warning WindowsError ZeroDivisionError abs all any ascii bin bool breakpoint bytearray bytes callable chr classmethod compile complex copyright credits delattr dict dir divmod enumerate eval exec exit filter float format frozenset getattr globals hasattr hash help hex id input int isinstance issubclass iter len license list locals map max memoryview min next object oct open ord pow print property quit range repr reversed round set setattr slice sorted staticmethod str sum super tuple type vars zip

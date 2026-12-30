@@ -1,0 +1,20 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M1.3,0.5H13.7A0.8,0.8 0 0 1 14.5,1.3V11.7A0.8,0.8 0 0 1 13.7,12.5H1.3A0.8,0.8 0 0 1 0.5,11.7V1.3A0.8,0.8 0 0 1 1.3,0.5Z" android:fillColor="#FFFFFFFF" android:strokeColor="#FF5F8CCB" android:strokeWidth="1" android:strokeLineJoin="round" />
+    <path android:pathData="M1,1H14V3H1Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="1" android:endX="0" android:endY="3" android:startColor="#FFA9CBF6" android:endColor="#FF7FAEE6" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M7,3V12.5" android:strokeColor="#FF5F8CCB" android:strokeWidth="1" android:strokeLineJoin="round" />
+    <path android:pathData="M8.4,9.6V7.9A2.6,2.6 0 0 1 13.6,7.9V9.6" android:strokeColor="#FF8C8C8C" android:strokeWidth="1.7" android:strokeLineJoin="round" />
+    <path android:pathData="M8.1,9.6V7.9A2.9,2.9 0 0 1 11,5" android:strokeColor="#FFC4C4C4" android:strokeWidth="0.6" android:strokeLineJoin="round" />
+    <path android:pathData="M7.4,9.1H14.6A0.9,0.9 0 0 1 15.5,10V14.6A0.9,0.9 0 0 1 14.6,15.5H7.4A0.9,0.9 0 0 1 6.5,14.6V10A0.9,0.9 0 0 1 7.4,9.1Z" android:strokeColor="#FFC98622" android:strokeWidth="0.9" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="7" android:startY="9" android:endX="15" android:endY="16" android:startColor="#FFFFE79A" android:endColor="#FFE39A33" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M10,11.8A1,1 0 1 1 12,11.8A1,1 0 1 1 10,11.8Z" android:fillColor="#FFA8741C" />
+    <path android:pathData="M11,12V13.7" android:strokeColor="#FFA8741C" android:strokeWidth="0.9" android:strokeLineJoin="round" />
+</vector>

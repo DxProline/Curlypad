@@ -1,0 +1,19 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M13.6,12.6H6.6A4.5,4.5 0 0 1 6.6,3.6H10" android:strokeWidth="3.8" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="3" android:startY="2" android:endX="14" android:endY="14" android:startColor="#FF5DB253" android:endColor="#FF2F7A2B" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M9.6,0L15,3.6L9.6,7.7Z" android:strokeColor="#FF2F7A2B" android:strokeWidth="0.7" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="9" android:startY="0" android:endX="15" android:endY="8" android:startColor="#FF7CC571" android:endColor="#FF3E9038" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M13,12.6H6.6A4.5,4.5 0 0 1 6.6,3.6H11.4" android:strokeWidth="1.7" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="3" android:startY="3" android:endX="13" android:endY="13" android:startColor="#FFB5E3AC" android:endColor="#FF6DBB62" />
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Example for coloring: ťhě břówň hořsé 🐎
+     over two lines -->
+<stáble xmlns:dx="urn:dx">
+    <animal id="1" name='sáys "hello"'>
+        <description dx:kind="hořsé">
+            <line>áwfully &lt;břówň&gt;</line>
+        </description>
+    </animal>
+    <code><![CDATA[
+        <not tag="yes"> <!-- nor a comment -->
+    ]]></code>
+    <empty text="a &quot;b&quot; &#x1F40E;"/>
+</stáble>

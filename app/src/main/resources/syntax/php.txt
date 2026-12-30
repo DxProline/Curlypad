@@ -1,0 +1,14 @@
+QUESTION MARK|FF0000|FDF8E3|0|7F9F7F
+DEFAULT|000000|FEFCF5|0|DCDCCC
+STRING|808080|FEFCF5|0|CC9393
+COMPLEX VARIABLE|808080|FEFCF5|1|CC9393
+STRING VARIABLE|808080|FEFCF5|1|CC9393
+SIMPLE STRING|808080|FEFCF5|0|CC9393
+KEYWORDS|0000FF|FEFCF5|1|DCDCCC||instre1
+NUMBER|FF8000|FEFCF5|0|8CD0D3
+VARIABLE|000080|FEFCF5|0|CEDF99
+COMMENT|008000|FEFCF5|0|7F9F7F
+COMMENT LINE|008000|FEFCF5|0|7F9F7F
+OPERATOR|8000FF|FEFCF5|0|9F9D6D
+
+instre1 __halt_compiler abstract and array as bool break callable case catch class clone const continue declare default die do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile enum eval exit extends false final finally float fn for foreach from function global goto if implements include include_once instanceof insteadof int interface isset iterable list match mixed namespace never new null numeric object or print private protected public readonly require require_once resource return static string switch throw trait true try unset use var void while xor yield

@@ -1,0 +1,9 @@
+<!-- Redrawn after the 16 px "standard" icon of Notepad++ 8.9.9.1. See NOTICE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp" android:height="24dp" android:viewportWidth="16" android:viewportHeight="16">
+    <path android:pathData="M6.4,1.8H12V14.2H10.1V3.4H8.9V14.2H7V8.2C4.6,8.2 3,6.9 3,5C3,3.1 4.4,1.8 6.4,1.8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="3" android:startY="2" android:endX="12" android:endY="14" android:startColor="#FF74C2F5" android:endColor="#FF5F8FEA" />
+        </aapt:attr>
+    </path>
+</vector>

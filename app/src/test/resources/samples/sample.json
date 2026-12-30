@@ -1,0 +1,17 @@
+{
+    "title": "břówň hořsé 🐎",
+    "quotes": "sáys \"hello\" // not a comment",
+    "path": "C:\\foldér\\",
+    "unicode": "\u017ees\u0165",
+    "numbers": [0, -1, 3.14, 6.02e23],
+    "state": { "yes": true, "no": false, "nothing": null },
+    "nested": {
+        "second": {
+            "third": [
+                { "id": 1 },
+                { "id": 2 }
+            ]
+        }
+    },
+    "empty": [{}, [], ""]
+}

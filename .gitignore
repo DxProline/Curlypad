@@ -1,0 +1,17 @@
+.gradle/
+/.idea/*
+!/.idea/inspectionProfiles/
+!/.idea/scopes/
+!/.idea/dictionaries/
+.kotlin/
+local.properties
+build/
+*.iml
+*.jks
+*.keystore
+*.apk
+*.aab
+captures/
+upload-key.properties
+*.p12
+*.pepk
