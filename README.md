@@ -5,7 +5,7 @@
 <p align="center">A text and code editor for Android, for people who want more than a notepad.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.1.0-5A3FE0" alt="Version 2.1.0">
+  <img src="https://img.shields.io/badge/version-2.1.1-5A3FE0" alt="Version 2.1.1">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84" alt="Android 8.0 or newer">
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF" alt="Kotlin and Jetpack Compose">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License GPL-3.0-or-later"></a>

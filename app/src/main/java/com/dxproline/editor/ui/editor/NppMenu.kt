@@ -102,6 +102,13 @@ internal class NppMenu(val label: String, val children: List<NppMenu>? = null, v
                 else -> listOf(it)
             } }
         }
+        /** Run Code and Stop Code are only for a language that can be run, but a running program can always be stopped. */
+        fun runnable(name: String?, runs: Boolean, running: Boolean) = when (name) {
+            "Run Code" -> runs
+            "Stop Code" -> runs || running
+            else -> true
+        }
+        fun withRun(menu: NppMenu, runs: Boolean, running: Boolean): NppMenu = NppMenu(menu.label, menu.children.orEmpty().filter { runnable(it.label, runs, running) })
         private const val PLUGINS = "Plugins"
 
         /** The Language menu with own languages at its end. */

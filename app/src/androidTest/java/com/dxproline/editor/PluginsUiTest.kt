@@ -98,6 +98,46 @@ class PluginsUiTest {
         documents.current.chooseLanguage(language)
         documents.current.edit(TextFieldValue(text, TextRange(from, to)))
     }
+    /** Whether Run and Stop are in the bar, in the Run menu and in the Output panel. A running program keeps its Stop. */
+    private fun offered(run: Boolean, stop: Boolean = run) {
+        rule.waitForIdle()
+        fun there(what: SemanticsMatcher, wanted: Boolean) = rule.onAllNodes(what).assertCountEquals(if (wanted) 1 else 0)
+        there(hasContentDescription("Run Code"), run)
+        there(hasContentDescription("Stop Code"), stop)
+        rule.onAllNodes(hasText("Run") and hasClickAction()).onFirst().performScrollTo().performClick()
+        there(hasText("Run Code") and hasClickAction(), run)
+        there(hasText("Stop Code") and hasClickAction(), stop)
+        rule.onNode(hasText("Output") and hasClickAction()).assertExists()
+        androidx.test.espresso.Espresso.pressBack()
+        rule.waitForIdle()
+    }
+    @Test fun runAndStopFollowTheLanguageOfTheTab() {
+        load("normal", "x")
+        offered(false)
+        for (language in listOf("python", "asm", "c", "cpp", "cs", "vb", "go", "perl", "r", "bash", "tcl", "scheme", "coffeescript", "sql", "lua", "ruby", "javascript.js", "typescript")) {
+            load(language, "x")
+            offered(true)
+        }
+        // The panel has the same button as the bar.
+        menu("Output")
+        rule.onNodeWithContentDescription("Run code").assertExists()
+        load("normal", "x")
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Run code").assertDoesNotExist()
+        install("js")
+        load("javascript.js", "while (true);")
+        tool("Run Code")
+        until("running") { model { plugins.runner.state == Runner.State.RUNNING } }
+        // The language of the tab changes and another tab is opened, but the program can be stopped.
+        load("normal", "x")
+        offered(run = false, stop = true)
+        model { documents.create() }
+        offered(run = false, stop = true)
+        tool("Stop Code")
+        assertEquals(Runner.State.STOPPED, model { plugins.runner.state })
+        offered(false)
+    }
+
     /** Runs the text and gives what it wrote. */
     private fun run(language: String, text: String, from: Int = 0, to: Int = from, state: Runner.State = Runner.State.DONE): String {
         load(language, text, from, to)
@@ -115,16 +155,13 @@ class PluginsUiTest {
         rule.onNodeWithText("To run this code, install its plugin.").assertExists()
         listed(hasText("Python 3.14"))
         rule.onNodeWithText("Close").performClick()
-        load("batch", "dir")
-        tool("Run Code")
-        rule.onNodeWithText("The Plugins window shows what can be run.", substring = true).assertExists()
+        offered(true)
+        for (language in listOf("batch", "normal", "json")) { load(language, "dir"); offered(false) }
     }
 
     @Test fun phpStaysOnlyWithWhoHasIt() {
         load("php", "<?php echo 1;")
-        tool("Run Code")
-        rule.onNodeWithText("The Plugins window shows what can be run.", substring = true).assertExists()
-        rule.onNodeWithText("OK").performClick()
+        offered(false)
         plugins()
         listed(hasText("Python 3.14"))
         rule.onNodeWithText("Runner for PHP 8.4").assertDoesNotExist()
@@ -262,8 +299,9 @@ class PluginsUiTest {
 
     @Test fun runAndStopAreInTheBarAndInTheRunMenu() {
         install("js")
-        rule.onNodeWithContentDescription("Stop Code").assertIsNotEnabled()
         load("javascript.js", "while (true);")
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Stop Code").assertIsNotEnabled()
         menu("Run Code")
         until("running") { model { plugins.runner.state == Runner.State.RUNNING } }
         rule.onNodeWithContentDescription("Run Code").assertIsNotEnabled()

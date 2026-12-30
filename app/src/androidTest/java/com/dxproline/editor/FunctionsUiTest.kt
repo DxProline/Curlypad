@@ -245,8 +245,8 @@ class FunctionsUiTest {
         val tree = NppMenu.withPlugins(NppMenu.fitting(all, wide))
         for (menu in menus) tree.firstOrNull { it.label == menu }?.children?.let { walk(listOf(menu), it) }
         Log.i("DxFunctions", "${menus.joinToString()}: $count entries, ${nothing.size} without an effect")
-        // Gray as long as no program runs, see PluginsUiTest.
-        nothing -= "Run/Stop Code"
+        // Not there in a text without a language that can be run, see PluginsUiTest.
+        nothing -= listOf("Run/Run Code", "Run/Stop Code")
         assertTrue("nothing happened:\n" + nothing.joinToString("\n"), nothing.isEmpty())
     }
 

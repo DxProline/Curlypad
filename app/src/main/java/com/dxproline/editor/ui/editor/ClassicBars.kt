@@ -174,7 +174,7 @@ private suspend fun PointerInputScope.detectHold(start: () -> Unit, move: (Float
 
 @Composable
 internal fun ClassicBars(
-    manager: DocumentManager, macros: Macros, opening: Boolean, saving: Boolean, running: Boolean, wakaTime: Boolean, checked: Set<String>,
+    manager: DocumentManager, macros: Macros, opening: Boolean, saving: Boolean, runs: Boolean, running: Boolean, wakaTime: Boolean, checked: Set<String>,
     action: (String) -> Unit, unavailable: (List<String>) -> Unit, close: (Document) -> Unit
 ) {
     val tabs = manager.tabs.toList()
@@ -184,7 +184,7 @@ internal fun ClassicBars(
         else -> enabled(command, manager, macros, opening, saving)
     }
     BoxWithConstraints(Modifier.fillMaxWidth().background(Paper)) {
-        MenuRow(maxWidth, manager, macros, tabs, opening || saving, wakaTime, checked, ::enabled, action, unavailable, close)
+        MenuRow(maxWidth, manager, macros, tabs, opening || saving, runs, running, wakaTime, checked, ::enabled, action, unavailable, close)
     }
     HorizontalDivider(color = Panel)
     BoxWithConstraints(Modifier.fillMaxWidth().background(Paper)) {
@@ -195,7 +195,8 @@ internal fun ClassicBars(
         val height = if (wide) 24.dp else 44.dp
         val round = appearance.skin != Skin.CLASSIC
         SwipeRow(Paper, Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
-            tools.filter { NppMenu.complete || wide || manager.split || it.first().command != "Sync Vertical" }.forEachIndexed { index, group ->
+            tools.filter { NppMenu.complete || wide || manager.split || it.first().command != "Sync Vertical" }
+                .map { group -> group.filter { NppMenu.runnable(it.command, runs, running) } }.filter { it.isNotEmpty() }.forEachIndexed { index, group ->
                 if (index > 0) Box(Modifier.width(7.dp), contentAlignment = Alignment.Center) {
                     VerticalDivider(Modifier.height(if (wide) 18.dp else 22.dp), color = Border)
                 }
@@ -409,7 +410,7 @@ private fun DocumentButtons(
 
 @Composable
 private fun MenuRow(
-    width: Dp, manager: DocumentManager, macros: Macros, tabs: List<Document>, opening: Boolean, wakaTime: Boolean, marked: Set<String>,
+    width: Dp, manager: DocumentManager, macros: Macros, tabs: List<Document>, opening: Boolean, runs: Boolean, running: Boolean, wakaTime: Boolean, marked: Set<String>,
     enabled: (String?) -> Boolean, action: (String) -> Unit,
     unavailable: (List<String>) -> Unit, close: (Document) -> Unit
 ) {
@@ -424,7 +425,7 @@ private fun MenuRow(
     val savedMacros = macros.saved.map { Macros.MACRO + it.name }
     val macroMenu = remember(menus, savedMacros) { NppMenu.withSaved(menus.first { it.label == "Macro" }, savedMacros, NppMenu.CHANGE_MACRO) }
     val savedCommands = macros.commands.map { Macros.RUN + it.name }
-    val runMenu = remember(menus, savedCommands) { NppMenu.withSaved(menus.first { it.label == "Run" }, savedCommands, NppMenu.CHANGE_COMMAND) }
+    val runMenu = remember(menus, savedCommands, runs, running) { NppMenu.withSaved(NppMenu.withRun(menus.first { it.label == "Run" }, runs, running), savedCommands, NppMenu.CHANGE_COMMAND) }
     val own = Languages.user.map { it.menu }
     val languageMenu = remember(menus, own) { NppMenu.withLanguages(menus.first { it.label == "Language" }, own) }
     val settingsMenu = remember(menus) { NppMenu.withAppearance(menus.first { it.label == "Settings" }) }

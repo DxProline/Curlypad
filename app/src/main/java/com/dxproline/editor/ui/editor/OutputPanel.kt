@@ -31,7 +31,7 @@ internal fun OutputPanel(runner: Runner, canRun: Boolean, asks: Boolean, input: 
     var tooLong by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         Strip {
-            if (runner.active) PanelButton("Stop") { runner.stop() } else PanelButton("Run", "Run code", canRun, run)
+            if (runner.active) PanelButton("Stop") { runner.stop() } else if (canRun) PanelButton("Run", "Run code", click = run)
             if (asks) PanelButton("Input") { asking = !asking }
             PanelButton("Copy", "Copy output", output.lines.isNotEmpty()) { copy(output.text) }
             PanelButton("New tab", "Output to a new tab", output.lines.isNotEmpty()) { open(output.text) }

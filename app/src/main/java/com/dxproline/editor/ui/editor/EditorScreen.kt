@@ -1223,7 +1223,7 @@ fun EditorScreen(
         Column(Modifier.fillMaxSize().background(CanvasColor).safeDrawingPadding().imePadding()) {
             // Without this a hardware keyboard would start with File highlighted instead of the text.
             if (screen == null) Column(Modifier.focusProperties { onEnter = { cancelFocusChange() } }.focusGroup()) {
-                ClassicBars(manager, macros, opening, saving != null, actions.plugins?.runner?.active == true, actions.coding?.installed == true, checked, ::runAction, ::unavailable, ::requestClose)
+                ClassicBars(manager, macros, opening, saving != null, actions.plugins?.runs(doc.language) == true, actions.plugins?.runner?.active == true, actions.coding?.installed == true, checked, ::runAction, ::unavailable, ::requestClose)
             }
             if (search.page != SearchState.Page.INCREMENTAL) SearchPanel(search, findFocus, ::runSearch, ::closeSearch)
             @Composable fun dock(modifier: Modifier) = PanelDock(panels, panel, { panel = it }, ::closePanel, modifier) { name ->
