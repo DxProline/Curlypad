@@ -22,6 +22,7 @@ import com.dxproline.editor.data.model.ScrollPlace
 import com.dxproline.editor.editor.DocumentManager
 import com.dxproline.editor.ui.theme.NumberColor
 import com.dxproline.editor.ui.theme.Panel
+import com.dxproline.editor.utils.sameObject
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.ceil
@@ -44,6 +45,28 @@ internal class PaneScroll {
 
 /** What one of the two views shows and where it is scrolled. */
 internal class Pane(val doc: Document, val vertical: ScrollState, val horizontal: ScrollState, val index: LineIndex, val size: Int, val scroll: PaneScroll)
+
+/** Keep the two most recent inactive indices only while their source texts are still open. */
+internal class PaneIndices(private val spareLines: Int = 500_000) {
+    private val recent = LinkedHashMap<Document, LineIndex>()
+    private var current: Document? = null
+
+    fun indexFor(doc: Document): LineIndex {
+        val text = doc.value.text
+        val saved = recent[doc] ?: return LineIndex(text)
+        if (sameObject(saved.text, text)) return saved
+        return if (doc === current) saved.updated(text) else LineIndex(text)
+    }
+
+    /** Called after a successful composition. Never cache an abandoned frame. */
+    fun keep(doc: Document, index: LineIndex, open: List<Document>) {
+        current = doc
+        recent.remove(doc)
+        recent.entries.removeAll { (tab, old) -> tab !in open || !sameObject(old.text, tab.value.text) }
+        while (recent.size > 2 || recent.values.sumOf { it.lines } > spareLines) recent.remove(recent.keys.first())
+        recent[doc] = index
+    }
+}
 
 /** One or two views. Each keeps what it remembers, whatever the other one does. */
 @Composable
@@ -87,10 +110,10 @@ private fun rememberPane(manager: DocumentManager, view: Int, doc: Document, siz
                 if ((!restoring || vertical.value >= wanted - 1) && (view == manager.view || !manager.isClone(doc))) doc.place = place
             }
     }
-    val text = doc.value
-    val previousIndex = remember(doc.id) { arrayOfNulls<LineIndex>(1) }
-    val index = remember(doc.id, text.text) { previousIndex[0]?.updated(text.text) ?: LineIndex(text.text) }
-    SideEffect { previousIndex[0] = index }
+    val indices = remember(manager) { PaneIndices() }
+    val index = remember(doc, doc.value.text) { indices.indexFor(doc) }
+    val open = manager.tabs.toList()
+    SideEffect { indices.keep(doc, index, open) }
     val scroll = remember { PaneScroll() }
     scroll.vertical = vertical
     scroll.horizontal = horizontal

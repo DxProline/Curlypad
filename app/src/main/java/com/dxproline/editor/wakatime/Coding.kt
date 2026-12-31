@@ -1,6 +1,8 @@
 package com.dxproline.editor.wakatime
 
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import com.dxproline.editor.data.model.Document
 import com.dxproline.editor.data.model.LineBreaks
 import com.dxproline.editor.data.storage.Secret
@@ -48,10 +50,7 @@ class Coding(private val files: File, private val settings: Settings, private va
             order.withLock {
                 if (settings.wakaTime) { if (service == null) open(withContext(Dispatchers.IO) { secret.read() }) }
                 // The app may have been ended before everything was thrown away.
-                else withContext(Dispatchers.IO) {
-                    try { HeartbeatQueue(files).clear() } catch (_: IOException) { }
-                    if (secret.kept) secret.forget()
-                }
+                else clear(files, secret)
             }
         }
     }
@@ -98,36 +97,60 @@ class Coding(private val files: File, private val settings: Settings, private va
 
     fun close() { service?.close() }
 
-    fun saved(document: Document) = tell(document, true)
+    fun saved(document: Document, caret: Int = document.value.selection.end) = tell(document, true, caret)
 
-    private fun tell(document: Document, saved: Boolean) {
+    private fun tell(document: Document, saved: Boolean, caret: Int = 0) {
         val service = service?.takeIf { settings.wakaTime } ?: return
         val now = System.currentTimeMillis()
         if (!saved && document === lastDocument && now - lastTime in 0 until PAUSE) return
         lastDocument = document
         lastTime = now
-        val value = document.value
+        val value = if (saved) TextFieldValue(document.original, TextRange(caret.coerceIn(0, document.original.length))) else document.value
         val at = value.selection.end
         val name = clean(document.name)
         val (project, path) = placeOf(document.file?.uri, folders())
         val id = document.id.hashCode().toLong()
         val language = Languages[document.language].menu.filter { it !in ":\\/" }.ifBlank { "Text" }
         // Counting the lines of a long text takes a while, and this comes with every change of the tab.
-        scope.launch(Dispatchers.Default) {
-            var lines = 1
-            var line = 1
-            for (i in value.text.indices) if (LineBreaks.endsAt(value.text, i)) {
-                lines++
-                if (i < at) line++
+        val consent = turnedOff
+        scope.launch {
+            val activity = withContext(Dispatchers.Default) {
+                var lines = 1
+                var line = 1
+                for (i in value.text.indices) if (LineBreaks.endsAt(value.text, i)) {
+                    lines++
+                    if (i < at) line++
+                }
+                Activity(id, name, clean(project ?: "Unknown Project"), language, lines, line,
+                    at - LineBreaks.start(value.text, at) + 1, path?.takeIf { it.substringAfterLast('/') == name })
             }
-            service.activity(Activity(id, name, clean(project ?: "Unknown Project"), language, lines, line, at - LineBreaks.start(value.text, at) + 1,
-                path?.takeIf { it.substringAfterLast('/') == name }), now, saved)
+            // Back on the editor scope, serialized with disable and remove.
+            if (consent == turnedOff) service.activity(activity, now, saved)
         }
     }
 
     internal companion object {
+        /** The only switch of WakaTime. When it is false, the app shows nothing of it and sends nothing. */
+        const val OFFERED = false
+
+        /** For who had it in an earlier version: it is turned off, and the key and what was not sent yet are deleted. */
+        fun discard(files: File, settings: Settings, secret: Secret, scope: CoroutineScope) {
+            settings.wakaTime = false
+            settings.wakaAdded = false
+            settings.wakaHide = false
+            scope.launch { clear(files, secret) }
+        }
+
+        private suspend fun clear(files: File, secret: Secret) = withContext(Dispatchers.IO) {
+            try { HeartbeatQueue(files).clear() } catch (_: IOException) { }
+            if (secret.kept) secret.forget()
+        }
+
         /** WakaTime counts a pause up to here as work. */
         private const val PAUSE = 120_000L
+        private val KEY = Regex("(waka_)?[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
+        /** The form that WakaTime's own client asks for. Another text is a mistake that would show only much later. */
+        fun looksLikeKey(text: String) = KEY.matches(text.trim())
         private fun clean(name: String) = name.filter { !it.isISOControl() && it !in ":\\/" }.trim().let { if (it.length > 120) it.take(if (it[119].isHighSurrogate()) 119 else 120) else it }.let { if (it.isEmpty() || it == "." || it == "..") "Untitled" else it }
 
         /** The opened folder that a file is in and its path there. Without one the folder right above it, if Android tells. */

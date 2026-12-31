@@ -203,16 +203,17 @@ private fun withoutHalfNewline(previous: TextFieldValue, next: TextFieldValue): 
     val at = next.selection.start
     val old = previous.text
     val text = next.text
-    if (!next.selection.collapsed || text.length >= old.length || !text.regionMatches(0, old, 0, at)) return next
+    if (!next.selection.collapsed || text.length >= old.length) return next
     val end = old.length - (text.length - at)
-    if (!text.regionMatches(at, old, end, text.length - at)) return next
-    return when {
-        at > 0 && text[at - 1] == '\r' && old.getOrNull(at) == '\n' && text.getOrNull(at) != '\n' ->
-            TextFieldValue(text.removeRange(at - 1, at), TextRange(at - 1))
-        text.getOrNull(at) == '\n' && old[end - 1] == '\r' && (at == 0 || text[at - 1] != '\r') ->
-            TextFieldValue(text.removeRange(at, at + 1), TextRange(at))
-        else -> next
+    // Only a surviving half of CRLF can require a second deletion.
+    val drop = when {
+        at > 0 && text[at - 1] == '\r' && old[at] == '\n' && text.getOrNull(at) != '\n' -> at - 1
+        text.getOrNull(at) == '\n' && old[end - 1] == '\r' && (at == 0 || text[at - 1] != '\r') -> at
+        else -> return next
     }
+    for (i in 0 until at) if (text[i] != old[i]) return next
+    for (i in at until text.length) if (text[i] != old[end + (i - at)]) return next
+    return TextFieldValue(text.removeRange(drop, drop + 1), TextRange(drop))
 }
 
 /** End of [count] visible characters after [at], but never beyond the end of the line. */

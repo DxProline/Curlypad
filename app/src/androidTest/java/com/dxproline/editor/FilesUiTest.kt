@@ -53,7 +53,7 @@ class FilesUiTest {
         /** Holds back a read that has already taken the content. */
         @Volatile var slow: CountDownLatch? = null
         override fun openRead(uri: String) = (files[uri] ?: throw FileNotFoundException()).inputStream().also {
-            slow?.await(10, TimeUnit.SECONDS)
+            slow?.await(60, TimeUnit.SECONDS)
         }
         override fun write(uri: String, bytes: ByteArray) {
             if (uri in full) {

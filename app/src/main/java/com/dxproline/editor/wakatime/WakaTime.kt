@@ -11,7 +11,8 @@ class WakaTime internal constructor(
     constructor(filesDir: File, address: String = "https://api.wakatime.com/api/v1") :
         this(filesDir, address, UrlHeartbeatHttp(), 1000)
 
-    enum class State { OFF, READY, NEED_KEY, RETRY, STORAGE_ERROR }
+    /** [UNCHECKED] is on, but the service has not seen the key yet. */
+    enum class State { OFF, UNCHECKED, READY, NEED_KEY, RETRY, STORAGE_ERROR }
 
     private val worker = ScheduledThreadPoolExecutor(1) { r -> Thread(r, "Curlypad-heartbeats") }.apply {
         setExecuteExistingDelayedTasksAfterShutdownPolicy(false)
@@ -32,17 +33,20 @@ class WakaTime internal constructor(
     private var key = ""
     private var scheduled = false
     private var failures = 0
+    /** So many records are sent one by one, because one of them was refused with all the others. */
+    private var single = 0
 
     /** Also supplies a replacement key after NEED_KEY. The key is memory-only. */
     @Synchronized fun enable(apiKey: String, hideNames: Boolean = false) {
         if (closed) return
         val id = ++generation
         hide = hideNames
-        state = State.READY
+        state = State.UNCHECKED
         worker.execute {
             key = apiKey
             scheduled = false
             failures = 0
+            single = 0
             items = null
             flush(id, hideNames)
         }
@@ -74,12 +78,14 @@ class WakaTime internal constructor(
     private fun flush(id: Long, masked: Boolean) {
         if (!active(id)) return
         try {
+            // A failed load must leave new events available for the retry.
+            val previous = items ?: disk.load()
             val changed = synchronized(this) {
                 if (!active(id)) return
                 pending.toList().also { pending.clear() }
             }
             val first = items == null
-            val all = ((items ?: disk.load()) + changed).takeLast(1000)
+            val all = (previous + changed).takeLast(1000)
             val snapshot = if (masked) all.map { it.hidden() } else all
             items = snapshot
             if (first || changed.isNotEmpty() || state == State.STORAGE_ERROR) {
@@ -101,11 +107,18 @@ class WakaTime internal constructor(
         scheduled = false
         val batch = items.orEmpty()
         if (batch.isEmpty()) return
-        val result = sender.send(batch, key) { active(id) }
+        val limit = if (single > 0) 1 else BATCH
+        val result = sender.send(batch, key, limit) { active(id) }
         if (!active(id)) return
+        if (result.divide) {
+            single = minOf(BATCH, batch.size)
+            flush(id, masked)
+            return
+        }
         if (result.needsKey) key = ""
         val done = result.accepted + result.refused
         if (done.isNotEmpty()) {
+            if (single > 0) single--
             items = batch.filterIndexed { i, _ -> i !in done }
             try {
                 disk.save(items.orEmpty())
@@ -116,7 +129,7 @@ class WakaTime internal constructor(
         }
         when {
             result.needsKey -> publish(id, State.NEED_KEY)
-            done.size < minOf(25, batch.size) -> retry(id, masked, State.RETRY)
+            done.size < minOf(limit, batch.size) -> retry(id, masked, State.RETRY)
             else -> {
                 failures = 0
                 publish(id, State.READY)
@@ -130,7 +143,8 @@ class WakaTime internal constructor(
         if (!active(id) || scheduled) return
         scheduled = true
         val delay = delayUnitMs * (1L shl failures)
-        failures = minOf(failures + 1, 10)
+        // At most about four minutes, so that records do not wait long after the internet is back.
+        failures = minOf(failures + 1, 8)
         worker.schedule({
             if (active(id)) {
                 scheduled = false

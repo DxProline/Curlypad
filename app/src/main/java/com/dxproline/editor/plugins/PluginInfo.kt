@@ -47,8 +47,8 @@ object PluginCatalog {
     /** The releases with the packages, with a slash at its end. */
     const val ADDRESS = "https://github.com/DxProline/Curlypad/releases/download/"
 
-    private fun offer(id: String, version: String, name: String, about: String, languages: List<String>, license: String, size: Long, unpacked: Long, hash: String, public: Boolean = true, from: String = "plugins-1.0.0", note: String = "") =
-        Offer(name, "$about on your phone without internet.$note", languages, license, unpacked, public, Release(id, version, "$ADDRESS$from/$id-$version.zip", size, hash))
+    private fun offer(id: String, version: String, name: String, about: String, languages: List<String>, license: String, size: Long, unpacked: Long, hash: String, public: Boolean = true, from: String = "plugins-1.0.0") =
+        Offer(name, "$about on your phone without internet.", languages, license, unpacked, public, Release(id, version, "$ADDRESS$from/$id-$version.zip", size, hash))
 
     val offers = listOf(
         offer("python", "1.0.0", "Python 3.14", "Runs Python scripts", listOf("python"), "MPL-2.0", 6_361_452, 13_644_474,
@@ -76,10 +76,10 @@ object PluginCatalog {
             "41f37d003fa266a49167731049a0ab68af8f3d4ccd281d3187ab6f7ada9f5236", from = "plugins-1.1.0"),
         offer("r", "1.0.0", "R", "Runs R scripts", listOf("r"), "GPL-3.0-only", 13_417_006, 22_237_791,
             "d813026f2bc3f6fcc4e3f39ee1427723fd68dbaa7978a4995aa0d050129d8acc", from = "plugins-1.1.0"),
-        offer("shell", "1.0.0", "Shell (just-bash)", "Runs shell scripts with the usual commands", listOf("bash"), "Apache-2.0", 394_403, 1_368_324,
-            "99986fbd34c56a666aa5603e98726a4a37a35468c4e8775b3568287181a52cb1", from = "plugins-1.1.0", note = " The output appears when the script ends."),
-        offer("tcl", "1.0.0", "Tcl (ztcl)", "Runs Tcl scripts", listOf("tcl"), "BSD-2-Clause", 1_627_274, 4_681_537,
-            "ad3bc09d4618c689a42e610b693960fea733b78ab973ab199011ecf4fa19681d", from = "plugins-1.1.0"),
+        offer("shell", "1.0.1", "Shell (just-bash)", "Runs shell scripts with the usual commands", listOf("bash"), "Apache-2.0", 394_823, 1_369_338,
+            "07ec06dc69079fe5e3920c2853fb881233b521cf2eb2c4505f28cbbb7e82c73d", from = "plugins-1.2.0"),
+        offer("tcl", "1.0.1", "Tcl (ztcl)", "Runs Tcl scripts", listOf("tcl"), "BSD-2-Clause", 1_627_390, 4_681_815,
+            "7a4ac48a32316819ca90c8de7e54e645fbbdc419eaaaf446d68fc3be1b232238", from = "plugins-1.2.0"),
         offer("scheme", "1.0.0", "Scheme (BiwaScheme)", "Runs Scheme programs", listOf("scheme"), "MIT", 32_831, 115_995,
             "4792d222bb4712d9c637e29000cff2569daff30ffd8d6f0fd95dd785c33a7b79", from = "plugins-1.1.0"),
         offer("coffee", "1.0.0", "CoffeeScript 2", "Runs CoffeeScript", listOf("coffeescript"), "MIT", 332_277, 952_938,

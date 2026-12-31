@@ -52,7 +52,8 @@ class OutputTest {
     @Test fun errorsTellTheirLine() {
         val all = mapOf("    at <eval> (main.js:2:5)" to 2, "  File \"main.py\", line 12, in f" to 12, "main.lua:7: attempt" to 7, "main.rb:3:in '<main>': x" to 3,
             "Fatal error: x in /code/main.php:4" to 4, "Warning: y in /code/main.php on line 30" to 30, "Error on line 5: no such table" to 5, "Error on time 5" to null,
-            "main.asm:5: error: x" to 5, "main.cpp:4:5: error" to 4, "main.cs:3:13: error CS0029" to 3, "   at P.F() in main.cs:line 2" to 2, "chyba at main.pl line 3." to 3, "main.go:4:14: x" to 4, "error: main.coffee:7" to 7)
+            "main.asm:5: error: x" to 5, "main.cpp:4:5: error" to 4, "main.cs:3:13: error CS0029" to 3, "   at P.F() in main.cs:line 2" to 2, "chyba at main.pl line 3." to 3, "main.go:4:14: x" to 4, "error: main.coffee:7" to 7,
+            "main.sh: line 12: nic: command not found" to 12, "echo main.sh: line 12: x" to null, "    (file \"main.tcl\" line 6)" to 6, "(procedure \"f\" line 3)" to null)
         for ((text, line) in all) assertEquals(text, line, Output.lineIn(text))
     }
 }

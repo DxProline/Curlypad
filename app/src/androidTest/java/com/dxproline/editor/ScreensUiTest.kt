@@ -2,6 +2,7 @@ package com.dxproline.editor
 
 import android.content.pm.ActivityInfo
 import android.util.Log
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
@@ -109,11 +110,17 @@ class ScreensUiTest {
                 val all = rule.onAllNodes(inside and hasClickAction())
                 for (i in all.fetchSemanticsNodes().indices) {
                     val node = all[i]
-                    runCatching { node.performScrollTo() }
+                    fun look(): SemanticsNode? {
+                        runCatching { node.performScrollTo() }
+                        return runCatching { node.fetchSemanticsNode() }.getOrNull()
+                    }
+                    fun hidden(it: SemanticsNode) = it.boundsInRoot.run { width < minOf(it.size.width, 24) || height < minOf(it.size.height, 24) * .9f }
                     // Scrolling a long list may have taken it away.
-                    val seen = runCatching { node.fetchSemanticsNode() }.getOrNull() ?: continue
+                    var seen = look() ?: continue
+                    // A keyboard that is just coming moves the content to the caret.
+                    repeat(4) { if (hidden(seen)) { Thread.sleep(700); rule.waitForIdle(); seen = look() ?: seen } }
                     val bounds = seen.boundsInRoot
-                    if (bounds.width < minOf(seen.size.width, 24) || bounds.height < minOf(seen.size.height, 24) * .9f)
+                    if (hidden(seen))
                         problems += "$label: ${seen.config.getOrNull(SemanticsProperties.Text) ?: seen.config.getOrNull(SemanticsProperties.ContentDescription) ?: "part $i"} $bounds of ${seen.size}"
                 }
             }

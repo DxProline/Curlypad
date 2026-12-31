@@ -13,5 +13,14 @@ if(!retType.isVoid)return emval_returnValue(toReturnWire,destructorsRef,v)};`);
 };
 // The emulator works in small parts, so that a page can draw between them. A worker has nothing to draw.
 const slices = s => once(s, 'Math.min(5e4, limit - executed) : 5e4', 'Math.min(5e6, limit - executed) : 5e6');
-export const patches = [[/x86\/dist\/index\.mjs$/, slices], [/blinkenlib\.js$/, embind], [/zeroperl-ts\/dist\/esm\/index\.js$/, s => once(once(s, 'if(Ee())a=', 'if(true)a='), 'withStdIo:{stdout:', 'withStdIo:{stdin:e.stdin,stdout:')]];
+// just-bash gives the whole output at the end. Here a pipeline whose output nobody else takes hands it over as soon as it ends, also inside loops, groups and functions.
+const live = s => {
+  s = once(s, 'var Za=class{ctx;', 'var quiet=async(t,taken,run)=>{const live=t.state.live;if(!live||!taken)return run();t.state.live=void 0;try{return await run()}finally{t.state.live=live}},taken=list=>!!list?.some(one=>!/^<(<.*)?$/.test(one.operator)),Za=class{ctx;');
+  s = once(s, 'n.appendResult(f,Xu(f)),r=f.exitCode,s=l,i=c.negated', 'n.appendResult(f,Xu(f));const live=this.ctx.state.live;if(live&&!this.ctx.substitutionDepth){live(WD(n.stdout),WD(n.stderr),this.ctx.state);n.stdoutChunks=[];n.stderrChunks=[];n.stdoutBytes=n.stderrBytes=0}r=f.exitCode,s=l,i=c.negated');
+  s = once(s, 'async executePipeline(e){return vD(this.ctx,e,(n,r,s)=>this.executeCommand(n,r,s))}', 'async executePipeline(e){return quiet(this.ctx,e.commands.length>1,()=>vD(this.ctx,e,(n,r,s)=>this.executeCommand(n,r,s)))}');
+  s = once(s, 'async executeCommand(e,n,r=!1){', 'async executeCommand(e,n,r=!1){return quiet(this.ctx,taken(e.redirections),()=>this.executeCommandOpen(e,n,r))}async executeCommandOpen(e,n,r=!1){');
+  s = once(s, 'm=await t.executeCommand(e.body,d,h)', 'm=await quiet(t,taken(e.redirections),()=>t.executeCommand(e.body,d,h))');
+  return once(s, 'signal:f.signal,extraArgs:f.args}', 'signal:f.signal,extraArgs:f.args,live:f.live}');
+};
+export const patches = [[/just-bash\/dist\/bundle\/browser\.js$/, live], [/x86\/dist\/index\.mjs$/, slices], [/blinkenlib\.js$/, embind], [/zeroperl-ts\/dist\/esm\/index\.js$/, s => once(once(s, 'if(Ee())a=', 'if(true)a='), 'withStdIo:{stdout:', 'withStdIo:{stdin:e.stdin,stdout:')]];
 export const plugin = { name: 'patches', setup(b) { for (const [filter, edit] of patches) b.onLoad({ filter }, a => ({ contents: edit(fs.readFileSync(a.path, 'utf8')), loader: 'js' })); } };

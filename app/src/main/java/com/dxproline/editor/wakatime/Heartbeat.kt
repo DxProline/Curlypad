@@ -18,7 +18,9 @@ class Activity(
 )
 
 private fun safe(value: String, limit: Int) = value.length <= limit &&
-    value.none { it.isISOControl() || it in ":\\/" } && value != ".." && value != "."
+    value.none { it.isISOControl() || it in ":\\/" } && value != ".." && value != "." &&
+    // Half of an emoji cannot be written down, and one such record would stop all the others.
+    value.encodeToByteArray().decodeToString() == value
 
 private fun validEntity(name: String) = name.length in 1..512 &&
     name.split('/').all { it.isNotBlank() && safe(it, 255) }
@@ -47,8 +49,9 @@ internal class Heartbeat private constructor(
     companion object {
         fun create(a: Activity, millis: Long, saved: Boolean, hide: Boolean): Heartbeat {
             require(safe(a.fileName, 255))
-            val path = a.relativePath ?: a.fileName
-            require(validEntity(path) && path.substringAfterLast('/') == a.fileName)
+            // Without a usable path the name alone is enough to count the time.
+            val path = a.relativePath?.takeIf { validEntity(it) && it.substringAfterLast('/') == a.fileName } ?: a.fileName
+            require(validEntity(path))
             return Heartbeat(if (hide) anonymous(path) else path, millis / 1000.0, a.project,
                 a.language, a.lines, a.line, a.column, saved)
         }

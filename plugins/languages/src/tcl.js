@@ -17,10 +17,12 @@ proc gets {channel args} {
   return $line
 }
 proc eof {channel} { expr {[llength $::curlypad::lines] == 0} }`);
+  tcl.eval(`set ::curlypad::code [lindex ${word(tclList([code]))} 0]`);
   ready();
-  const result = tcl.eval(code);
+  // eval adds the line of the program to the trace.
+  const result = tcl.eval('eval $::curlypad::code');
   if (!result.ok) {
     const trace = tcl.eval('set ::errorInfo').result || result.result;
-    err(trace.replace(/\n*$/, '\n')); return true;
+    err(trace.replace(/\n {4}\("eval" body line (\d+)\)\n {4}invoked from within\n"eval \$::curlypad::code"\s*$/, '\n    (file "main.tcl" line $1)').replace(/\n {4}while executing\n"eval \$::curlypad::code"\s*$/, '').replace(/\n*$/, '\n')); return true;
   }
 });

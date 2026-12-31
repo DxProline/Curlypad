@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only for the download of plugins that the user chooses and for WakaTime when the user turns it on. -->
+    <!-- Only for the download of plugins that the user chooses. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Run... starts other apps by their names. Without this Android hides them. -->
     <queries>

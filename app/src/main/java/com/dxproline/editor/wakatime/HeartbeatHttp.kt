@@ -27,15 +27,16 @@ internal class UrlHeartbeatHttp(
             c.setFixedLengthStreamingMode(body.size)
             c.setRequestProperty("Content-Type", "application/json")
             c.setRequestProperty("Authorization", authorization)
-            // The system's own value would tell the phone model and the Android build.
-            c.setRequestProperty("User-Agent", "Curlypad curlypad-wakatime")
+            // The system's own value would tell the phone model and the Android build. WakaTime finds the name of the
+            // editor and the system only in the form that its own client has, so the unknown parts have to be there.
+            c.setRequestProperty("User-Agent", "wakatime/unset (android-unknown-unknown) kotlin Curlypad/unknown curlypad-wakatime/1.0.0")
             if (!active()) return Reply(0)
             c.outputStream.use {
                 if (!active()) return Reply(0)
                 it.write(body)
             }
             val status = c.responseCode
-            if (status != 202) return Reply(status)
+            if (status !in TAKEN) return Reply(status)
             val result = StringBuilder()
             c.inputStream.bufferedReader().use {
                 val buffer = CharArray(4096)
@@ -53,10 +54,15 @@ internal class UrlHeartbeatHttp(
     }
 }
 
-/** [refused] are records which the service will never take, so sending them again makes no sense. */
+/** [refused] are records which the service will never take, so sending them again makes no sense.
+ * [divide] says that one of several records spoils the whole request. */
 internal class Delivery(
-    val accepted: Set<Int> = emptySet(), val needsKey: Boolean = false, val refused: Set<Int> = emptySet()
+    val accepted: Set<Int> = emptySet(), val needsKey: Boolean = false, val refused: Set<Int> = emptySet(), val divide: Boolean = false
 )
+
+/** Both mean that the answer has a result for every record. */
+private val TAKEN = 201..202
+internal const val BATCH = 25
 
 private val worthRetrying = setOf(401L, 403L, 408L, 425L, 429L)
 
@@ -70,15 +76,16 @@ internal class Sender(base: String, private val network: HeartbeatHttp) {
         throw IllegalArgumentException("Invalid HTTPS endpoint")
     }
 
-    fun send(items: List<Heartbeat>, key: String, active: () -> Boolean): Delivery {
+    fun send(items: List<Heartbeat>, key: String, limit: Int = BATCH, active: () -> Boolean): Delivery {
         if (key.isBlank()) return Delivery(needsKey = true)
-        val batch = items.take(25)
+        val batch = items.take(limit)
         if (batch.isEmpty() || !active()) return Delivery()
         return try {
             val auth = "Basic " + Base64.getEncoder().encodeToString(key.toByteArray())
             val body = batch.joinToString(",", "[", "]") { it.json() }.toByteArray()
             val reply = network.post(url, auth, body, active)
-            if (reply.status != 202) return Delivery(needsKey = reply.status == 401)
+            if (reply.status == 400) return if (batch.size == 1) Delivery(refused = setOf(0)) else Delivery(divide = true)
+            if (reply.status !in TAKEN) return Delivery(needsKey = reply.status == 401)
             val root = SmallJson.read(reply.body) as? Map<*, *> ?: return Delivery()
             val rows = root["responses"] as? List<*> ?: return Delivery()
             if (rows.size != batch.size) return Delivery()

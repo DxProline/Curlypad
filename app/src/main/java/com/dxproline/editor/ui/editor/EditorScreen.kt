@@ -41,6 +41,7 @@ import android.content.ClipDescription
 import android.net.Uri
 import android.os.Build
 import androidx.activity.result.ActivityResultLauncher
+import com.dxproline.editor.data.storage.BackupMode
 import com.dxproline.editor.data.storage.FolderItem
 import com.dxproline.editor.editor.ProjectPanel
 import android.content.ClipboardManager
@@ -1319,7 +1320,7 @@ fun EditorScreen(
         if (confirmSaveAll) Question("Save All Confirmation", "Are you sure you want to save all modified documents?",
             no = { confirmSaveAll = false }) { confirmSaveAll = false; saveAll() }
         if (confirmFiles) Question("Are you sure?", "Are you sure you want to replace all occurrences in:\n${search.folder?.let { readablePath(it.uri) }}\n\nFor file type: ${search.filters.ifBlank { "*.*" }}\n\n" +
-            "Files that are open are changed only in the editor. The previous content of the others goes to Preferences > Backup.",
+            "Files that are open are changed only in the editor. " + (if (settings.backup == BackupMode.NONE) "The others are overwritten and their previous content is not kept, because backups are turned off." else "The previous content of the others goes to Preferences > Backup."),
             no = { confirmFiles = false }) { confirmFiles = false; scope.launch { actions.searchFiles(replace = true) } }
         recycling?.let { tab ->
             Question("Delete file", "The file \"${tab.name}\" will be deleted from the phone and its tab will be closed.\n\nThe text stays in Settings > Preferences > Backup, where you can open it again.\n\nDelete the file?",

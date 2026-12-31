@@ -31,6 +31,9 @@ import java.util.IdentityHashMap
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
+/** Bold letters are drawn twice. Compose turns no blur into the smallest number there is, and Android 8 then draws solid blocks. */
+private const val BLUR = 1e-6f
+
 /** Index into the original UTF-16 text. Scrolling never scans the document. */
 internal class LineIndex private constructor(
     val text: String, val starts: IntArray, val widest: Int, private val ascii: Boolean, /** Every character is one column wide. */ private val plain: Boolean,
@@ -38,7 +41,14 @@ internal class LineIndex private constructor(
     private constructor(text: String, all: Scan) : this(text, all.starts(), all.widest, all.ascii, all.plain)
     constructor(text: String) : this(text, Scan(text, 0, text.length))
     val lines get() = starts.size
-    fun bytesTo(offset: Int) = if (ascii) offset else utf8Length(text, 0, offset)
+    @Volatile private var offsets: Utf8Offsets? = null
+
+    fun bytesTo(offset: Int): Int {
+        if (ascii) return offset
+        if (offset < Utf8Offsets.STEP) return utf8Length(text, 0, offset)
+        val known = offsets ?: Utf8Offsets.of(text).also { offsets = it }
+        return known.count(text, offset)
+    }
 
     /** The lines of [from] until [to], which starts with a line. */
     private class Scan(text: String, from: Int, to: Int) {
@@ -74,9 +84,16 @@ internal class LineIndex private constructor(
     /** The index after an edit. Only the lines that the edit touched are read again. */
     fun updated(next: String): LineIndex {
         if (sameObject(next, text)) return this
-        if (lines <= 256) return LineIndex(next)
+        val known = offsets
+        if (lines <= 256 && known == null) return LineIndex(next)
         val head = commonStart(text, next)
         val tail = commonEnd(text, next, head)
+        val result = if (lines <= 256) LineIndex(next) else updateLines(next, head, tail)
+        if (!result.ascii && known != null) result.offsets = known.updated(next, head, tail)
+        return result
+    }
+
+    private fun updateLines(next: String, head: Int, tail: Int): LineIndex {
         val shift = next.length - text.length
         // A lone CR before the edit may become a part of a Windows line break, or the other way round.
         val first = lineAt(head).let { if (it > 0 && starts[it] == head) it - 1 else it }
@@ -404,7 +421,7 @@ private fun TokenStyle.span(stroke: Float): SpanStyle? {
         if (usual && font == 0) null
         else (if (usual) CodeInk else Color(0xFF000000 or color.toLong())).let { ink ->
             SpanStyle(color = if (usual) Color.Unspecified else ink, fontStyle = if (font and 2 != 0) FontStyle.Italic else null,
-                shadow = if (font and 1 != 0) Shadow(ink, Offset(stroke, 0f), 0f) else null, textDecoration = if (font and 4 != 0) TextDecoration.Underline else null)
+                shadow = if (font and 1 != 0) Shadow(ink, Offset(stroke, 0f), BLUR) else null, textDecoration = if (font and 4 != 0) TextDecoration.Underline else null)
         }
     }
 }

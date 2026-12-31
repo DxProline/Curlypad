@@ -1,6 +1,7 @@
 package com.dxproline.editor.data.storage
 
 import com.dxproline.editor.data.model.FileEncoding
+import com.dxproline.editor.data.model.TextLimits
 import java.io.*
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
@@ -22,8 +23,6 @@ class BackupText(val text: String, val format: FileEncoding)
 class BackupStore(
     private val folder: File, private val maxBytes: Long = 32L * 1024 * 1024,
 ) {
-    private var counter = 0
-
     /** Keeps the newest [versions] of [source]. Nothing is stored twice: false when the newest version of [source] already has this text. */
     @Synchronized fun add(source: String, name: String, text: String, format: FileEncoding, reason: BackupReason,
                           time: Long = System.currentTimeMillis(), versions: Int = 10): Boolean {
@@ -32,8 +31,11 @@ class BackupStore(
         val last = all.firstOrNull { it.source == source }
         if (last != null && last.length == text.length && read(last.id)?.text == text) return false
         if (!folder.isDirectory && !folder.mkdirs()) throw IOException("Cannot create the backup folder")
+        // Sort by insertion even after a restart or clock change. Keep the actual time in the header.
+        val latest = all.firstOrNull()?.id?.substringBefore('-')?.toLongOrNull() ?: -1L
+        var order = maxOf(time, latest + 1)
         var id: String
-        do id = "%015d-%03d".format(java.util.Locale.ROOT, time, counter++ % 1000) while (File(folder, id + READY).exists())
+        do id = "%015d-000".format(java.util.Locale.ROOT, order++) while (File(folder, id + READY).exists())
         val part = File(folder, "$id.part")
         try {
             FileOutputStream(part).use { file ->
@@ -96,7 +98,7 @@ class BackupStore(
                 readUTF()
                 readUTF()
                 val format = FileEncoding.from(readUTF(), readBoolean())
-                val bytes = ByteArray(readInt() * 2)
+                val bytes = ByteArray(textLength() * 2)
                 readFully(bytes)
                 // The checksum of the archive is compared only at its very end.
                 if (read() != -1) throw IOException("Unexpected data")
@@ -122,7 +124,14 @@ class BackupStore(
         val name = readUTF()
         readUTF()
         readBoolean()
-        return Backup(file.name.removeSuffix(READY), source, name, time, reason, readInt())
+        return Backup(file.name.removeSuffix(READY), source, name, time, reason, textLength())
+    }
+
+    /** More than the editor takes, so that no real text is ever refused, but no nonsense that would need all the memory. */
+    private fun DataInputStream.textLength(): Int {
+        val length = readInt()
+        if (length !in 0..4 * TextLimits.CHARS) throw IOException("Invalid backup length")
+        return length
     }
 
     /** The oldest go first, the newest version of every file only when nothing else is left. */

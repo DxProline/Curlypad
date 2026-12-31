@@ -48,8 +48,11 @@ class WakaTimeTest {
 
     @Test fun noUriOrTraversalOnDisk() {
         for (bad in listOf("content://secret/name", "../name", "C:\\name", "/name", "dir/../name")) {
-            assertNull(Gate().record(Activity(1, "name", "", "", 1, 1, 1, bad), 0, true, false))
+            val beat = Gate().record(Activity(1, "name", "", "", 1, 1, 1, bad), 0, true, false)!!
+            assertEquals("name", (SmallJson.read(beat.json()) as Map<*, *>)["entity"])
+            assertNull(Gate().record(Activity(1, bad, "", "", 1, 1, 1), 0, true, false))
         }
+        assertNull("half of an emoji", Gate().record(Activity(1, "a\uD83D", "", "", 1, 1, 1), 0, true, false))
         val single = Activity(4, "README", "p", "Text", 1, 1, 1)
         assertTrue(Heartbeat.create(single, 0, false, false).json().contains("\"README\""))
         disk.save(listOf(beat().hidden()))
@@ -132,6 +135,7 @@ class WakaTimeTest {
             assertFalse(responder.isAlive)
             assertEquals("POST /api/v1/users/current/heartbeats.bulk HTTP/1.1", headers.first())
             assertTrue(headers.any { it.equals("Authorization: Basic MTIzNDU=", true) })
+            assertTrue(headers.any { it.startsWith("User-Agent: wakatime/", true) && it.endsWith(" Curlypad/unknown curlypad-wakatime/1.0.0") })
             server.soTimeout = 150
             assertThrows(java.net.SocketTimeoutException::class.java) { server.accept().close() }
         }
@@ -170,6 +174,36 @@ class WakaTimeTest {
             assertEquals(listOf(25, 6), sizes)
             await { w.state == WakaTime.State.READY }
         }
+    }
+
+    @Test fun answer201IsTakenToo() {
+        val sender = Sender(base) { _, _, _, _ -> Reply(201, "{\"responses\":[[{},201],[{},201]]}") }
+        assertEquals(setOf(0, 1), sender.send(List(2) { beat() }, "fake") { true }.accepted)
+    }
+
+    @Test fun oneBadRecordDoesNotHoldTheWholeRequest() {
+        disk.save((0..29).map(::beat))
+        val sizes = CopyOnWriteArrayList<Int>()
+        val taken = CopyOnWriteArrayList<Any?>()
+        val fake = HeartbeatHttp { _, _, bytes, _ ->
+            val times = (SmallJson.read(bytes.decodeToString()) as List<*>).map { (it as Map<*, *>)["time"] }
+            sizes.add(times.size)
+            if (7.0 in times) Reply(400, "{\"error\":\"bad\"}") else reply(*IntArray(times.size) { 201 }).also { taken.addAll(times) }
+        }
+        WakaTime(dir, base, fake, 20).use { w ->
+            w.enable("fake")
+            assertEquals(WakaTime.State.UNCHECKED, w.state)
+            await { !file.exists() }
+            assertEquals(listOf(25) + List(25) { 1 } + 5, sizes)
+            assertEquals((0..29).filter { it != 7 }.map { it.toDouble() }, taken)
+            await { w.state == WakaTime.State.READY }
+        }
+    }
+
+    @Test fun formOfTheKey() {
+        val made = java.util.UUID.nameUUIDFromBytes(ByteArray(1)).toString()
+        for (good in listOf("waka_$made", " $made\n")) assertTrue(Coding.looksLikeKey(good))
+        for (bad in listOf("", "waka_", "waka_${made.dropLast(1)}", "api_key = waka_$made", "waka_tok_01234567")) assertFalse(bad, Coding.looksLikeKey(bad))
     }
 
     @Test fun retryAndDisable() {

@@ -19,6 +19,9 @@ class Workspace(private val read: suspend (String) -> List<FolderItem> = { empty
     /** The file shown by Locate Current File. */
     var located by mutableStateOf<String?>(null)
         private set
+    /** Grows with every Locate Current File, also when it shows the same file again. */
+    var locations by mutableIntStateOf(0)
+        private set
 
     val rows: List<Row> by derivedStateOf {
         val out = ArrayList<Row>()
@@ -59,7 +62,7 @@ class Workspace(private val read: suspend (String) -> List<FolderItem> = { empty
         fun walk(uri: String) { if (used.add(uri)) content[uri]?.forEach { if (it.folder) walk(it.uri) } }
         roots.forEach { walk(it.uri) }
         for (map in listOf(content, failed, open)) map.keys.retainAll(used)
-        if (roots.isEmpty()) located = null
+        if (content.values.none { all -> all.any { it.uri == located } }) located = null
     }
 
     private suspend fun children(folder: String): List<FolderItem>? = try {
@@ -113,6 +116,7 @@ class Workspace(private val read: suspend (String) -> List<FolderItem> = { empty
             at = content[at.uri]?.firstOrNull { it.name == name } ?: return null
         }
         located = at.uri
+        locations++
         return at
     }
 

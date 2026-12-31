@@ -103,24 +103,22 @@ internal class Outline(val entries: List<Entry>) {
         }
 
         /** Elements with an id or a name, as in xml.xml of the Function List. */
-        private val named = Regex("""<([\w:.-]+)(?:\s[^<>]*?)?\s(?:id|name)\s*=\s*(["'])([^"'<>]*)\2""")
+        private val markup = Regex("""(?s)<!--.*?(?:-->|\z)|<!\[CDATA\[.*?(?:\]\]>|\z)|<\?.*?(?:\?>|\z)|<([\w:.-]+)|>|\s([\w:.-]+)\s*=\s*("[^"<]*"|'[^'<]*')""")
         private fun tags(index: LineIndex): List<Symbol> {
-            var from = -1
-            var to = 0
-            /** Elements in comments do not count. The places come in order. */
-            fun commented(at: Int): Boolean {
-                while (from != Int.MAX_VALUE && to <= at) {
-                    from = index.text.indexOf("<!--", to).let { if (it < 0) Int.MAX_VALUE else it }
-                    to = if (from == Int.MAX_VALUE) from else index.text.indexOf("-->", from + 4).let { if (it < 0) index.text.length else it + 3 }
-                }
-                return at in from until to
-            }
             val out = ArrayList<Symbol>()
-            named.eachMatch(index.text) {
-                val at = it.start(3)
-                if (commented(it.start()) || at == it.end(3)) return@eachMatch
-                val line = index.lineAt(at)
-                out += Symbol(it.group(3).orEmpty(), Kind.FUNCTION, at, line, at - index.starts[line])
+            var inTag = false
+            markup.eachMatch(index.text) {
+                if (it.start(2) < 0) {
+                    inTag = it.start(1) >= 0
+                } else if (inTag && (it.group(2) == "name" || it.group(2) == "id")) {
+                    inTag = false
+                    val at = it.start(3) + 1
+                    val end = it.end(3) - 1
+                    if (at < end) {
+                        val line = index.lineAt(at)
+                        out += Symbol(index.text.substring(at, end), Kind.FUNCTION, at, line, at - index.starts[line])
+                    }
+                }
             }
             return out
         }

@@ -52,7 +52,8 @@ class CompletionIndex(dictionary: Dictionary) {
         while (i > floor) {
             val c = text.codePointBefore(i)
             val word = Character.isLetterOrDigit(c) || c == '_'.code ||
-                Character.getType(c) == Character.NON_SPACING_MARK.toInt() ||
+                // A sign that only chooses the look of an emoji is no accent.
+                Character.getType(c) == Character.NON_SPACING_MARK.toInt() && c !in 0xFE00..0xFE0F ||
                 env.extra.indexOf(String(Character.toChars(c))) >= 0
             if (!word) break
             i -= Character.charCount(c)
@@ -67,7 +68,7 @@ class CompletionIndex(dictionary: Dictionary) {
         return Suggestions(start,caret,found)
     }
 
-    private data class Frame(val close: Char, val start: Int, var parameter: Int = 0)
+    private data class Frame(val close: Char, val start: Int, var parameter: Int = 0, var statements: Boolean = false)
     private fun hintFor(text: String, frame: Frame, floor: Int): CallTip? {
         var end = frame.start
         while (end > floor && text[end-1].isWhitespace()) end--
@@ -129,7 +130,11 @@ class CompletionIndex(dictionary: Dictionary) {
                 }
                 c == env.open -> stack.push(Frame(env.close,pos))
                 c == env.close -> if (stack.peek()?.close==c) stack.pop() else stack.clear()
-                c == env.terminal -> stack.clear()
+                c == env.terminal -> {
+                    // It ends what is inside the nearest block, for example a lambda, not the call around it.
+                    while (stack.isNotEmpty() && stack.peek()?.close != '}') stack.pop()
+                    stack.peek()?.statements = true
+                }
                 c == env.separator -> stack.peek()?.let { if (it.close == env.close) it.parameter++ }
                 c == '"' || c == '\'' || c.code==96 -> quote = c
                 c == '(' -> stack.push(Frame(')',pos))
@@ -138,8 +143,10 @@ class CompletionIndex(dictionary: Dictionary) {
                 c == ')' || c == ']' || c == '}' -> if (stack.peek()?.close==c) stack.pop() else stack.clear()
             }
         }
-        for (frame in stack) if (frame.close == env.close) {
-            hintFor(text,frame,floor)?.let { return it }
+        for (frame in stack) {
+            // Between the statements of a lambda, the call around it needs no hint.
+            if (frame.statements) break
+            if (frame.close == env.close) hintFor(text,frame,floor)?.let { return it }
         }
         return null
     }

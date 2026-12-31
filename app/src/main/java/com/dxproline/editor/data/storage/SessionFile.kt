@@ -19,6 +19,8 @@ object SessionFile {
             '<' -> append("&lt;")
             '>' -> append("&gt;")
             '"' -> append("&quot;")
+            // As plain characters they would come back as spaces.
+            '\t', '\n', '\r' -> append("&#${c.code};")
             else -> append(c)
         }
     }

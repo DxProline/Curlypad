@@ -5,8 +5,8 @@
  "go": {"name": "Go (Yaegi 0.16.3)", "version": "1.0.0", "languages": ["go"], "license": "Apache-2.0", "source": "https://github.com/traefik/yaegi"},
  "perl": {"name": "Perl 5", "version": "1.0.0", "languages": ["perl"], "license": "Artistic-1.0-Perl OR GPL-1.0-or-later", "source": "https://github.com/6over3/zeroperl"},
  "r": {"name": "R", "version": "1.0.0", "languages": ["r"], "license": "GPL-3.0-only", "source": "https://github.com/r-wasm/webr"},
- "shell": {"name": "Shell (just-bash)", "version": "1.0.0", "languages": ["bash"], "license": "Apache-2.0", "source": "https://github.com/vercel-labs/just-bash"},
- "tcl": {"name": "Tcl (ztcl)", "version": "1.0.0", "languages": ["tcl"], "license": "BSD-2-Clause", "source": "https://www.npmjs.com/package/@beetlebug/ztcl"},
+ "shell": {"name": "Shell (just-bash)", "version": "1.0.1", "languages": ["bash"], "license": "Apache-2.0", "source": "https://github.com/vercel-labs/just-bash"},
+ "tcl": {"name": "Tcl (ztcl)", "version": "1.0.1", "languages": ["tcl"], "license": "BSD-2-Clause", "source": "https://www.npmjs.com/package/@beetlebug/ztcl"},
  "scheme": {"name": "Scheme (BiwaScheme)", "version": "1.0.0", "languages": ["scheme"], "license": "MIT", "source": "https://github.com/biwascheme/biwascheme"},
  "coffee": {"name": "CoffeeScript 2", "version": "1.0.0", "languages": ["coffeescript"], "license": "MIT", "source": "https://github.com/jashkenas/coffeescript"}
 }

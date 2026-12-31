@@ -104,6 +104,8 @@ class SearchUiTest {
         press("Find All in All Opened Documents")
         says("(4 hits in 2 files of 2 searched) [Normal]")
         rule.onNodeWithContentDescription("Close search").performClick()
+        // Above an open keyboard only a few of the results fit.
+        rule.onNode(hasScrollToNodeAction() and hasAnyDescendant(hasText("Line 1000: needle 1000"))).performScrollToNode(hasText("Line 2000: needle 2000"))
         rule.onNodeWithText("Line 2000: needle 2000").performClick()
         rule.waitForIdle()
         assertEquals("new 1", doc.name)

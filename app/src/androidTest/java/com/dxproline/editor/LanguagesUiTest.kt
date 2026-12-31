@@ -42,7 +42,7 @@ class LanguagesUiTest {
         .filter { "sandboxed" in it }.sumOf { it.trim().substringBefore(' ').toLongOrNull() ?: 0 } / 1024
 
     private fun check(id: String) {
-        val file = File("/data/local/tmp/plugins/$id-1.0.0.zip")
+        val file = File("/data/local/tmp/plugins/$id-${PluginCatalog.releases.first { it.id == id }.version}.zip")
         assumeTrue("No packages in the phone", file.canRead())
         model { plugins.installFrom { file.inputStream() } }
         assertTrue(until(180) { model { plugins.busy == null } })

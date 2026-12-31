@@ -70,7 +70,7 @@ class Output(private val most: Int = 1_000_000, private val mostLines: Int = 20_
         private const val WIDEST = 2000
         private val places = listOf(Regex("""\bmain\.(?:py|js|ts|lua|rb|asm|c|cpp|cs|vb|go|coffee):(?:line )?(\d+)"""), Regex("""File "main\.py", line (\d+)"""),
             Regex("""/code/main\.php(?::| on line )(\d+)"""), Regex("""^Error on line (\d+):"""),
-            Regex("""\bmain\.pl line (\d+)"""))
+            Regex("""\bmain\.pl line (\d+)"""), Regex("""^main\.sh: line (\d+):"""), Regex("""^ {4}\(file "main\.tcl" line (\d+)\)"""))
 
         /** The line of the program that a line of the output is about, counted from 1. */
         fun lineIn(text: String): Int? = places.firstNotNullOfOrNull { it.find(text) }?.groupValues?.get(1)?.toIntOrNull()

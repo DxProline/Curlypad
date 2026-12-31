@@ -18,8 +18,8 @@ android {
         applicationId = "com.dxproline.editor"
         minSdk = 26
         targetSdk = 37
-        versionCode = 36
-        versionName = "2.1.1"
+        versionCode = 37
+        versionName = "2.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

@@ -70,4 +70,32 @@ class EditorTimingTest {
             scenario.onActivity { model.documents.close(tab) }
         }
     }
+
+    /** Long texts with accents: typing at their end, moving the caret and going from one tab to another. */
+    @Test fun accentsAndTabs() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            lateinit var model: EditorViewModel
+            scenario.onActivity { model = ViewModelProvider(it)[EditorViewModel::class.java] }
+            for (lines in listOf(10_000, 60_000)) {
+                val tabs = List(2) { n ->
+                    scenario.onActivity { model.documents.create() }
+                    model.documents.current.also { tab ->
+                        val text = (1..lines).joinToString("\n") { "Příliš žluťoučký kůň $n $it" }
+                        scenario.onActivity { tab.edit(TextFieldValue(text, TextRange(text.length))) }
+                        rule.waitForIdle()
+                    }
+                }
+                fun sample(action: (Int) -> Unit): Long = List(24) { n -> measureNanoTime { scenario.onActivity { action(n) }; rule.waitForIdle() } / 1000 }.drop(4).sorted()[10]
+                val tab = tabs[1]
+                val text = tab.value.text
+                val typing = sample { tab.edit(TextFieldValue(tab.value.text + "ž", TextRange(tab.value.text.length + 1))) }
+                check(tab.value.text == text + "ž".repeat(24))
+                val moving = sample { n -> tab.edit(TextFieldValue(tab.value.text, TextRange(tab.value.text.length - n % 2))) }
+                val switching = sample { n -> model.documents.current = tabs[n % 2] }
+                Log.i("DxTiming", "$lines lines with accents, median us: key=$typing caret=$moving tab=$switching")
+                scenario.onActivity { tabs.forEach(model.documents::close) }
+                rule.waitForIdle()
+            }
+        }
+    }
 }

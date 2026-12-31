@@ -34,12 +34,26 @@ fun lineEdit(old: String, new: String, caret: Int): LineEdit {
     val shorter = minOf(old.length, new.length)
     val prefix = commonStart(old, new)
     var suffix = commonEnd(old, new, prefix)
-    if (suffix == shorter - prefix) while (suffix < shorter && old[old.length - 1 - suffix] == new[new.length - 1 - suffix]) suffix++
+    // Beyond the caret a longer overlap could no longer affect the chosen start.
+    if (suffix == shorter - prefix) while (suffix < shorter - caret.coerceIn(0, shorter) &&
+        old[old.length - 1 - suffix] == new[new.length - 1 - suffix]) suffix++
 
     // A pure insertion or removal can start anywhere the two matches overlap.
     val earliest = shorter - suffix
     val start = if (earliest <= prefix) caret.coerceIn(earliest, prefix) else prefix
     val kept = if (earliest <= prefix) shorter - start else suffix
+
+    val line = LinePlace.lineOf(old, new, start)
+    // An ordinary character edit cannot add, remove or merge a line. Keep the general
+    // path for an insertion inside CRLF and for ambiguous, unchanged texts.
+    fun inLine(text: String): Boolean {
+        val end = text.length - kept
+        if (end - start > 1024) return false
+        for (i in start until end) if (text[i] == '\r' || text[i] == '\n') return false
+        return true
+    }
+    if ((old.length != new.length || prefix < shorter) && (start == 0 || old[start - 1] != '\r') &&
+        inLine(old) && inLine(new)) return LineEdit(line, line, line) { LineBreaks.countLines(new) }
 
     val before = touched(old, start, old.length - kept)
     val after = touched(new, start, new.length - kept)
@@ -49,7 +63,6 @@ fun lineEdit(old: String, new: String, caret: Int): LineEdit {
     while (bottom < before.size - top && bottom < after.size - top &&
         before[before.size - 1 - bottom] == after[after.size - 1 - bottom]) bottom++
 
-    val line = LinePlace.lineOf(old, new, start)
     val first = line + top
     return LineEdit(first, line + before.size - 1 - bottom, line + after.size - 1 - bottom) { LineBreaks.countLines(new) }
 }

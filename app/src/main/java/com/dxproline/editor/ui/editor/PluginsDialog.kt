@@ -100,7 +100,7 @@ internal fun WakaTimeDialog(coding: Coding, dismiss: () -> Unit) {
     // Not kept with the state of the window, Android writes that to the storage.
     var key by remember { mutableStateOf("") }
     var hide by rememberSaveable { mutableStateOf(coding.hide) }
-    var problem by remember { mutableStateOf(false) }
+    var problem by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val on = coding.on
     val state by produceState(coding.state, on) { while (true) { value = coding.state; delay(500) } }
@@ -109,15 +109,16 @@ internal fun WakaTimeDialog(coding: Coding, dismiss: () -> Unit) {
             Text("WakaTime measures the time you spend coding. It is a service of another company and needs its account.", fontSize = 14.sp)
             Text("Nothing is sent until you turn it on. Then the app sends the name of the file and its path in the open folder, the project (the name of the folder), the language, the time, the number of lines, " +
                 "the place of the caret and whether the file was saved. The content of a file is never sent.", fontSize = 14.sp)
-            if (on) Text(if (problem) "Could not save the key." else when (state) {
+            if (on) Text(when (state) {
+                WakaTime.State.UNCHECKED -> "WakaTime is on. The key is checked when the first record is sent."
                 WakaTime.State.READY -> "WakaTime is on."
                 WakaTime.State.NEED_KEY -> "WakaTime needs the API key again. Enter it below."
                 WakaTime.State.RETRY -> "WakaTime is on. Records are waiting to be sent."
                 WakaTime.State.STORAGE_ERROR -> "Records could not be saved. Check the free space."
                 WakaTime.State.OFF -> "WakaTime is starting."
             }, fontWeight = FontWeight.Medium)
-            else if (problem) Text("Could not save the key.", color = MaterialTheme.colorScheme.error)
-            OutlinedTextField(key, { key = it; problem = false }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(if (on) "New API key" else "API key") },
+            problem?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            OutlinedTextField(key, { key = it; problem = null }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(if (on) "New API key" else "API key") },
                 supportingText = { Text("From wakatime.com, Settings, API Key." + if (on) " Records that still wait are sent with the new key. For another account, turn WakaTime off first, that deletes them." else "") }, visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password))
             Row(Modifier.fillMaxWidth().toggleable(hide, role = Role.Checkbox) { hide = it }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -126,9 +127,12 @@ internal fun WakaTimeDialog(coding: Coding, dismiss: () -> Unit) {
             }
         }
     }, confirmButton = {
-        TextButton({ scope.launch { if (coding.enable(key, hide)) key = "" else problem = true } }, enabled = key.isNotBlank() || on && hide != coding.hide) { Text(if (on) "Save" else "Turn on") }
+        TextButton({
+            if (key.isNotBlank() && !Coding.looksLikeKey(key)) problem = "This is not a WakaTime API key. Copy the whole key, it starts with waka_."
+            else scope.launch { if (coding.enable(key, hide)) { key = ""; problem = null } else problem = "Could not save the key." }
+        }, enabled = key.isNotBlank() || on && hide != coding.hide) { Text(if (on) "Save" else "Turn on") }
     }, dismissButton = { Row {
-        if (on) TextButton({ coding.disable(); key = "" }) { Text("Turn off") }
+        if (on) TextButton({ coding.disable(); key = ""; problem = null }) { Text("Turn off") }
         TextButton(dismiss) { Text("Close") }
     } })
 }

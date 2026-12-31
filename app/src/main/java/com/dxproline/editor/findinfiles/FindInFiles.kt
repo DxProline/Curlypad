@@ -41,10 +41,20 @@ class FileMasks(spec: String) {
         var star = -1
         var retry = 0
         while (j < s.length) {
+            val literal = mask.getOrNull(i)
+            val width = Character.charCount(s.codePointAt(j))
             when {
-                mask.getOrNull(i) == '*' -> { star = i++; retry = j }
-                i < mask.length && (mask[i] == '?' || mask[i].equals(s[j], true)) -> { i++; j++ }
-                star >= 0 -> { i = star + 1; j = ++retry }
+                literal == '*' -> { star = i++; retry = j }
+                literal == '?' -> { i++; j += width }
+                literal != null && mask.regionMatches(i, s, j, width, ignoreCase = true) -> {
+                    i += width
+                    j += width
+                }
+                star >= 0 -> {
+                    i = star + 1
+                    retry += Character.charCount(s.codePointAt(retry))
+                    j = retry
+                }
                 else -> return false
             }
         }

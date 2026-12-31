@@ -5,7 +5,7 @@
 <p align="center">A text and code editor for Android, for people who want more than a notepad.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.1.1-5A3FE0" alt="Version 2.1.1">
+  <img src="https://img.shields.io/badge/version-2.2.0-5A3FE0" alt="Version 2.2.0">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84" alt="Android 8.0 or newer">
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF" alt="Kotlin and Jetpack Compose">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License GPL-3.0-or-later"></a>
@@ -31,8 +31,7 @@
 - **Looks the way you like.** Seven looks, light and dark mode, three icon sets, color themes, your own accent and background.
 - **Runs code on the phone.** Optional plugins run your scripts without the internet.
 
-No advertisements and no analytics. The internet is used only to download the plugins you choose, and for
-[WakaTime](https://wakatime.com) if you turn it on with your own key. See the [privacy policy](https://dxproline.github.io/Curlypad/privacy.html).
+No advertisements and no analytics. The internet is used only to download the plugins you choose. See the [privacy policy](https://dxproline.github.io/Curlypad/privacy.html).
 
 ## Plugins
 
@@ -51,7 +50,7 @@ The app stays small because it contains no language runtimes. Each one is a sepa
 | Go (Yaegi 0.16) | Go programs, standard library | Apache-2.0 |
 | Perl 5 | Perl scripts | Artistic-1.0-Perl OR GPL-1.0-or-later |
 | R | R scripts without plots | GPL-3.0-only |
-| Shell (just-bash) | Shell scripts with the usual commands, the output appears when the script ends | Apache-2.0 |
+| Shell (just-bash) | Shell scripts with the usual commands | Apache-2.0 |
 | Tcl (ztcl) | Tcl scripts | BSD-2-Clause |
 | Scheme (BiwaScheme) | Scheme programs | MIT |
 | CoffeeScript 2 | CoffeeScript | MIT |
@@ -61,7 +60,6 @@ The app stays small because it contains no language runtimes. Each one is a sepa
 
 Nothing in the list is installed from the start. Without the internet on the phone, download a package from
 [Releases](https://github.com/DxProline/Curlypad/releases), leave it zipped and choose it with **Install from file...**
-WakaTime is in the same list. It adds its own menu entry once you install it.
 
 The app installs only packages whose size and SHA-256 match the values built into it. A plugin has no access to the
 internet, to your files or to other apps. The code of the plugins is in [`plugins/`](plugins). The complete sources of Perl and R are

@@ -1,35 +1,27 @@
 This privacy policy is about the Android app Curlypad (com.dxproline.editor), made by Jiří Dlabal. It is not about Notepad++ for Windows or its authors.
 
-The author of Curlypad receives no data from the app. The app has no advertisements, no analytics and no account of its own. It uses the internet only to download the plugins you choose, and for WakaTime if you install its plugin and turn it on.
+The author of Curlypad receives no data from the app. The app has no advertisements, no analytics and no account of its own. It uses the internet only to download the plugins you choose.
 
 What stays on your device
 
 - Open tabs, unsaved texts, backups of older texts, recent files, searched words, macros and settings are kept in the private storage of the app. Other apps cannot read them.
 - Android does not copy them to a cloud backup or to a new phone.
-- They stay until you delete them, uninstall the app or clear its data. In Settings > Preferences you can turn backups and the remembering of searched texts off and delete the backups.
+- They stay until you delete them, uninstall the app or clear its data. The oldest backups are deleted on their own when there are too many. In Settings > Preferences you can turn backups and the remembering of searched texts off and delete the backups. When you delete a file in Curlypad, its text is kept in the backups even if they are turned off.
 
 Plugins
 
 - A language plugin runs your code only on your device. It has no access to the internet, to your files or to other apps. It gets the text you run and the lines you write in Input.
 - The download of a plugin asks the server with the packages for its file. As with every download, the server sees your internet address.
 
-WakaTime (optional)
-
-- WakaTime is a service of another company that measures the time of coding. Nothing of it runs until you install its plugin in Plugins, and then it stays off until you turn it on in the WakaTime menu with your own key. If you turned it on in version 2.0, it stays on after the update.
-- When it is on, the app sends to wakatime.com your key, the name of the file and its path in the open folder, the name of the folder as the project, the language, the time, the number of lines, the place of the caret and whether the file was saved. File contents are never sent. As with every connection, the server sees your internet address.
-- You can hide the names of files. Then only the extension of the name is sent, but the name of the folder stays.
-- The data goes over an encrypted connection (HTTPS). The key is encrypted on your device with a key that never leaves the keystore of Android. Records that wait for a connection are kept in the private storage of the app.
-- Turning WakaTime off or removing its plugin deletes the key and the waiting records from your device. What WakaTime has already received is kept by WakaTime under its own privacy policy (https://wakatime.com/privacy). You can delete it together with your WakaTime account at https://wakatime.com/settings/delete_account.
-
 What the app can read
 
 - Only the files and folders you choose in the file picker of Android, and what other apps open in it or share with it. If you choose a file from a cloud storage, the app of that storage sends and receives it.
-- The clipboard, when you paste, and what you copy inside the app while the Clipboard History is open.
+- The clipboard, when you paste, and while the Clipboard History is open and you use the app. The history then also gets what you copied in another app. It is kept only in memory, until you clear it or the app ends.
 - The names of installed apps, only on your device, so that Run App or Link can start them.
 
 What you hand to other apps
 
-- Search on Internet hands the selected words to your browser and to the search engine you chose.
+- Search on Internet hands the selected words, or the word at the caret, to your browser and to the search engine you chose.
 - Run App or Link, Open in Another App and View Current File in hand the file or the address to the app you chose.
 - Print hands the document to the print service of Android.
 

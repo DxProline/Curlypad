@@ -192,8 +192,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application),
         }
         taken != null
     }
-    override val coding = Coding(application.filesDir, settings, Secret(application.getSharedPreferences("secrets", Context.MODE_PRIVATE), "wakatime"), viewModelScope,
-        { documents.current }, { workspace.roots.map { it.uri } }).apply { start() }
+    override val coding: Coding? = Secret(application.getSharedPreferences("secrets", Context.MODE_PRIVATE), "wakatime").let { secret ->
+        if (Coding.OFFERED) Coding(application.filesDir, settings, secret, viewModelScope, { documents.current }, { workspace.roots.map { it.uri } }).apply { start() }
+        else null.also { Coding.discard(application.filesDir, settings, secret, viewModelScope) }
+    }
     override val projects = List(3) { i -> ProjectPanel(i + 1).apply { restore(settings.texts(PROJECT + number)) } }
     /** Find in Projects sees a panel as a folder with its files. */
     private val searched = object : FileStorage by storage {
@@ -617,11 +619,12 @@ class EditorViewModel(application: Application) : AndroidViewModel(application),
                 val number = ++order
                 withContext(Dispatchers.IO) { store(state, number) }?.let(::warn)
                 val snapshot = tab.snapshot()
+                val savedCaret = tab.value.selection.end
                 when (val result = files.save(uri, snapshot.text, snapshot.format, expected, expectedFormat, retain = !copy)) {
                     is FileOperationResult.Saved -> {
                         if (!copy) {
                             tab.markSaved(snapshot, result.file)
-                            coding.saved(tab)
+                            coding?.saved(tab, savedCaret)
                             declined.remove(tab.id)
                             documents.forget(uri)
                             if (closeAfter && !tab.modified) documents.close(tab)
@@ -922,7 +925,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application),
 
     override fun onCleared() {
         plugins.runner.stop()
-        coding.close()
+        coding?.close()
     }
 
     internal companion object {

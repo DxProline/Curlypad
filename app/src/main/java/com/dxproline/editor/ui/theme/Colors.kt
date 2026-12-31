@@ -53,7 +53,18 @@ val ChangedLine get() = ink("Change History modified", 0xFF8000, 0xFF8000)
 val SavedLine get() = ink("Change History saved", 0x00A000, 0x00A000)
 /** A usual selection can be too close to the text on a background chosen by the user. */
 val SelectedText get() = area("Selected text colour", true, 0xC0C0C0, 0x585858) { selection }
-    .let { usual -> if (ownPaper == null || contrast(CodeInk.rgb, usual.rgb) >= 4.5) usual else onOwnPaper("Selected text colour", true, .25f) ?: usual }
+    .let { usual ->
+        if (ownPaper == null || changed("Selected text colour", true) != null) return@let usual
+        val paper = CanvasColor.rgb
+        val ink = CodeInk.rgb
+        fun suitable(rgb: Int) = contrast(ink, rgb) >= 4.5 && contrast(paper, rgb) >= 1.2
+        if (suitable(usual.rgb)) return@let usual
+        val tint = mix(paper, ink, .25f)
+        if (suitable(tint)) return@let color(tint)
+        val end = if (contrast(ink, 0) > contrast(ink, 0xFFFFFF)) 0 else 0xFFFFFF
+        val shade = mix(paper, end, .35f)
+        color(if (suitable(shade)) shade else end)
+    }
 val Caret get() = area("Caret colour", false, 0x8000FF, 0x8FAF9F) { accent }
 val IndentGuide get() = ink("Indent guideline style", 0xC0C0C0, 0x4F5F5F)
 /** Text of the window and text of a document. */

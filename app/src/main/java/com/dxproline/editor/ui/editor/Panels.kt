@@ -59,7 +59,7 @@ internal fun FolderPanel(
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     val rows = workspace.rows
-    LaunchedEffect(workspace.located) {
+    LaunchedEffect(workspace.locations) {
         val at = workspace.rows.indexOfFirst { it.item.uri == workspace.located }
         if (at >= 0) list.scrollToItem(maxOf(0, at - 3))
     }

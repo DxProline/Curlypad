@@ -17,6 +17,7 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.text.TextRange
@@ -365,7 +366,12 @@ class ToolsUiTest {
         button("Legal")
         for (text in listOf("License", "Third-party notices", "Privacy")) {
             button(text)
-            rule.waitUntil(20_000) { rule.onAllNodesWithText(if (text == "License") "GNU GENERAL" else "Curlypad", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            try {
+                rule.waitUntil(20_000) { rule.onAllNodesWithText(if (text == "License") "GNU GENERAL" else "Curlypad", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            } catch (late: androidx.compose.ui.test.ComposeTimeoutException) {
+                throw AssertionError("$text did not come, on the screen: " + rule.onAllNodes(hasText("", substring = true)).fetchSemanticsNodes()
+                    .joinToString("|") { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).toString().take(80) + it.boundsInRoot }, late)
+            }
             button("Back")
         }
         button("Back")

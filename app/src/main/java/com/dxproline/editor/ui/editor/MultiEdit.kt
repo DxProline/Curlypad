@@ -71,7 +71,11 @@ internal fun Document.multi(tabSize: Int, column: Int? = null, single: Boolean =
 
 internal fun Document.multiType(piece: String, tabSize: Int): Boolean {
     val now = targets ?: return true
-    val column = if (now is Rectangle && piece.none { it == '\n' || it == '\r' || it == '\t' }) now.left + piece.cells() else null
+    val column = if (now is Rectangle && piece.none { it == '\n' || it == '\r' || it == '\t' }) {
+        // An accent that comes after its letter does not occupy a second column.
+        val before = value.text.getOrNull(value.selection.min - 1)?.takeIf { now.left > 0 && it !in "\n\r\t" }?.toString().orEmpty()
+        now.left + (before + piece).cells() - before.cells()
+    } else null
     return multi(tabSize, column) { type(now, piece) }
 }
 

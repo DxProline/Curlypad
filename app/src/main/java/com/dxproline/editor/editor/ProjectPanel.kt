@@ -101,7 +101,7 @@ class ProjectPanel(val number: Int) {
     }
 
     fun write(): String = buildString {
-        fun escape(text: String) = text.replace("&", "&amp;").replace("<", "&lt;").replace("\"", "&quot;").replace("\n", " ").replace("\r", " ")
+        fun escape(text: String) = text.replace("&", "&amp;").replace("<", "&lt;").replace("\"", "&quot;").replace("\n", " ").replace("\r", " ").replace("\t", "&#9;")
         fun add(node: Node, depth: Int) {
             append("    ".repeat(depth))
             val tag = when (node.kind) { Kind.PROJECT -> "Project"; Kind.FOLDER -> "Folder"; Kind.FILE -> "File" }

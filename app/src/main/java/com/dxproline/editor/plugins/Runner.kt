@@ -31,7 +31,10 @@ class Runner(private val context: Context) {
     enum class State { IDLE, STARTING, RUNNING, DONE, FAILED, STOPPED }
 
     /** What a program needs to run. [folder] is that of the installed plugin, null when it is not there anymore. */
-    class Job(val plugin: String, val folder: File?, val name: String, code: String, val language: String, input: String = "", val firstLine: Int = 0, val document: String = "") {
+    class Job(val plugin: String, folder: File?, val name: String, code: String, val language: String, input: String = "", val firstLine: Int = 0, val document: String = "") {
+        var folder: File? = folder
+            internal set
+
         // Shell, Scheme, MIPS and others do not take the CR of Windows line ends.
         val code = lineFeeds(code)
         val input = lineFeeds(input)
@@ -52,13 +55,25 @@ class Runner(private val context: Context) {
     private var view: WebView? = null
     private var port: WebMessagePort? = null
 
-    @SuppressLint("SetJavaScriptEnabled") // The only thing it is for. The page is ours and the code has no way out of it.
     fun start(job: Job) {
+        prepare(job)
+        start(job, job.folder)
+    }
+
+    /** From here on the program counts as started, so Stop works while the files of its plugin are still looked up. */
+    internal fun prepare(job: Job) {
         close()
         output.clear()
         time = 0
         this.job = job
         state = State.STARTING
+    }
+
+    /** Does nothing when the [job] was stopped or replaced by another one in the meantime. */
+    @SuppressLint("SetJavaScriptEnabled") // The only thing it is for. The page is ours and the code has no way out of it.
+    internal fun start(job: Job, folder: File?) {
+        if (this.job !== job || state != State.STARTING) return
+        job.folder = folder
         val problem = if (job.folder == null) "The plugin is damaged. Remove it and install it again." else missing(job.plugin)
         if (problem != null) return fail(problem)
         val view = try { WebView(context) } catch (_: Exception) { return fail(NO_WEBVIEW) }

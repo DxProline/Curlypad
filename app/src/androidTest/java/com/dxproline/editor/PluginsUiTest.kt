@@ -26,6 +26,8 @@ import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.URL
 import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -87,7 +89,7 @@ class PluginsUiTest {
     }
     private fun install(vararg ids: String) {
         for (id in ids) {
-            val file = File("/data/local/tmp/plugins/$id-1.0.0.zip")
+            val file = File("/data/local/tmp/plugins/$id-${PluginCatalog.releases.first { it.id == id }.version}.zip")
             assumeTrue("No packages in the phone", file.canRead())
             model { plugins.installFrom { file.inputStream() } }
             until("install $id") { model { plugins.busy == null } }
@@ -226,6 +228,20 @@ class PluginsUiTest {
         assertEquals("again", run("javascript.js", "console.log('again')").trim())
     }
 
+    @Test fun stopRightAfterRunIsKept() {
+        install("js")
+        repeat(20) {
+            // Both in one go, before the files of the plugin are found.
+            model { plugins.run(plugins.installedFor("javascript.js")!!, "loop.js", "console.log('on'); while (true);", "javascript.js", "", 0, documents.current.id); assertTrue(plugins.runner.active); plugins.runner.stop() }
+            Thread.sleep(it * 15L)
+            assertEquals("round $it", Runner.State.STOPPED, model { plugins.runner.state })
+        }
+        Thread.sleep(2000)
+        assertEquals(Runner.State.STOPPED, model { plugins.runner.state })
+        assertFalse("on" in model { plugins.runner.output.text })
+        assertEquals("again", run("javascript.js", "console.log('again')").trim())
+    }
+
     @Test fun aHugeOutputIsCutAndTheAppStaysAlive() {
         install("js")
         load("javascript.js", "while (true) console.log('x'.repeat(100));")
@@ -269,7 +285,28 @@ class PluginsUiTest {
         assertFalse(out, "200" in out)
     }
 
+    /** Who had WakaTime turned on in an earlier version loses the key and what waited, and nothing of it is seen. */
+    @Test fun wakaTimeIsNowhereWhenItIsNotOffered() {
+        assumeTrue("WakaTime is offered", !Coding.OFFERED)
+        val secrets = app.getSharedPreferences("secrets", 0)
+        val queue = File(app.filesDir, "wakatime.queue")
+        assertTrue(Secret(secrets, "wakatime").write("waka_test-key"))
+        queue.writeText("waiting")
+        model { settings.wakaTime = true; settings.wakaAdded = true; settings.wakaHide = true }
+        scenario.close()
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        until("the key and the records") { !queue.exists() && !Secret(secrets, "wakatime").kept }
+        assertFalse(model { settings.wakaTime || settings.wakaAdded || settings.wakaHide || coding != null })
+        rule.onAllNodes(hasText("WakaTime", substring = true, ignoreCase = true)).assertCountEquals(0)
+        plugins()
+        listed(hasText("Plugins that run code work", substring = true))
+        rule.onAllNodes(hasText("WakaTime", substring = true, ignoreCase = true)).assertCountEquals(0)
+        rule.onNodeWithText("Close").performClick()
+        for (file in app.assets.list("legal")!!) assertFalse(file, "wakatime" in app.assets.open("legal/$file").use { it.readBytes().decodeToString() }.lowercase())
+    }
+
     @Test fun wakaTimeSaysWhatItSendsAndStartsOnlyWithAKey() {
+        assumeTrue("WakaTime is not offered", Coding.OFFERED)
         rule.onNodeWithText("WakaTime").assertDoesNotExist()
         plugins()
         rule.onNodeWithContentDescription("Remove WakaTime").assertDoesNotExist()
@@ -280,6 +317,9 @@ class PluginsUiTest {
         rule.onNodeWithText("WakaTime").performScrollTo().performClick()
         rule.onNodeWithText("Nothing is sent until you turn it on.", substring = true).assertExists()
         rule.onNodeWithText("Turn on").assertIsNotEnabled()
+        rule.onNode(hasSetTextAction() and hasAnyAncestor(isDialog())).performScrollTo().performTextInput("not a key")
+        rule.onNodeWithText("Turn on").performClick()
+        rule.onNodeWithText("This is not a WakaTime API key.", substring = true).assertExists()
         assertFalse(model { settings.wakaTime })
         assertEquals(PluginCatalog.offers.size, PluginCatalog.releases.map { it.sha256 }.toSet().size)
         rule.onNodeWithText("Close").performClick()
@@ -412,6 +452,67 @@ class PluginsUiTest {
             assertEquals(2, seen.size)
             assertEquals("", Secret(stored, "key").read())
             assertFalse(model { settings.wakaTime })
+            model { coding.close() }
+        }
+        folder.deleteRecursively()
+    }
+
+    @Test fun wakaTimeWithABadKeyWithoutInternetAndAfterARestart() {
+        val seen = Collections.synchronizedList(ArrayList<String>())
+        val stored = app.getSharedPreferences("wakatest", 0)
+        val folder = File(app.filesDir, "wakatest").apply { deleteRecursively(); mkdirs() }
+        val queue = File(folder, "wakatime.queue")
+        var offline = false
+        val hold = CountDownLatch(1)
+        var holding = false
+        Server { head, body ->
+            if (holding) hold.await(20, TimeUnit.SECONDS)
+            seen += body.decodeToString()
+            if ("Basic " + java.util.Base64.getEncoder().encodeToString("good".toByteArray()) !in head) "401 Unauthorized" to ByteArray(0)
+            else "202 Accepted" to JSONArray(body.decodeToString()).let { all -> List(all.length()) { "[{},201]" } }.joinToString(",", "{\"responses\":[", "]}").toByteArray()
+        }.use { server ->
+            fun coding() = model {
+                Coding(folder, settings, Secret(stored, "key"), viewModelScope, { documents.current }, { emptyList() }) {
+                    WakaTime(it, "https://curlypad.invalid/api/v1", UrlHeartbeatHttp { url -> if (offline) throw IOException("offline") else server.open(url) }, 200)
+                }
+            }
+            fun enable(coding: Coding, key: String) = runBlocking { withContext(Dispatchers.Main) { assertTrue(coding.enable(key, false)) } }
+            var coding = coding()
+            enable(coding, "bad")
+            load("python", "one", 1)
+            model { coding.saved(documents.current) }
+            until("the refused key ${coding.state}") { coding.state == WakaTime.State.NEED_KEY }
+            assertTrue("what was refused with the key waits", queue.length() > 0)
+            enable(coding, "good")
+            until("the new key ${coding.state}") { !queue.exists() && coding.state == WakaTime.State.READY }
+
+            offline = true
+            model { coding.saved(documents.current) }
+            until("no internet ${coding.state}") { coding.state == WakaTime.State.RETRY }
+            // The app ends and starts again. The key and what waits are still there.
+            model { coding.close() }
+            val before = seen.size
+            coding = coding()
+            model { coding.start() }
+            until("no internet after a restart ${coding.state}") { coding.state == WakaTime.State.RETRY }
+            assertTrue(queue.length() > 0)
+            offline = false
+            until("sent after a restart ${coding.state}") { !queue.exists() && coding.state == WakaTime.State.READY }
+            assertEquals(before + 1, seen.size)
+
+            // Turned off while a record is on its way: nothing follows and nothing stays.
+            holding = true
+            model { coding.saved(documents.current) }
+            Thread.sleep(1000)
+            model { repeat(3) { coding.saved(documents.current) }; coding.remove() }
+            hold.countDown()
+            until("the end of the sending") { seen.size == before + 2 && !queue.exists() }
+            Thread.sleep(1500)
+            assertEquals(before + 2, seen.size)
+            assertFalse(queue.exists())
+            assertEquals(WakaTime.State.OFF, coding.state)
+            until("the key") { Secret(stored, "key").read() == "" }
+            assertFalse(model { settings.wakaTime || settings.wakaAdded })
             model { coding.close() }
         }
         folder.deleteRecursively()
